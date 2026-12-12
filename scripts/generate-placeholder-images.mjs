@@ -10,15 +10,15 @@ import ai from "./illustrations-ai.mjs";
 import company from "./illustrations-company.mjs";
 import eccArticle from "./illustrations-ecc-article.mjs";
 import refxArticle from "./illustrations-refx-article.mjs";
-import aiArticle from "./illustrations-ai-article.mjs";
+import leaseSyncArticle from "./illustrations-lease-sync-article.mjs";
 import csrSchool from "./illustrations-csr-school.mjs";
 
 const OUT = "public/images/placeholders";
 const FINAL_OUT = "public/images/illustrations";
-const FINAL = new Set(["ai-pilots-stall", "article-ecc-2027", "article-refx", "article-first-ai", ...Object.keys(eccArticle), ...Object.keys(refxArticle), ...Object.keys(aiArticle)]);
+const FINAL = new Set(["article-ecc-2027", "article-refx", ...Object.keys(eccArticle), ...Object.keys(refxArticle), ...Object.keys(leaseSyncArticle)]);
 mkdirSync(OUT, { recursive: true });
 mkdirSync(FINAL_OUT, { recursive: true });
 
-const images = { ...sap, ...ai, ...company, ...eccArticle, ...refxArticle, ...aiArticle, ...csrSchool };
+const images = { ...sap, ...ai, ...company, ...eccArticle, ...refxArticle, ...leaseSyncArticle, ...csrSchool };
 for (const [name, body] of Object.entries(images)) writeFileSync(`${FINAL.has(name) ? FINAL_OUT : OUT}/${name}.svg`, body);
 console.log(`Wrote ${Object.keys(images).length - FINAL.size} placeholder images to ${OUT}/ and ${FINAL.size} final illustrations to ${FINAL_OUT}/`);

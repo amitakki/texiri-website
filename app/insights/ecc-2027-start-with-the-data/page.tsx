@@ -6,6 +6,7 @@ import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/s
 import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
+import { offer } from "@/lib/offers";
 import { isLive, isReady } from "@/lib/pages";
 import { DEMO_HREF, METADATA_BASE } from "@/lib/site";
 
@@ -68,7 +69,6 @@ const scorecard: TableRow[] = [
 const proof: [string, string][] = [
   ["Zero", "data loss at cutover on an ECC to S/4HANA conversion"],
   ["Up to 75%", "lower cost for RE-FX data operations with 2Klicks"],
-  ["22%", "of our consultants specialise in data migration"],
 ];
 
 const faqs = [
@@ -87,7 +87,7 @@ export default function EccArticlePage() {
   if (!isLive(HREF)) notFound();
   const related = [
     { label: "RE-FX after go-live: keeping lease data clean", href: "/insights/re-fx-after-go-live/" },
-    { label: "S/4HANA, Data Migration & MDG services", href: "/sap/data-migration/" },
+    { label: "SAP data migration services", href: "/migration/" },
     { label: "2Klicks: SAP data management", href: "/2klicks/" },
   ].filter((r) => isLive(r.href));
 
@@ -180,7 +180,7 @@ export default function EccArticlePage() {
       <ArticleSources sources={sources} />
       <ArticleRelated items={related} />
 
-      <CTABand title="Get a data-readiness view of your ECC system." note="A senior consultant reads every enquiry and replies personally." primary={{ label: "Talk to a migration architect", href: "/contact/?type=migration" }} secondary={{ label: "Request a 2Klicks demo", href: DEMO_HREF }} />
+      <CTABand title="Get a data-readiness view of your ECC system." note="A senior consultant reads every enquiry and replies personally." primary={offer("migration-architect")} secondary={{ label: "Request a 2Klicks demo", href: DEMO_HREF }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );

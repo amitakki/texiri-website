@@ -5,6 +5,7 @@ import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/s
 import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
+import { offer } from "@/lib/offers";
 import { isLive, isReady } from "@/lib/pages";
 import { DEMO_HREF, METADATA_BASE } from "@/lib/site";
 
@@ -92,7 +93,7 @@ export default function RefxArticlePage() {
   const eccLive = isLive(ECC_HREF);
   const related = [
     { label: "ECC mainstream maintenance ends in 2027. Start with the data.", href: ECC_HREF },
-    { label: "SAP RE-FX & Lease Accounting services", href: "/sap/consulting/#re-fx" },
+    { label: "SAP RE-FX & Lease Accounting services", href: "/sap/re-fx/" },
     { label: "2Klicks: SAP RE-FX mass data", href: "/2klicks/" },
   ].filter((r) => isLive(r.href));
 
@@ -163,7 +164,7 @@ export default function RefxArticlePage() {
       <Part id="texiri" n="06" title="How Texiri helps" image={images.refxKlicks} body={<>
           <p>Our RE-FX &amp; lease accounting practice implements and supports SAP RE-FX and Cloud for Real Estate for property groups, retailers and other lease-heavy businesses: portfolios, lessee and lessor contracts, rent, indexation, renewals and options, service-charge settlement and sales-based rent, with IFRS 16 and ASC 842 lease accounting integrated with Finance and Asset Accounting.</p>
           <p>Our founder has architected enterprise-scale RE-FX solutions managing more than 17,000 lease contracts. For a leading US retailer, we implemented RE-FX across leasing, contracts, valuations and accounting, with 100% IFRS 16-compliant lease accounting. <Link href="/case-studies/retail-usa/" data-track="case_study_view">Read the case study</Link>.</p>
-          <p>After go-live, <Link href="/sap/managed-services/">SAP Managed Services</Link> runs the routine with your team, and <Link href="/2klicks/">2Klicks</Link> handles the bulk work: business entities, buildings, properties, rental objects, contracts and contract offers, with conditions and their values, custom fields and cross-company-code transfers, from one Excel template. Every row is validated before anything is posted, changes are recorded in standard SAP change documents, and the data stays in your SAP system.</p>
+          <p>After go-live, our <Link href="/sap/support/">RE-FX support team</Link> runs the routine with your team, and <Link href="/2klicks/">2Klicks</Link> handles the bulk work: business entities, buildings, properties, rental objects, contracts and contract offers, with conditions and their values, custom fields and cross-company-code transfers, from one Excel template. Every row is validated before anything is posted, changes are recorded in standard SAP change documents, and the data stays in your SAP system.</p>
         </>}>
         <ProofStats items={proof} />
       </Part>
@@ -172,7 +173,7 @@ export default function RefxArticlePage() {
       <ArticleSources sources={sources} />
       <ArticleRelated items={related} />
 
-      <CTABand title="Get a health check of your RE-FX lease data." note="A senior consultant reads every enquiry and replies personally." primary={{ label: "Talk to an RE-FX expert", href: "/contact/" }} secondary={{ label: "Request a 2Klicks demo", href: DEMO_HREF }} />
+      <CTABand title="Get a health check of your RE-FX lease data." note="A senior consultant reads every enquiry and replies personally." primary={offer("refx-health-check")} secondary={{ label: "Request a 2Klicks demo", href: DEMO_HREF }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     </>
   );
