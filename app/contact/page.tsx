@@ -10,8 +10,8 @@ import { EnquiryForm } from "@/components/EnquiryForm";
 import { DEMO_HREF, contact, offices } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact: Talk to an SAP or AI Expert",
-  description: "Contact Texiri Solutions about SAP consulting, S/4HANA data migration, SAP BTP, managed services, 2Klicks demos or AI Services. A senior consultant reads every enquiry and replies personally.",
+  title: "Contact: SAP RE-FX, PS, FICO and Data Migration",
+  description: "Contact Texiri Solutions about SAP RE-FX and lease accounting, Project Systems, Finance (FICO), data migration with Syniti or BODS, 2Klicks demos, AI for SAP, or support and consultants. A senior consultant reads every enquiry and replies personally.",
   alternates: { canonical: "/contact/" },
 };
 
@@ -29,7 +29,7 @@ export default function ContactPage() {
       <section aria-labelledby="hero-h" className="pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(2.5rem,6vw,5rem)]">
         <div className="hero-enter container-content">
           <Kicker>Contact</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">Tell us what you&apos;re working on.</h1>
+          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">Tell us about your RE-FX, PS or FICO landscape.</h1>
           <p className="mt-6 max-w-[52ch] text-lead text-muted">A senior consultant reads every enquiry and replies personally. No sales sequence, no call centre.</p>
         </div>
       </section>
@@ -37,7 +37,7 @@ export default function ContactPage() {
         <div className="container-content grid gap-x-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
           <div className="py-[clamp(2rem,4vw,3.5rem)]">
             <h2 id="form-h" className="mb-6 mt-0 text-[clamp(1.5rem,2.6vw,2rem)]">Send an enquiry</h2>
-            {/* ?type= (e.g. /contact/?type=ai) preselects the enquiry type on the client, keeping this page static */}
+            {/* ?type= and ?offer= (e.g. /contact/?type=refx&offer=refx-health-check) preselect the enquiry type and start the message on the client, keeping this page static (lib/offers.ts) */}
             <Suspense fallback={<EnquiryForm headingId="form-h" />}><ContactEnquiryForm headingId="form-h" /></Suspense>
           </div>
           <aside aria-label="Contact details" className="flex flex-col gap-8 py-[clamp(2rem,4vw,3.5rem)]">
