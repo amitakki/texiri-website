@@ -61,7 +61,7 @@ export function CredibilityStrip() {
           <div key={t} className="border-hairline py-6 pr-6 lg:border-r lg:last:border-r-0">
             <Icon aria-hidden className="mb-3 size-6 text-accent-700" />
             <div className="text-lg font-extrabold">{t}</div>
-            <div className="mt-1 text-sm text-muted">{d}</div>
+            {d && <div className="mt-1 text-sm text-muted">{d}</div>}
             {verify && <div className="mt-2"><Placeholder>{verify}</Placeholder></div>}
           </div>
           );
