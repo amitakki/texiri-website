@@ -14,8 +14,8 @@ Until these photos arrive, the pages show an illustration with an orange "PLACEH
 | P2 | Five photos of office life | H4, IMG12 | HR | Careers → Life at Texiri gallery | **Yes, 5 badges** |
 | P3 | Vijayapura office building | IMG3 | Founder | About → Our story; Contact → Offices | **Yes, 2 badges** |
 | P4 | Shambhavi 108 learners at work | IMG11 | Programme lead | Shambhavi 108 page | **Yes, with a badge** |
-| P5 | Sharper founder portrait | L1 | Founder | About → Leadership; Leadership page | Yes, current photo accepted for launch (no badge, but soft) |
-| P6 | Sharper photo of Santosh S Angadi | L5 (marked Done) | Santosh | About → Leadership; Leadership page | Yes; the supplied photo is 430×537, below the size the layout needs (see section 2) |
+| P5 | Sharper founder portrait | L1 | Founder | About → Leadership | Yes, current photo accepted for launch (no badge, but soft) |
+| P6 | Sharper photo of Santosh S Angadi | L5 (marked Done) | Santosh | About → Leadership | Yes; the supplied photo is 430×537, below the size the layout needs (see section 2) |
 | P7 | Photos from the first real CSR event, with consent | CSR1, CSR2, IMG13 | HR / founder | `/about/csr/`, About → CSR band | No: the CSR page stays hidden until a real event is added |
 
 **Launch decision still needed for P1–P4:** if a photo isn't ready in time, either wait for it, remove the image for launch and add it later, or replace it with a final illustration.

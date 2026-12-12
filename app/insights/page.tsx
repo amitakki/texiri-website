@@ -9,8 +9,8 @@ import { isLive, isReady } from "@/lib/pages";
 const HREF = "/insights/";
 
 export const metadata: Metadata = {
-  title: "Insights: SAP, S/4HANA Migration and Practical AI",
-  description: "Notes on SAP, S/4HANA migration and practical AI from the Texiri team: the 2027 ECC deadline and your data, keeping RE-FX lease data clean after go-live, and choosing a first AI use case.",
+  title: "Insights: SAP RE-FX, Project Systems, Finance and Migration",
+  description: "Notes on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP from the Texiri team: the 2027 ECC deadline and your data, and keeping RE-FX lease data clean after go-live.",
   alternates: { canonical: HREF },
   robots: { index: isReady(HREF), follow: true },
 };
@@ -22,7 +22,7 @@ export default function InsightsPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights", href: HREF }]} />
-      <Hero kicker="Insights" title="Latest thinking" lead="Notes on SAP, S/4HANA migration and practical AI from the Texiri team." />
+      <Hero kicker="Insights" title="Latest thinking" lead="Notes on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP from the Texiri team." />
       <section aria-label="All articles" className="container-content pb-section">
         <ul className="m-0 grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-2 lg:grid-cols-3">
           {live.map((a) => (
@@ -42,7 +42,7 @@ export default function InsightsPage() {
         title="Tell us what you're working on."
         note="A senior consultant reads every enquiry and replies personally."
         primary={{ label: "Talk to an SAP expert", href: "/contact/" }}
-        secondary={{ label: "Explore AI Services", href: "/ai-services/" }}
+        secondary={{ label: "See AI for SAP", href: "/ai/" }}
       />
     </>
   );

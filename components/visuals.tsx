@@ -1,7 +1,5 @@
-import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { isLive } from "@/lib/pages";
-import { ArrowRight, Boxes, DatabaseZap, Download, FileSpreadsheet, Globe, Layers, LifeBuoy, MapPin, Repeat, Upload, type LucideIcon } from "lucide-react";
+import { ArrowRight, Download, FileSpreadsheet, Globe, MapPin, Repeat, Upload, type LucideIcon } from "lucide-react";
 
 /* ── Process visuals ─────────────────────────────────────────────────────────────────────
    Built from HTML and CSS (not images) so text stays selectable, translatable and responsive.
@@ -120,74 +118,6 @@ export function KlicksFlow({ onNavy }: { onNavy?: boolean }) {
         </li>
       ))}
     </ol>
-  );
-}
-
-const lifecycle = [
-  { n: "01", t: "Implement", s: "SAP Consulting", href: "/sap/consulting/", icon: Layers },
-  { n: "02", t: "Migrate", s: "S/4HANA, DM & MDG", href: "/sap/data-migration/", icon: DatabaseZap },
-  { n: "03", t: "Extend", s: "SAP BTP & Development", href: "/sap/btp/", icon: Boxes },
-  { n: "04", t: "Run", s: "Managed Services", href: "/sap/managed-services/", icon: LifeBuoy },
-];
-
-/** The four SAP services as linked stages over the SAP core. `active` highlights one (1–4). */
-export function LifecycleRail({ active, wide }: { active?: 1 | 2 | 3 | 4; wide?: boolean }) {
-  return (
-    <figure aria-label="Texiri SAP services across the lifecycle: implement, migrate, extend and run" className="m-0 bg-navy-900 p-[clamp(1rem,2.5vw,1.75rem)] text-on-navy">
-      <figcaption className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-on-navy-muted">One partner across the SAP lifecycle</figcaption>
-      <ol className={`m-0 grid list-none grid-cols-2 gap-2 p-0 ${wide ? "md:grid-cols-4" : ""}`}>
-        {lifecycle.map((l, i) => {
-          const on = active === i + 1;
-          const cls = `flex h-full min-h-28 flex-col justify-between gap-4 border-t-4 p-4 no-underline ${on ? "border-accent bg-accent text-navy-900 hover:text-navy-900" : "border-on-navy/30 bg-navy-800 text-on-navy hover:border-accent hover:text-on-navy"}`;
-          const inner = <><span className="flex items-center justify-between"><l.icon aria-hidden className="size-6" /><span className="text-sm font-extrabold">{l.n}</span></span><span><strong className="block text-lg">{l.t}</strong><span className={`text-sm ${on ? "text-navy-900" : "text-on-navy-muted"}`}>{l.s}</span></span></>;
-          return (
-            <li key={l.n}>
-              {/* A page that is not ready yet is shown as plain text, not a link. */}
-              {isLive(l.href)
-                ? <Link href={l.href} aria-current={on ? "page" : undefined} className={cls}>{inner}</Link>
-                : <div className={cls.replace(" hover:border-accent", "")}>{inner}</div>}
-            </li>
-          );
-        })}
-      </ol>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 border-2 border-on-navy p-3.5">
-        <strong className="text-[15px]">Your SAP core · ECC → S/4HANA</strong>
-        <span className="text-[13px] text-on-navy-muted">RE-FX · FI/CO · PS · PM · MM · SD</span>
-      </div>
-    </figure>
-  );
-}
-
-/**
- * A case study as a flow: where the client started, four numbered steps, and the SAP target with its modules.
- * Vertical on phones, a row from `lg`.
- */
-export function CaseFlow({ from, steps, note, target }:
-  { from: { name: string; note: string }; steps: readonly string[]; note: string; target: { name: string; modules: string[] } }) {
-  return (
-    <figure aria-label={`${from.name}, then ${steps.join(", ")}, into ${target.name}`} className="m-0 grid items-stretch gap-3 bg-surface p-[clamp(1rem,2.5vw,1.75rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)_minmax(0,1.2fr)]">
-      <div className="flex flex-col justify-center border-t-4 border-ink bg-ground p-5">
-        <strong className="text-lg">{from.name}</strong>
-        <span className="text-sm text-muted">{from.note}</span>
-      </div>
-      <div className="flex flex-col justify-center gap-3 px-1 py-2">
-        <ol className="m-0 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
-          {steps.map((s, i) => (
-            <li key={s} className="flex flex-col items-start gap-1 border-t-2 border-accent pt-2">
-              <span className="text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>
-              <strong className="text-[17px]">{s}</strong>
-            </li>
-          ))}
-        </ol>
-        <span className="text-sm text-muted">{note}</span>
-      </div>
-      <div className="flex flex-col gap-3 bg-navy-900 p-5 text-on-navy">
-        <strong className="flex items-center gap-2 text-lg"><ArrowRight aria-hidden className="size-4.5 text-accent" />{target.name}</strong>
-        <ul className="m-0 flex list-none flex-wrap gap-1.5 p-0 text-[13px]">
-          {target.modules.map((m) => <li key={m} className="border border-on-navy/35 px-2.5 py-1">{m}</li>)}
-        </ul>
-      </div>
-    </figure>
   );
 }
 

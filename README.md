@@ -37,10 +37,10 @@ app/
   layout.tsx              header, footer, skip link, Organization JSON-LD, noindex outside production
   globals.css             design tokens — the single source of truth
   page.tsx                Home
-  sap/, sap/consulting|data-migration|btp|managed-services/, 2klicks/, ai-services/, ai-community/, ai-community/join/
-  industries/, case-studies/, case-studies/[slug]/   content from lib/industries.ts and lib/case-studies.ts
+  sap/re-fx|project-systems|fico|support/, migration/, 2klicks/, ai/, ai-community/, ai-community/join/
+  case-studies/, case-studies/[slug]/   content from lib/case-studies.ts (unlisted cases are noindex)
   insights/, insights/<article>/   index from lib/insights.ts; one dedicated page per article
-  about/, about/leadership/, about/csr/, careers/, careers/shambhavi-108/, contact/
+  about/ (leadership at #leadership), about/csr/, careers/, careers/shambhavi-108/, contact/
   legal/privacy|cookies|terms/   legal pages (reviewed by legal counsel)
   [...slug]/page.tsx      interim pages for routes in lib/pages.ts (always noindex)
   actions/                server actions: enquiry, community, shambhavi
@@ -50,7 +50,9 @@ components/
   ui.tsx                  Button, Kicker, Placeholder, PilotLabel, Section, H2, ImagePlaceholder
   sections.tsx            Breadcrumbs, Hero, CredibilityStrip, NumberedGrid, CheckList, TestimonialCard,
                           CaseStudyCard, FAQAccordion, CTABand, StickyMobileCTA
-  diagrams.tsx            SapServicesPanel, AiReferenceArchitecture (semantic HTML, no raster)
+  diagrams.tsx            ModulePanel: the three modules with the migration strip (semantic HTML, no raster)
+  practice.tsx            module-page blocks: WhoFor, ProblemCards, ServiceTable, FeaturedOffer, Callout, CaseCards, PracticeLead
+  Tabs.tsx, CaseFilter.tsx, HashForward.tsx   2Klicks module tabs, case-study filter, old #anchor forwarding (client)
   SiteHeader.tsx          mega-menu + mobile drawer (client)
   SiteFooter.tsx, LeadershipSection.tsx, Shambhavi108.tsx, RoleList.tsx, LegalPage.tsx, Motion.tsx
   EnquiryForm.tsx, ContactEnquiryForm.tsx, CommunityJoinForm.tsx, ShambhaviForm.tsx
@@ -58,7 +60,8 @@ components/
 lib/
   site.ts                 contact details, offices, nav, DEMO_HREF, Organization JSON-LD
   company.ts              credentials, testimonials, leaders, roles, hiring steps, Shambhavi 108 steps
-  case-studies.ts, industries.ts   case studies and industries (from the Texiri Profile 2026)
+  case-studies.ts         case studies (founder brief, Dec 2026, and the Texiri Profile 2026)
+  offers.ts               offer buttons (health check, assessments, workshop) and their prefilled contact links
   insights.ts             Insights article list (home cards and /insights/)
   pages.ts                interim page content; which pages are ready or hidden (isReady, isLive)
   gallery.ts              Life at Texiri photos (Careers) and CSR events with their photos (/about/csr/)

@@ -4,7 +4,7 @@ import { enquirySchema, isFreeMail } from "@/lib/enquiry";
 import { collectErrors } from "@/lib/forms";
 import { s108Schema } from "@/lib/shambhavi";
 
-const enquiry = { name: "Asha Rao", email: "asha@acme.com", company: "Acme", role: "CIO", type: "S/4HANA data migration", phone: "", message: "", consent: true };
+const enquiry = { name: "Asha Rao", email: "asha@acme.com", company: "Acme", role: "CIO", type: "Data migration (Syniti / BODS)", phone: "", message: "", consent: true };
 
 describe("enquirySchema", () => {
   it("accepts a complete enquiry", () => {
@@ -26,6 +26,19 @@ describe("enquirySchema", () => {
   });
   it("rejects unknown enquiry types", () => {
     expect(enquirySchema.safeParse({ ...enquiry, type: "Spam" }).success).toBe(false);
+  });
+  it("requires an enquiry type (the select starts on an empty 'Choose one')", () => {
+    const r = enquirySchema.safeParse({ ...enquiry, type: "" });
+    expect(r.success).toBe(false);
+    if (!r.success) expect(collectErrors(r.error.issues)).toHaveProperty("type");
+  });
+  it("accepts the optional current system and target go-live month", () => {
+    expect(enquirySchema.safeParse({ ...enquiry, currentSystem: "C4RE", targetGoLive: "2027-06" }).success).toBe(true);
+    expect(enquirySchema.safeParse({ ...enquiry, currentSystem: "", targetGoLive: "" }).success).toBe(true);
+  });
+  it("rejects an unknown current system or a go-live that isn't a month", () => {
+    expect(enquirySchema.safeParse({ ...enquiry, currentSystem: "R/3" }).success).toBe(false);
+    expect(enquirySchema.safeParse({ ...enquiry, targetGoLive: "next year" }).success).toBe(false);
   });
 });
 

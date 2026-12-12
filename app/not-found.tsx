@@ -7,9 +7,9 @@ import { NotFoundIllustration } from "@/components/visuals";
 export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: true } };
 
 const links = [
-  { label: "SAP Services", href: "/sap/", d: "Consulting, S/4HANA migration, integration, managed services" },
-  { label: "2Klicks", href: "/2klicks/", d: "Mass data management for SAP RE-FX" },
-  { label: "AI Services", href: "/ai-services/", d: "Strategy, generative AI, ML and MLOps" },
+  { label: "RE-FX & Lease Accounting", href: "/sap/re-fx/", d: "RE-FX, RE Classic to RE-FX, C4RE, IFRS 16" },
+  { label: "SAP data migration", href: "/migration/", d: "Every module, with Syniti ADM and SAP BODS" },
+  { label: "2Klicks", href: "/2klicks/", d: "RE-FX, PS and FI/CO mass data" },
   { label: "Contact", href: "/contact/", d: "Tell us what you are working on" },
 ];
 

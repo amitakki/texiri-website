@@ -11,6 +11,20 @@ Work through this list before pointing www.texiri.com at the new site. Tick each
 - [x] A lawyer has reviewed the Privacy Policy, Cookie Policy and Terms, and the "Draft" badges are removed.
 - [x] The grievance officer and retention periods are filled in on the Privacy Policy.
 
+## 1b. Specialist repositioning (founder brief, Dec 2026)
+From the brief's own launch checklist. Decisions on each are in [content-decisions.md §12](content-decisions.md#12-specialist-repositioning-dec-2026).
+- [ ] Every value the brief left in brackets is confirmed or removed: the missing `[X]` lines and quotes (R4), article #5 (R14), the drafted roles (R15), the Academy ladder (R16), the AI use-case and banner wording (R22, R23) and the drafted SEO titles (R24).
+- [x] Practice lead names, photos and bios: not required; About shows Muttu and Santosh, the RE-FX page shows Muttu (R17).
+- [ ] Real team and office photos, with no placeholder images left (IMG2, IMG3, IMG11–13).
+- [x] At least 3 case studies with outcome numbers: retail (10,000+ leases), utility (20,000+ WBS elements), telecom (days to hours) and Singapore (8,000+ contracts). Quotes carry a role where one is approved (R6); the telecom and Singapore quotes are still to come (R4).
+- [ ] 2Klicks PS and FI/CO object lists confirmed by the 2Klicks product lead.
+- [ ] Assessment and health-check offers priced and scoped (the site states durations only: RE-FX health check 5 working days; PS and finance migration assessments 3 working days).
+- [x] Careers lists evergreen roles and the Texiri Academy (drafts, R15 and R16).
+- [x] 301 redirects in place (`next.config.ts`; see section 7 for the list to test).
+- [ ] SEO title and meta description set on every page as written in the brief (check each page's `<title>` against the brief).
+- [ ] Form submissions tested end to end with the new enquiry types and fields (section 6).
+- [ ] LinkedIn company page updated to the same positioning on launch day.
+
 ## 2. Email (Resend)
 - [ ] Create a Resend account and add the domain `texiri.com`.
 - [ ] Add the SPF, DKIM and (recommended) DMARC DNS records Resend gives you, and wait for the domain to show **Verified**.
@@ -45,7 +59,7 @@ Set these in **Project → Settings → Environment Variables**. "Prod only" mea
 | `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash credentials (optional) | All |
 
 ## 6. Test on the preview deployment
-- [ ] Submit each form (enquiry on `/contact/`, demo on `/2klicks/`, community join, Shambhavi 108). For each one, check that:
+- [ ] Submit each form (enquiry on `/contact/`, demo on `/2klicks/`, community join, Shambhavi 108). Submit the enquiry once with a current system and target go-live filled in, and check the Google Sheet gains those two columns. Open an offer link (for example "Book a RE-FX health check") and check the enquiry type and message are filled in. For each one, check that:
   - the notification email arrives in the right inbox;
   - the acknowledgement email reaches the person who submitted;
   - a row appears in the right tab of the Google Sheet.
@@ -57,7 +71,9 @@ Set these in **Project → Settings → Environment Variables**. "Prod only" mea
 - [ ] Lower the DNS TTL a day ahead, then switch the DNS records to Vercel.
 - [ ] Check that HTTPS works on both hostnames.
 - [ ] Test every old URL redirects to its new page:
-  `/services/`, `/services/single-service/`, `/services/managed-services/`, `/services/data-migration/`, `/mobility-solutions/`, `/2klicks-create/`, `/about/2klicks-update/`, `/2klicks/create/`, `/2klicks/update/`, `/texiri-ai-community/`, `/shambhavi-108/`, `/services/careers/`, `/about/team/`, `/about/contact/`, `/home/footer/`.
+  - Old WordPress site: `/services/`, `/services/single-service/`, `/services/managed-services/`, `/services/data-migration/`, `/mobility-solutions/`, `/2klicks-create/`, `/about/2klicks-update/`, `/2klicks/create/`, `/2klicks/update/`, `/texiri-ai-community/`, `/shambhavi-108/`, `/services/careers/`, `/about/team/`, `/about/contact/`, `/home/footer/`.
+  - Specialist repositioning (Dec 2026): `/sap/` → `/`, `/sap/consulting/` → `/sap/re-fx/`, `/sap/data-migration/` → `/migration/`, `/sap/btp/` and `/sap/managed-services/` → `/sap/support/`, `/ai-services/` → `/ai/`, `/industries/` → `/case-studies/`, `/about/leadership/` → `/about/#leadership`, `/insights/first-ai-use-case/` → `/ai/`.
+  - In a browser: `/sap/consulting/#eam` lands on `/sap/project-systems/` and `/sap/consulting/#finance` on `/sap/fico/`.
 - [ ] Check that `/robots.txt` on production allows crawling and lists the sitemap.
 - [ ] Share `https://www.texiri.com/` in WhatsApp or LinkedIn (or use the LinkedIn Post Inspector / opengraph.xyz) and check the preview shows the logo image. Link previews are cached, so use the inspector's re-scrape button if an old preview appears.
 

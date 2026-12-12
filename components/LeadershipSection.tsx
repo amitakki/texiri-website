@@ -3,13 +3,13 @@ import { Kicker, SiteImage } from "./ui";
 import { images } from "@/lib/images";
 import { leaders } from "@/lib/company";
 
-export function LeadershipSection({ asPage }: { asPage?: boolean }) {
-  const Title = asPage ? "h1" : "h2";
+/** Leadership on the About page (the separate leadership page redirects to /about/#leadership). */
+export function LeadershipSection() {
   return (
     <section id="leadership" aria-labelledby="lead-h" className="scroll-mt-20 border-t-2 border-rule py-section">
-      <div className={`container-content ${asPage ? "hero-enter" : ""}`}>
+      <div className="container-content">
         <Kicker>Leadership</Kicker>
-        <Title id="lead-h" className="m-0 max-w-[18ch] text-h2">Senior people who still work on the projects.</Title>
+        <h2 id="lead-h" className="m-0 max-w-[18ch] text-h2">Senior people who still work on the projects.</h2>
         {leaders.map((l, i) => (
           <article key={l.name} aria-labelledby={`leader-${i}-h`} className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-6 border-t-2 border-ink pt-6 md:grid-cols-2">
             <div className="w-full max-w-[360px]"><SiteImage {...images[l.image]} ratio="aspect-[4/5]" sizes="360px" /></div>

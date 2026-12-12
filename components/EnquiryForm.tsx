@@ -4,7 +4,7 @@ import Link from "next/link";
 import { startTransition, useActionState, useRef, useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
 import { submitEnquiry, type EnquiryState } from "@/app/actions/enquiry";
-import { ENQUIRY_TYPES, enquirySchema, isFreeMail } from "@/lib/enquiry";
+import { CURRENT_SYSTEMS, enquirySchema, ENQUIRY_TYPES, isFreeMail, type EnquiryType } from "@/lib/enquiry";
 import { collectErrors } from "@/lib/forms";
 import { Honeypot } from "./Honeypot";
 import { Turnstile } from "./Turnstile";
@@ -23,7 +23,8 @@ function Field({ id, text, error, hint, children }: { id: string; text: string; 
   );
 }
 
-export function EnquiryForm({ defaultType = "SAP implementation / consulting", headingId }: { defaultType?: (typeof ENQUIRY_TYPES)[number]; headingId: string }) {
+/** With no `defaultType` the select starts on "Choose one", so the visitor picks the type rather than inheriting the first. */
+export function EnquiryForm({ defaultType, defaultMessage, headingId }: { defaultType?: EnquiryType; defaultMessage?: string; headingId: string }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(submitEnquiry, null);
   const [clientErrors, setClientErrors] = useState<Record<string, string>>({});
   const [freeMailHint, setFreeMailHint] = useState(false);
@@ -75,9 +76,25 @@ export function EnquiryForm({ defaultType = "SAP implementation / consulting", h
       </Field>
       <Field id="f-company" text="Company *" error={errors.company}><input id="f-company" name="company" autoComplete="organization" className={input} {...a("company")} /></Field>
       <Field id="f-role" text="Role (optional)" error={errors.role}><input id="f-role" name="role" autoComplete="organization-title" className={input} {...a("role")} /></Field>
-      <div className="sm:col-span-2"><Field id="f-type" text="Enquiry type"><select id="f-type" name="type" defaultValue={defaultType} key={defaultType} className={input}>{ENQUIRY_TYPES.map((t) => <option key={t}>{t}</option>)}</select></Field></div>
+      <div className="sm:col-span-2">
+        <Field id="f-type" text="Enquiry type *" error={errors.type}>
+          <select id="f-type" name="type" defaultValue={defaultType ?? ""} key={defaultType} className={input} {...a("type")}>
+            <option value="" disabled>Choose one</option>
+            {ENQUIRY_TYPES.map((t) => <option key={t}>{t}</option>)}
+          </select>
+        </Field>
+      </div>
+      <Field id="f-currentSystem" text="Current system (optional)">
+        <select id="f-currentSystem" name="currentSystem" defaultValue="" className={input}>
+          <option value="">Not sure / not applicable</option>
+          {CURRENT_SYSTEMS.map((s) => <option key={s}>{s}</option>)}
+        </select>
+      </Field>
+      <Field id="f-targetGoLive" text="Target go-live date (optional)" error={errors.targetGoLive}>
+        <input id="f-targetGoLive" name="targetGoLive" type="month" min="2026-01" className={input} {...a("targetGoLive")} />
+      </Field>
       <Field id="f-phone" text="Phone (optional)"><input id="f-phone" name="phone" type="tel" autoComplete="tel" className={input} /></Field>
-      <div className="sm:col-span-2"><Field id="f-message" text="Message"><textarea id="f-message" name="message" rows={4} className={`${input} py-2`} /></Field></div>
+      <div className="sm:col-span-2"><Field id="f-message" text="Message"><textarea id="f-message" name="message" rows={4} defaultValue={defaultMessage} key={defaultMessage} className={`${input} py-2`} /></Field></div>
       <div className="sm:col-span-2">
         <label className="grid cursor-pointer grid-cols-[24px_1fr] items-start gap-2.5 text-sm">
           <input id="f-consent" name="consent" type="checkbox" className="m-0 size-5.5 accent-navy-900" {...a("consent")} />

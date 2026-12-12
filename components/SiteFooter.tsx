@@ -5,13 +5,12 @@ import { FooterColumns } from "./FooterColumns";
 import { isLive } from "@/lib/pages";
 import { contact, offices } from "@/lib/site";
 
+// Specialist repositioning (founder brief, Dec 2026). CSR drops out automatically while its page isn't ready (isLive).
 const cols: { title: string; links: [string, string][] }[] = [
-  { title: "SAP Services", links: [["Overview", "/sap/"], ["SAP Consulting", "/sap/consulting/"], ["S/4HANA, Data Migration & MDG", "/sap/data-migration/"], ["SAP BTP & Development", "/sap/btp/"], ["Managed Services", "/sap/managed-services/"], ["2Klicks migration tools", "/2klicks/"]] },
-  { title: "AI Services", links: [["Overview", "/ai-services/"], ["AI Strategy & Readiness", "/ai-services/#engagement"], ["Generative AI & RAG", "/ai-services/#generative-ai"], ["MLOps & Governance", "/ai-services/#governance"]] },
-  { title: "Explore", links: [["Industries", "/industries/"], ["Case Studies", "/case-studies/"], ["Insights", "/insights/"], ["AI Community", "/ai-community/"], ["Join the community", "/ai-community/join/"]] },
-  { title: "Company", links: [["About", "/about/"], ["Leadership", "/about/leadership/"], ["CSR", "/about/csr/"], ["Careers", "/careers/"], ["Shambhavi 108", "/careers/shambhavi-108/"], ["Contact", "/contact/"]] },
+  { title: "SAP Expertise", links: [["RE-FX & Lease Accounting", "/sap/re-fx/"], ["Project Systems", "/sap/project-systems/"], ["Finance (FICO)", "/sap/fico/"], ["Support & extensions", "/sap/support/"]] },
+  { title: "Migration & AI", links: [["SAP data migration", "/migration/"], ["2Klicks", "/2klicks/"], ["AI for SAP", "/ai/"]] },
+  { title: "Company", links: [["About", "/about/"], ["Case studies", "/case-studies/"], ["Insights", "/insights/"], ["Careers", "/careers/"], ["Shambhavi 108", "/careers/shambhavi-108/"], ["AI Community", "/ai-community/"], ["CSR", "/about/csr/"], ["Contact", "/contact/"]] },
 ];
-
 
 export function SiteFooter() {
   const visibleCols = cols.map((c) => ({ ...c, links: c.links.filter(([, href]) => isLive(href)) as [string, string][] })).filter((c) => c.links.length > 0);
@@ -21,7 +20,7 @@ export function SiteFooter() {
         <div className="grid gap-8 border-b-2 border-on-navy/20 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div className="flex flex-col gap-4">
             <Image src="/texiri-logo.png" alt="Texiri Solutions" width={128} height={47} />
-            <p className="m-0 max-w-[34ch] text-[15px] text-on-navy-muted">An SAP consultancy: implementation, S/4HANA migration, SAP BTP and managed services, with our own proprietary 2Klicks migration tools.</p>
+            <p className="m-0 max-w-[40ch] text-[15px] text-on-navy-muted">Texiri Solutions is an SAP specialist in RE-FX, Project Systems and Finance, and an SAP data migration practice built on Syniti ADM / ADMM, SAP BODS and our own tools.</p>
           </div>
           <div className="grid gap-6 text-[15px] sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <address className="flex flex-col gap-1.5 not-italic">

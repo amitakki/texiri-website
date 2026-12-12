@@ -44,20 +44,22 @@ export function Prose({ children }: { children: ReactNode }) {
 }
 
 /**
- * A numbered article section: the body text with its illustration beside it from `lg` (stacked below on smaller
+ * A numbered article section: the body text with its illustration (if any) beside it from `lg` (stacked below on smaller
  * screens), then any full-width content (`children`) such as a timeline, stat tiles or cards.
  */
-export function Part({ id, n, title, body, image, children }: { id: string; n: string; title: string; body: ReactNode; image: SiteImageData; children?: ReactNode }) {
+export function Part({ id, n, title, body, image, children }: { id: string; n: string; title: string; body: ReactNode; image?: SiteImageData; children?: ReactNode }) {
   return (
     <section aria-labelledby={`${id}-h`} className="pb-[clamp(3rem,6vw,5rem)]">
       <div className="container-content">
         <h2 id={`${id}-h`} className="mb-6 mt-0 border-t-2 border-ink pt-6 text-[clamp(1.625rem,3vw,2.25rem)] leading-tight">
           <span className="mr-3 text-accent-700">{n}</span>{title}
         </h2>
-        <div className="grid items-start gap-x-[clamp(2rem,4vw,4rem)] gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-          <Prose>{body}</Prose>
-          <SiteImage {...image} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" className="lg:sticky lg:top-24" />
-        </div>
+        {image ? (
+          <div className="grid items-start gap-x-[clamp(2rem,4vw,4rem)] gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+            <Prose>{body}</Prose>
+            <SiteImage {...image} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" className="lg:sticky lg:top-24" />
+          </div>
+        ) : <Prose>{body}</Prose>}
         {children}
       </div>
     </section>

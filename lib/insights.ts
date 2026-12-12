@@ -7,13 +7,27 @@ import { images, type SiteImageData } from "./images";
  * newest first, and `published` no earlier than the newest source the article cites.
  */
 // TODO(cms, step 8): Article from Sanity.
-export type Article = { href: string; title: string; category: string; excerpt: string; published: string; readTime: string; image: SiteImageData; ready: boolean };
+/** Insights categories (founder brief, Dec 2026). The home page shows only articles in these. */
+export const INSIGHT_CATEGORIES = ["RE-FX & IFRS 16", "Project Systems", "Finance", "Migration", "AI for SAP"] as const;
+
+export type Article = { href: string; title: string; category: (typeof INSIGHT_CATEGORIES)[number]; excerpt: string; published: string; readTime: string; image: SiteImageData; ready: boolean };
 
 export const articles: Article[] = [
   {
+    // Drafted from the founder brief (Dec 2026) for sign-off: content decisions §12. Stays hidden until ready.
+    href: "/insights/re-fx-lease-sync-ai/",
+    title: "Does RE-FX match your signed leases?",
+    category: "AI for SAP",
+    excerpt: "Over the years, what is in RE-FX drifts away from what was signed. How AI can read lease documents, compare them with RE-FX and flag every mismatch for your team to review.",
+    published: "2026-12-12",
+    readTime: "5 min read",
+    image: images.articleLeaseSync,
+    ready: false,
+  },
+  {
     href: "/insights/re-fx-after-go-live/",
     title: "RE-FX after go-live: keeping lease data clean",
-    category: "RE-FX & Lease Accounting",
+    category: "RE-FX & IFRS 16",
     excerpt: "Where SAP RE-FX data drifts after go-live, how it shows up at period-end, and a monthly routine that keeps it clean.",
     // Cites the IASB feedback statement of 23 November 2026.
     published: "2026-11-24",
@@ -24,21 +38,11 @@ export const articles: Article[] = [
   {
     href: "/insights/ecc-2027-start-with-the-data/",
     title: "ECC mainstream maintenance ends in 2027. Start with the data.",
-    category: "S/4HANA & Migration",
+    category: "Migration",
     excerpt: "Whichever route you take to S/4HANA, the work that decides your timeline is the data, and most of it can start on ECC today.",
     published: "2026-10-14",
     readTime: "7 min read",
     image: images.articleEcc,
-    ready: true,
-  },
-  {
-    href: "/insights/first-ai-use-case/",
-    title: "Choosing your first AI use case in one day",
-    category: "AI",
-    excerpt: "How to get from a long list of ideas to a ranked shortlist and a first pilot with an owner, data and a target in one working day.",
-    published: "2026-09-03",
-    readTime: "8 min read",
-    image: images.articleAi,
     ready: true,
   },
 ];

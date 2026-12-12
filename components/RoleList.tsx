@@ -4,7 +4,7 @@ import { useState } from "react";
 import { ArrowRight, Plus } from "lucide-react";
 import { CAREERS_EMAIL, roles, type RoleTeam } from "@/lib/company";
 
-const FILTERS: ("All" | RoleTeam)[] = ["All", "SAP", "AI", "Early career"];
+const FILTERS: ("All" | RoleTeam)[] = ["All", "SAP", "Migration", "Development", "AI"];
 
 export function RoleList({ headingId }: { headingId: string }) {
   const [team, setTeam] = useState<(typeof FILTERS)[number]>("All");

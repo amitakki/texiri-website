@@ -20,7 +20,7 @@ export type InterimPage = {
   ready?: boolean;
 };
 
-// None left: the four AI sub-pages were merged into /ai-services/ (content decision A2), the Community events and
+// None left: the AI sub-pages were merged into /ai/ (specialist repositioning, Dec 2026), the Community events and
 // learning-path stubs into /ai-community/ (X9), and /insights/ became a dedicated page (Nov 2026). Merged URLs
 // redirect in next.config.ts.
 export const interimPages: Record<string, InterimPage> = {};
