@@ -32,41 +32,47 @@ export const offices: Office[] = [
 
 export type Vertical = "sap" | "ai" | "community";
 export type NavLink = { label: string; href: string; description?: string };
-/** `match` is the path prefix that marks the item as current, when it differs from `href`. */
-export type NavItem = NavLink & { vertical?: Vertical; match?: string; mega?: { links: NavLink[]; feature: NavLink & { kicker: string } } };
+/**
+ * `match` lists the path prefixes that mark the item as current, when they differ from `href`. A dropdown (`menu`) has
+ * no overview page of its own, so its `href` is only used for matching; `feature` is an optional highlighted card.
+ */
+export type NavItem = NavLink & { vertical?: Vertical; match?: string[]; menu?: { links: NavLink[]; feature?: NavLink & { kicker: string } } };
 
+// Specialist repositioning (founder brief, Dec 2026): three module pages, support, migration and AI for SAP.
 export const primaryNav: NavItem[] = [
   {
-    label: "SAP Services", href: "/sap/", vertical: "sap",
-    mega: {
+    label: "SAP Expertise", href: "/sap/", vertical: "sap",
+    menu: {
       links: [
-        { label: "SAP Consulting", href: "/sap/consulting/", description: "Implementation and consulting. RE-FX & lease accounting, FI/CO, PS, PM, MM, SD." },
-        { label: "S/4HANA, Data Migration & MDG", href: "/sap/data-migration/", description: "Greenfield, brownfield or bluefield, with BODS, Syniti ADM and 2Klicks." },
-        { label: "SAP BTP & Development", href: "/sap/btp/", description: "ABAP, Fiori/UI5, RAP, BTP extensions and integration." },
-        { label: "SAP Managed Services", href: "/sap/managed-services/", description: "Basis to functional support, plus consultants on demand." },
+        { label: "RE-FX & Lease Accounting", href: "/sap/re-fx/", description: "RE-FX, RE Classic to RE-FX, C4RE, IFRS 16 and ASC 842." },
+        { label: "Project Systems", href: "/sap/project-systems/", description: "Capital projects: WBS, budgets, costs and settlement to assets." },
+        { label: "Finance (FICO)", href: "/sap/fico/", description: "GL, controlling and asset accounting, from lease to ledger." },
+        { label: "Support & extensions", href: "/sap/support/", description: "Support, consultants and development for RE-FX, PS and FICO." },
       ],
-      feature: { kicker: "Our SAP tools", label: "2Klicks", href: "/2klicks/", description: "SAP RE-FX mass data: up to 10× faster, up to 75% lower cost." },
     },
   },
   {
-    label: "AI Services", href: "/ai-services/", vertical: "ai",
-    // Sections of the one AI Services page (content decision A2).
-    mega: {
+    label: "Migration", href: "/migration/", vertical: "sap", match: ["/migration/", "/2klicks/"],
+    menu: {
       links: [
-        { label: "AI Strategy & Readiness", href: "/ai-services/#engagement", description: "Workshop, data readiness and a prioritised use-case roadmap." },
-        { label: "Generative AI & RAG", href: "/ai-services/#generative-ai", description: "Knowledge systems, assistants and document intelligence." },
-        { label: "Machine Learning & Forecasting", href: "/ai-services/#machine-learning", description: "Predictive analytics, forecasting and optimisation." },
-        { label: "MLOps & AI Governance", href: "/ai-services/#governance", description: "Pipelines, drift monitoring, EU AI Act and ISO/IEC 42001." },
+        { label: "SAP data migration", href: "/migration/", description: "Every module, with Syniti ADM / ADMM and SAP BODS." },
+        { label: "2Klicks", href: "/2klicks/", description: "RE-FX, PS and FI/CO mass data from one Excel template." },
       ],
-      feature: { kicker: "Start here", label: "Request an AI readiness workshop", href: "/contact/?type=ai", description: "One day. A ranked list of use cases at the end." },
     },
   },
-  { label: "Industries", href: "/industries/" },
-  { label: "Case Studies", href: "/case-studies/" },
+  { label: "AI for SAP", href: "/ai/", vertical: "ai" },
+  { label: "Case studies", href: "/case-studies/" },
   { label: "Insights", href: "/insights/" },
-  { label: "About", href: "/about/" },
-  { label: "Careers", href: "/careers/" },
-  { label: "Community", href: "/ai-community/", vertical: "community" },
+  {
+    label: "Company", href: "/about/", match: ["/about/", "/careers/", "/ai-community/"],
+    menu: {
+      links: [
+        { label: "About", href: "/about/", description: "An SAP specialist, founded by an SAP engineer." },
+        { label: "Careers", href: "/careers/", description: "Become a RE-FX, PS, FICO or data migration specialist." },
+        { label: "AI Community", href: "/ai-community/", description: "Sessions, workshops and projects for anyone curious about AI." },
+      ],
+    },
+  },
 ];
 
 export const verticalCta: Record<Vertical, { label: string; short: string; href: string; className: string }> = {
@@ -77,7 +83,7 @@ export const verticalCta: Record<Vertical, { label: string; short: string; href:
 
 export function verticalFor(pathname: string): Vertical {
   if (pathname.startsWith("/ai-community")) return "community";
-  if (pathname.startsWith("/ai-services")) return "ai";
+  if (pathname.startsWith("/ai/")) return "ai";
   return "sap";
 }
 

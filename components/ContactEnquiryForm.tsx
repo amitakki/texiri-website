@@ -1,13 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { ENQUIRY_TYPES } from "@/lib/enquiry";
+import { OFFERS, TYPE_PARAM } from "@/lib/offers";
 import { EnquiryForm } from "./EnquiryForm";
 
-const TYPE_PARAM: Record<string, (typeof ENQUIRY_TYPES)[number]> = { ai: "AI Services", "ai-review": "AI production-readiness review", "2klicks": "2Klicks demo", migration: "S/4HANA data migration", partner: "Partnership" };
-
-/** Reads ?type= on the client so /contact/ can stay a static page. Render inside <Suspense>. */
+/** Reads ?type= and ?offer= on the client so /contact/ can stay a static page. Render inside <Suspense>. */
 export function ContactEnquiryForm({ headingId }: { headingId: string }) {
-  const type = useSearchParams().get("type");
-  return <EnquiryForm defaultType={(type && TYPE_PARAM[type]) || undefined} headingId={headingId} />;
+  const params = useSearchParams();
+  const type = params.get("type");
+  const offerKey = params.get("offer");
+  const offer = offerKey && offerKey in OFFERS ? OFFERS[offerKey as keyof typeof OFFERS] : undefined;
+  return <EnquiryForm defaultType={(type && TYPE_PARAM[type]) || undefined} defaultMessage={offer?.message} headingId={headingId} />;
 }

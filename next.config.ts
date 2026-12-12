@@ -40,36 +40,46 @@ const config: NextConfig = {
     const headers = isProd ? securityHeaders : [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }];
     return [{ source: "/:path*", headers }];
   },
-  // 301 map from the old WordPress URLs.
+  // 301 map. Every old URL goes straight to its final page (no chains). Fragments (#eam, #finance) never reach the
+  // server, so /sap/re-fx/ forwards the old /sap/consulting/#… anchors itself (components/HashForward.tsx).
   async redirects() {
     return [
-      ["/services/single-service/", "/sap/consulting/"],
-      ["/services/managed-services/", "/sap/managed-services/"],
-      ["/services/data-migration/", "/sap/data-migration/"],
-      ["/mobility-solutions/", "/sap/"],
-      ["/sap/mobility/", "/sap/"],
+      // Old WordPress site.
+      ["/services/single-service/", "/sap/re-fx/"],
+      ["/services/managed-services/", "/sap/support/"],
+      ["/services/data-migration/", "/migration/"],
+      ["/mobility-solutions/", "/"],
+      ["/sap/mobility/", "/"],
       ["/2klicks-create/", "/2klicks/"],
       ["/about/2klicks-update/", "/2klicks/"],
-      // 2Klicks Create and Update merged into one page (Nov 2026).
-      ["/2klicks/create/", "/2klicks/"],
-      ["/2klicks/update/", "/2klicks/"],
       ["/texiri-ai-community/", "/ai-community/"],
       ["/shambhavi-108/", "/careers/shambhavi-108/"],
       ["/services/careers/", "/careers/"],
-      ["/about/team/", "/about/leadership/"],
+      ["/about/team/", "/about/#leadership"],
       ["/about/contact/", "/contact/"],
-      ["/services/", "/sap/"],
+      ["/services/", "/"],
       ["/home/footer/", "/"],
-      // SAP Integration became SAP BTP & Development (review, Oct 2026).
-      ["/sap/integration/", "/sap/btp/"],
-      // The AI sub-pages merged into one AI Services page (Nov 2026).
-      ["/ai-services/strategy-readiness/", "/ai-services/#engagement"],
-      ["/ai-services/generative-ai/", "/ai-services/#generative-ai"],
-      ["/ai-services/machine-learning/", "/ai-services/#machine-learning"],
-      ["/ai-services/mlops-governance/", "/ai-services/#governance"],
+      // 2Klicks Create and Update merged into one page (Nov 2026).
+      ["/2klicks/create/", "/2klicks/"],
+      ["/2klicks/update/", "/2klicks/"],
       // The Community events and learning-path stubs became sections of the Community page (Nov 2026).
       ["/ai-community/events/", "/ai-community/#events"],
       ["/ai-community/learning-paths/", "/ai-community/#paths"],
+      // Specialist repositioning (founder brief, Dec 2026): 4 SAP pillars, industries and AI Services replaced.
+      ["/sap/", "/"],
+      ["/sap/consulting/", "/sap/re-fx/"],
+      ["/sap/integration/", "/sap/support/"],
+      ["/sap/btp/", "/sap/support/"],
+      ["/sap/managed-services/", "/sap/support/"],
+      ["/sap/data-migration/", "/migration/"],
+      ["/ai-services/", "/ai/"],
+      ["/ai-services/strategy-readiness/", "/ai/"],
+      ["/ai-services/generative-ai/", "/ai/"],
+      ["/ai-services/machine-learning/", "/ai/"],
+      ["/ai-services/mlops-governance/", "/ai/"],
+      ["/industries/", "/case-studies/"],
+      ["/about/leadership/", "/about/#leadership"],
+      ["/insights/first-ai-use-case/", "/ai/"],
     ].map(([source, destination]) => ({ source, destination, permanent: true }))
       // Demo requests live in the form on the 2Klicks page.
       .concat({ source: "/2klicks/demo/", destination: "/2klicks/#demo", permanent: false });

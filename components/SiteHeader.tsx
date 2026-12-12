@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "lucide-react";
 import { primaryNav, verticalCta, verticalFor } from "@/lib/site";
 
 const accentBar = { sap: "border-accent", ai: "border-ai", community: "border-com" } as const;
@@ -56,9 +56,10 @@ export function SiteHeader({ hidden = [] }: { hidden?: string[] }) {
 
   // Pages that are not ready (see lib/pages.ts) are dropped from the menus.
   const nav = primaryNav
-    .filter((item) => !hidden.includes(item.href))
-    .map((item) => (item.mega ? { ...item, mega: { ...item.mega, links: item.mega.links.filter((l) => !hidden.includes(l.href)) } } : item));
-  const active = (item: (typeof primaryNav)[number]) => pathname.startsWith(item.match ?? item.href);
+    .map((item) => (item.menu ? { ...item, menu: { ...item.menu, links: item.menu.links.filter((l) => !hidden.includes(l.href)) } } : item))
+    .filter((item) => (item.menu ? item.menu.links.length > 0 : !hidden.includes(item.href)));
+  const active = (item: (typeof primaryNav)[number]) => (item.match ?? [item.href]).some((m) => pathname.startsWith(m));
+  const menuId = (label: string) => `menu-${label.toLowerCase().replace(/[^a-z]+/g, "-")}`;
   const bar = (item: (typeof primaryNav)[number]) => (active(item) ? accentBar[item.vertical ?? "sap"] : "border-transparent");
 
   return (
@@ -72,8 +73,8 @@ export function SiteHeader({ hidden = [] }: { hidden?: string[] }) {
 
         <nav aria-label="Primary" className="ml-auto hidden h-18 items-stretch xl:flex">
           {nav.map((item) =>
-            item.mega ? (
-              <button key={item.label} type="button" aria-expanded={open === item.label} aria-controls={open === item.label ? `mega-${item.vertical}` : undefined}
+            item.menu ? (
+              <button key={item.label} type="button" aria-expanded={open === item.label} aria-controls={open === item.label ? menuId(item.label) : undefined}
                 onClick={() => setOpen(open === item.label ? null : item.label)}
                 className={`-mb-0.5 flex items-center gap-1 whitespace-nowrap border-b-3 px-2.5 text-sm font-semibold hover:text-accent-700 ${bar(item)}`}>
                 {item.label}<ChevronDown aria-hidden className={`size-4 transition-transform duration-200 ${open === item.label ? "rotate-180" : ""}`} />
@@ -96,39 +97,39 @@ export function SiteHeader({ hidden = [] }: { hidden?: string[] }) {
         </button>
       </div>
 
-      {nav.filter((i) => i.mega && open === i.label).map((item) => (
-        <div key={item.label} id={`mega-${item.vertical}`} role="region" aria-label={item.label} className="animate-drop absolute inset-x-0 top-full hidden border-b-2 border-rule bg-ground shadow-xl xl:block">
-          <div className="container-content pt-6">
-            <Link href={item.href} onClick={close} className="inline-flex min-h-11 items-center gap-2 font-extrabold no-underline">
-              {item.label} overview<ArrowRight aria-hidden className="size-4.5" />
-            </Link>
+      {nav.filter((i) => i.menu && open === i.label).map((item) => {
+        const { links, feature } = item.menu!;
+        return (
+          <div key={item.label} id={menuId(item.label)} role="region" aria-label={item.label} className="animate-drop absolute inset-x-0 top-full hidden border-b-2 border-rule bg-ground shadow-xl xl:block">
+            <div className={`container-content grid gap-6 py-8 ${feature ? "grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.2fr)]" : "grid-cols-4"}`}>
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} onClick={close} aria-current={pathname.startsWith(l.href) ? "page" : undefined}
+                  className={`flex flex-col gap-1.5 border-t-2 pt-4 no-underline ${item.vertical === "ai" ? "border-ai" : "border-ink"}`}>
+                  <span className="text-base font-extrabold">{l.label}</span>
+                  <span className="text-sm text-muted">{l.description}</span>
+                </Link>
+              ))}
+              {feature && (
+                <Link href={feature.href} onClick={close} className="row-span-2 flex flex-col gap-2 bg-navy-900 p-4 text-on-navy no-underline hover:bg-navy-800 hover:text-on-navy">
+                  <span className={`text-xs font-semibold uppercase tracking-[0.1em] ${item.vertical === "ai" ? "text-ai" : "text-accent"}`}>{feature.kicker}</span>
+                  <span className="text-lg font-extrabold">{feature.label}</span>
+                  <span className="text-sm text-on-navy-muted">{feature.description}</span>
+                </Link>
+              )}
+            </div>
           </div>
-          <div className="container-content grid grid-cols-[repeat(3,minmax(0,1fr))_minmax(0,1.2fr)] gap-6 pb-8 pt-4">
-            {item.mega!.links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={close} className={`flex flex-col gap-1.5 border-t-2 pt-4 no-underline ${item.vertical === "ai" ? "border-ai" : "border-ink"}`}>
-                <span className="text-base font-extrabold">{l.label}</span>
-                <span className="text-sm text-muted">{l.description}</span>
-              </Link>
-            ))}
-            <Link href={item.mega!.feature.href} onClick={close} className="row-span-2 flex flex-col gap-2 bg-navy-900 p-4 text-on-navy no-underline hover:bg-navy-800 hover:text-on-navy">
-              <span className={`text-xs font-semibold uppercase tracking-[0.1em] ${item.vertical === "ai" ? "text-ai" : "text-accent"}`}>{item.mega!.feature.kicker}</span>
-              <span className="text-lg font-extrabold">{item.mega!.feature.label}</span>
-              <span className="text-sm text-on-navy-muted">{item.mega!.feature.description}</span>
-            </Link>
-          </div>
-        </div>
-      ))}
+        );
+      })}
 
       {drawer && (
         <nav ref={drawerNav} id="mobile-nav" aria-label="Primary" className="animate-drop absolute inset-x-0 top-full max-h-[calc(100dvh-72px)] overflow-auto overscroll-contain border-b-2 border-rule bg-ground shadow-xl xl:hidden">
           <div className="container-content flex flex-col pb-6 pt-2">
-            {nav.map((item) => item.mega ? (
+            {nav.map((item) => item.menu ? (
               <details key={item.label} className="group border-b border-hairline">
                 <summary className="flex min-h-13 items-center justify-between font-bold">{item.label}<ChevronDown aria-hidden className="size-4.5 transition-transform duration-200 group-open:rotate-180" /></summary>
                 <div className="flex flex-col pb-3 pl-4">
-                  <Link href={item.href} onClick={close} className="flex min-h-11 items-center font-bold no-underline">Overview</Link>
-                  {item.mega.links.map((l) => <Link key={l.href} href={l.href} onClick={close} className="flex min-h-11 items-center no-underline">{l.label}</Link>)}
-                  <Link href={item.mega.feature.href} onClick={close} className="flex min-h-11 items-center font-bold no-underline">{item.mega.feature.label}</Link>
+                  {item.menu.links.map((l) => <Link key={l.href} href={l.href} onClick={close} className="flex min-h-11 items-center no-underline">{l.label}</Link>)}
+                  {item.menu.feature && <Link href={item.menu.feature.href} onClick={close} className="flex min-h-11 items-center font-bold no-underline">{item.menu.feature.label}</Link>}
                 </div>
               </details>
             ) : (
