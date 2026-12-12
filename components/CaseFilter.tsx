@@ -1,0 +1,31 @@
+"use client";
+
+import { useState } from "react";
+import { CaseStudyCard } from "./sections";
+
+export type CaseCardData = { slug: string; href: string; tagLine: string; title: string; metric: string; metricLabel: string; summary: string; modules: string[] };
+
+/** Module filter chips over the case-study cards (founder brief, Dec 2026). Same pattern as the careers role filter. */
+export function CaseFilter({ cases, modules }: { cases: CaseCardData[]; modules: readonly string[] }) {
+  const [active, setActive] = useState<string>("All");
+  const list = cases.filter((c) => active === "All" || c.modules.includes(active));
+  return (
+    <>
+      <div role="group" aria-label="Filter case studies by module" className="flex flex-wrap">
+        {["All", ...modules].map((m) => (
+          <button key={m} type="button" aria-pressed={active === m} onClick={() => setActive(m)}
+            className={`-ml-0.5 min-h-11 border-2 border-ink px-4 text-sm font-bold first:ml-0 ${active === m ? "bg-ink text-ground" : "bg-transparent text-ink hover:bg-ink/5"}`}>{m}</button>
+        ))}
+      </div>
+      <p aria-live="polite" className="sr-only">{list.length} case {list.length === 1 ? "study" : "studies"} shown</p>
+      <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-x-6 gap-y-12 p-0 lg:grid-cols-2">
+        {list.map((c) => (
+          <li key={c.slug} className="flex flex-col gap-3">
+            <CaseStudyCard sector={c.tagLine} title={c.title} metric={c.metric} metricLabel={c.metricLabel} href={c.href} />
+            <p className="m-0 text-[15px] text-muted">{c.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </>
+  );
+}
