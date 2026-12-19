@@ -13,7 +13,7 @@ Work through this list before pointing www.texiri.com at the new site. Tick each
 
 ## 1b. Specialist repositioning (founder brief, Dec 2026)
 From the brief's own launch checklist. Decisions on each are in [content-decisions.md §12](content-decisions.md#12-specialist-repositioning-dec-2026).
-- [ ] Every value the brief left in brackets is confirmed or removed: the missing `[X]` lines and quotes (R4), article #5 (R14), the drafted roles (R15), the Academy ladder (R16), the AI use-case and banner wording (R22, R23) and the drafted SEO titles (R24).
+- [ ] Every value the brief left in brackets is confirmed or removed: the missing `[X]` lines and quotes (R4). Article #5, the roles, the Academy ladder, the AI wording and the SEO titles were approved on 19 Dec 2026 (R14–R16, R22–R24).
 - [x] Practice lead names, photos and bios: not required; About shows Muttu and Santosh, the RE-FX page shows Muttu (R17).
 - [ ] Real team and office photos, with no placeholder images left (IMG2, IMG3, IMG11–13).
 - [x] At least 3 case studies with outcome numbers: retail (10,000+ leases), utility (20,000+ WBS elements), telecom (days to hours) and Singapore (8,000+ contracts). Quotes carry a role where one is approved (R6); the telecom and Singapore quotes are still to come (R4).
