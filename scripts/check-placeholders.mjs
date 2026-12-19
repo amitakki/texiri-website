@@ -13,6 +13,9 @@ const strict = process.argv.includes("--strict");
 const withManifest = process.argv.includes("--manifest");
 // The built-in photos used until the first publish from /admin/: their placeholders are counted with --manifest.
 const SKIP = [join("components", "ui.tsx"), join("lib", "photos", "defaults.ts")];
+// Badges whose display depends on the published photo manifest, not on the code: --manifest counts them instead.
+// (The CSR page shows "EXAMPLE EVENT" only while no real event is published.)
+const SKIP_LINES = [[join("app", "about", "csr", "page.tsx"), "<Placeholder>EXAMPLE EVENT</Placeholder>"]];
 
 function* files(dir) {
   for (const name of readdirSync(dir)) {
@@ -28,6 +31,7 @@ for (const root of ROOTS) {
     // The Placeholder component itself isn't content; the default photos are checked with --manifest.
     if (SKIP.some((s) => file.endsWith(s))) continue;
     readFileSync(file, "utf8").split(/\r?\n/).forEach((line, i) => {
+      if (SKIP_LINES.some(([f, text]) => file.endsWith(f) && line.includes(text))) return;
       const m = line.match(MARKERS);
       if (m) hits.push({ file: relative(".", file).replaceAll("\\", "/"), line: i + 1, marker: m[0], text: line.trim().slice(0, 110) });
     });

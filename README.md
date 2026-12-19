@@ -1,11 +1,11 @@
 # Texiri Solutions — website (Next.js)
 
-The new www.texiri.com, replacing the WordPress site. It covers SAP Services, 2Klicks, AI Services, the TEXIRI AI Community, careers and Shambhavi 108.
+The new www.texiri.com, replacing the WordPress site. It covers the SAP modules (RE-FX, Project Systems, FICO, Support), SAP data migration, 2Klicks, AI for SAP, the TEXIRI AI Community, Insights, careers (with job openings) and Shambhavi 108.
 
-**Status:** steps 1–6 of 10 are built, and the review fixes are in: the forms deliver submissions, the legal pages are reviewed by legal counsel, there are SEO and security headers, and tests and CI are set up. Next come steps 7–10: CRM, CMS, consent banner and analytics, and launch. Before launch, work through [docs/launch-checklist.md](docs/launch-checklist.md). Open content questions are in [docs/content-decisions.md](docs/content-decisions.md).
+**Status:** steps 1–6 of 10 are built, and the review fixes are in: the forms deliver submissions, the legal pages are reviewed by legal counsel, there are SEO and security headers, and tests and CI are set up. The hidden admin page (`/admin/`) manages photos, job openings and settings. Next come steps 7–10: CRM, CMS, consent banner and analytics, and launch. Before launch, work through [docs/launch-checklist.md](docs/launch-checklist.md). Open content questions are in [docs/content-decisions.md](docs/content-decisions.md).
 
 ## Stack
-Next.js 15 (App Router, React Server Components, static pages) · TypeScript strict · Tailwind CSS v4 (tokens in `app/globals.css` `@theme`) · lucide-react · next/font (Archivo) · Zod · Cloudflare Turnstile · Resend (email) · Google Sheets (via Apps Script) · Vitest · Playwright + axe.
+Next.js 15 (App Router, React Server Components, static pages) · TypeScript strict · Tailwind CSS v4 (tokens in `app/globals.css` `@theme`) · lucide-react · next/font (Archivo) · Zod · Cloudflare Turnstile · Resend (email) · Google Sheets (via Apps Script) · Vercel Blob (photos, job openings, admin settings) · Upstash (optional rate limit) · Vitest · Playwright + axe. Hosted on Vercel. Node 22 (the version CI uses).
 
 ## Setup
 ```bash
@@ -15,6 +15,10 @@ npm run dev                  # http://localhost:3000
 ```
 With no delivery keys set, local form submissions are accepted and only the form name is logged. Set the Turnstile test keys from `.env.example` to try the widget.
 
+**To use the admin page locally:** run `node scripts/hash-admin-password.mjs "a password"`, paste the two lines it prints (`ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET`) into `.env.local`, restart `npm run dev`, and sign in at http://localhost:3000/admin/. Without a Blob token, uploads, job openings and settings are stored in `.data/` (git-ignored).
+
+**Before the first e2e run:** `npx playwright install chromium`.
+
 ## Scripts
 | Command | What it does |
 | --- | --- |
@@ -23,14 +27,14 @@ With no delivery keys set, local form submissions are accepted and only the form
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | ESLint (`eslint.config.mjs`: next core-web-vitals + TypeScript) |
 | `npm run format` | Prettier with the Tailwind class-sorting plugin |
-| `npm test` | Vitest unit tests (`tests/unit/`): schemas, form helpers, lead delivery |
-| `npm run test:e2e` | Playwright against a production build (run `npm run build` first): every route loads, one `<h1>`, no serious axe violations, navigation, forms, headers, redirects |
-| `node scripts/generate-placeholder-images.mjs` | Regenerates the placeholder illustrations |
+| `npm test` | Vitest unit tests (`tests/unit/`): schemas, form helpers, lead delivery, admin session and login limit, photos, job openings, settings |
+| `npm run test:e2e` | Playwright against a production build (run `npm run build` first): every route loads, one `<h1>`, no serious axe violations, navigation, forms, headers, redirects, and the admin page (`e2e/admin.spec.ts`, with its own test password and `.data-e2e/` storage set in `playwright.config.ts`) |
+| `node scripts/generate-placeholder-images.mjs` | Regenerates the article illustrations and the built-in placeholder photos |
 | `node scripts/generate-brand-images.mjs` | Regenerates the link-preview image and icons (`app/*.png`) after a logo or colour change |
-| `npm run placeholders` | Lists unconfirmed content (`TO VERIFY`, `TO CONFIRM`, `[X]`, `<Placeholder>`). Add `-- --strict` to fail if any remain, and `-- --manifest` to also count placeholder photos still published |
-| `node scripts/hash-admin-password.mjs "…"` | Generates `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` for the photo admin |
+| `npm run placeholders` | Lists unconfirmed content (`TO VERIFY`, `TO CONFIRM`, `[X]`, `<Placeholder>`). Add `-- --strict` to fail if any remain, and `-- --manifest` to also count placeholder photos still published and check for a real CSR event (reads the Blob store with `BLOB_READ_WRITE_TOKEN`, otherwise `.data/`) |
+| `node scripts/hash-admin-password.mjs "…"` | Generates `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` for the admin page |
 
-CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build and Playwright on every push to `master` and on pull requests.
+CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build and Playwright on every push to `master` and on pull requests, and prints the placeholder report. On a `launch` branch (or a pull request into it) it also runs `npm run placeholders -- --strict`, which fails while any placeholder is left.
 
 ## Structure
 ```
@@ -42,21 +46,28 @@ app/
   case-studies/, case-studies/[slug]/   content from lib/case-studies.ts (unlisted cases are noindex)
   insights/, insights/<article>/   index from lib/insights.ts; one dedicated page per article
   about/ (leadership at #leadership), about/csr/, careers/, careers/shambhavi-108/, contact/
+  careers/roles/[slug]/, careers/apply/   one page per published job opening, and the general application
   legal/privacy|cookies|terms/   legal pages (reviewed by legal counsel)
-  actions/                server actions: enquiry, community, shambhavi
+  admin/                  hidden admin page: login/, the Photos / Job openings / Settings tabs, actions.ts, api/upload/
+  uploads/[name]/         serves photos uploaded locally (.data/uploads/) when there is no Blob store
+  actions/                server actions: enquiry, community, shambhavi, jobs
   robots.ts, sitemap.ts
   opengraph-image.png, twitter-image.png, icon.png, apple-icon.png   static so trailingSlash never redirects them
 components/
-  ui.tsx                  Button, Kicker, Placeholder, PilotLabel, Section, H2, ImagePlaceholder
+  ui.tsx                  Button, Kicker, Placeholder, PilotLabel, Section, H2, SiteImage
   sections.tsx            Breadcrumbs, Hero, CredibilityStrip, NumberedGrid, CheckList, TestimonialCard,
                           CaseStudyCard, FAQAccordion, CTABand, StickyMobileCTA
   diagrams.tsx            ModulePanel: the three modules with the migration strip (semantic HTML, no raster)
   practice.tsx            module-page blocks: WhoFor, ProblemCards, ServiceTable, FeaturedOffer, Callout, CaseCards, PracticeLead
   Tabs.tsx, CaseFilter.tsx, HashForward.tsx   2Klicks module tabs, case-study filter, old #anchor forwarding (client)
+  article.tsx, visuals.tsx   Insights article blocks; timelines, 2Klicks flow, delivery map, result bars
   SiteHeader.tsx          mega-menu + mobile drawer (client)
-  SiteFooter.tsx, LeadershipSection.tsx, Shambhavi108.tsx, RoleList.tsx, LegalPage.tsx, Motion.tsx
-  EnquiryForm.tsx, ContactEnquiryForm.tsx, CommunityJoinForm.tsx, ShambhaviForm.tsx
-  Turnstile.tsx, Honeypot.tsx
+  SiteFooter.tsx, FooterColumns.tsx, LeadershipSection.tsx, Shambhavi108.tsx, RoleList.tsx, LegalPage.tsx, Motion.tsx
+  PhotoSet.tsx, PhotoCarousel.tsx, PhotoGrid.tsx   photos from the admin manifest
+  EnquiryForm.tsx, ContactEnquiryForm.tsx, CommunityJoinForm.tsx, ShambhaviForm.tsx, JobApplicationForm.tsx
+  Turnstile.tsx, Honeypot.tsx, SiteSettings.tsx (public settings such as the Turnstile site key, passed from the layout)
+  admin/                  the admin page's client components: login, photos, job openings, settings, upload
+middleware.ts             sends signed-out visitors from /admin/ to the login
 lib/
   site.ts                 contact details, offices, nav, DEMO_HREF, Organization JSON-LD
   company.ts              credentials, testimonials, leaders, hiring steps, Shambhavi 108 steps
@@ -64,10 +75,12 @@ lib/
   jobs.ts                 job application form: fields and CV checks
   case-studies.ts         case studies (founder brief, Dec 2026, and the Texiri Profile 2026)
   offers.ts               offer buttons (health check, assessments, workshop) and their prefilled contact links
-  insights.ts             Insights article list (home cards and /insights/)
+  insights.ts             Insights article list (home cards and /insights/); `ready` publishes an article
   pages.ts                which pages are ready or hidden (isReady, isLive)
+  images.ts               illustrations and diagrams with their alt text
+  json-ld.ts              safe JSON-LD serialisation for <script> tags
   photos/                 photo manifest managed on /admin/: schema and limits, defaults, draft edits (ops), storage (Vercel Blob or .data/)
-  admin/                  admin session (signed cookie) and password check
+  admin/                  admin session (signed cookie), password check, login limit
   settings/               admin settings: definitions and descriptions, encrypted storage, runtime getters
   enquiry.ts, community.ts, shambhavi.ts   Zod schemas shared by client and server
   leads.ts                delivery: Resend notification + acknowledgement, Google Sheet row
@@ -76,7 +89,10 @@ lib/
 docs/
   content-decisions.md    every open placeholder, its old-site value and owner
   launch-checklist.md     env vars, DNS, email, Sheet, redirects, Search Console, old-site clean-up
+  photo-requests.md       how to use the admin page (§3), photo rules and pending photo items
+  visual-asset-brief.md   what each image should show, sizes and consent
   google-sheet-webhook.gs Apps Script that receives form rows
+scripts/                  placeholder check, admin password hash, brand images, illustrations (illustration-kit.mjs + one file per area)
 tests/unit/, e2e/         Vitest and Playwright tests
 ```
 
@@ -88,7 +104,13 @@ Photos (the six Life at Texiri slots, the office building and Shambhavi 108, eac
 
 **Job openings tab** (`/admin/?tab=jobs`): post, edit, hide and delete the open roles on `/careers/`, and edit the teams. Each change is saved at once as a new version of one JSON document (Vercel Blob or `.data/roles.json`, shared by every environment, like the photos) and the Careers pages refresh within seconds (`revalidateTag("roles")`). Until the first save, the built-in roles in `lib/roles/defaults.ts` are shown. Each published role has a page at `/careers/roles/<slug>/` with JobPosting data and an application form (`app/actions/jobs.ts`); the CV is emailed as an attachment to `JOBS_NOTIFY_TO` and never stored.
 
-**Settings tab** (`/admin/?tab=settings`): the form email, Google Sheet, Turnstile, Upstash and CRM settings, each with its description. They are stored encrypted per environment next to the photos (`lib/settings/`), read at runtime (`getSettings()`), and take effect on save without a deployment. A saved value wins; otherwise the Vercel variable of the same name applies. Deployment-level variables (site URL and environment, unfinished pages, storage and admin login) stay in Vercel and are shown read-only.
+**Settings tab** (`/admin/?tab=settings`): the form email, Google Sheet, Turnstile, Upstash and CRM settings, each with its description. They are stored encrypted per environment next to the photos (`lib/settings/`), read at runtime (`getSettings()`), and take effect on save without a deployment. A saved value wins; otherwise the Vercel variable of the same name applies. Deployment-level variables (site URL and environment, unfinished pages, storage and admin login) stay in Vercel and are shown read-only. The saved settings are encrypted with a key derived from `BLOB_READ_WRITE_TOKEN`: if that token is rotated, re-enter them.
+
+**Admin sign-in.** One shared password, stored as `ADMIN_PASSWORD_HASH`. The session cookie lasts 8 hours (`middleware.ts` sends signed-out visitors to the login; every admin action checks again).
+- Turnstile on the sign-in uses only the keys set in Vercel, never the ones saved on the Settings tab, so a wrong saved key can't lock anyone out.
+- Failed sign-ins are limited to 5 per IP and 30 in all per 10 minutes in each server instance's memory (`lib/admin/login-limit.ts`), plus the Upstash limit when it's configured.
+- **To change the password**, or if it's lost: run `node scripts/hash-admin-password.mjs "new password"`, replace both variables in Vercel and redeploy. This signs everyone out.
+- Previews and production share the same photos and job openings: a change made on a preview's `/admin/` shows on the live site.
 
 To run the e2e tests while `npm run dev` is running, build to another folder so the dev server doesn't overwrite the build: `NEXT_DIST_DIR=.next-e2e npm run build && NEXT_DIST_DIR=.next-e2e npm run test:e2e`.
 
@@ -108,16 +130,23 @@ Each form validates on the client and again in its server action, with one share
 3. verifies Turnstile (if `TURNSTILE_SECRET_KEY` is set);
 4. calls `deliverLead()`, which emails the right inbox, appends a row to the Google Sheet, and emails the person an acknowledgement.
 
+Job applications (`app/actions/jobs.ts`) follow the same steps, and the CV is attached to the email to `JOBS_NOTIFY_TO`. It is never stored, so they need `RESEND_API_KEY`.
+
 A submission counts as delivered if the email or the Sheet succeeds. If neither channel is configured, any environment other than local development rejects the submission, so a misconfigured deployment can't silently lose leads. Community members and Shambhavi applicants are never sent to the sales inbox or CRM.
 
 ## Environment variables
-See [.env.example](.env.example) and the table in [docs/launch-checklist.md](docs/launch-checklist.md#5-vercel-environment-variables).
+See [.env.example](.env.example) and the table in [docs/launch-checklist.md](docs/launch-checklist.md#5-vercel-environment-variables). The variables from the Turnstile keys down to `CRM_PROVIDER` can also be set on `/admin/` → Settings, per environment and without a redeploy; a saved value wins over the Vercel variable. The rest must be set in Vercel.
 
 | Name | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. https://www.texiri.com |
 | `NEXT_PUBLIC_SITE_ENV` | `production` on the production deployment only. Anything else adds noindex and `Disallow: /` |
-| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile |
+| `NEXT_PUBLIC_SHOW_UNFINISHED` | `true` or `false` to override whether unfinished pages show (default: shown on previews, hidden on production). Read at build time |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob store for photos, job openings and admin settings. Set automatically when a Blob store is connected |
+| `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET` | Admin sign-in, from `node scripts/hash-admin-password.mjs` |
+| `PHOTOS_DATA_DIR` | Local storage folder when there is no Blob token (default `.data/`) |
+| `NEXT_DIST_DIR` | Build folder (default `.next`); use `.next-e2e` to run e2e tests while `npm run dev` is running |
+| `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile. The admin sign-in uses only the Vercel values |
 | `RESEND_API_KEY`, `LEAD_FROM` | Email delivery |
 | `LEAD_NOTIFY_TO`, `COMMUNITY_NOTIFY_TO`, `CAREERS_NOTIFY_TO` | Inbox per form (default info@texiri.com) |
 | `JOBS_NOTIFY_TO` | Inbox for job applications, CV attached (default careers@texiri.com); needs `RESEND_API_KEY` |
