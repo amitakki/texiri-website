@@ -5,9 +5,9 @@ Work through this list before pointing www.texiri.com at the new site. Tick each
 ## 1. Content and legal
 - [ ] Every row in [content-decisions.md](content-decisions.md) is `Done` or `Dropped`.
 - [ ] `npm run placeholders -- --strict` passes (no `TO VERIFY`, `TO CONFIRM`, `[X]` or `<Placeholder>` left in the code).
-- [ ] Production (`NEXT_PUBLIC_SITE_ENV=production`) hides every page not marked `ready` in `lib/pages.ts` from menus, the footer, home-page cards and diagram links. Do not set `NEXT_PUBLIC_SHOW_UNFINISHED=true` on Production. The variable is read at build time, so redeploy after changing it. Mark each page `ready: true` as its real content goes in. Open the site and confirm no menu item leads to a "being written" page.
+- [ ] Production (`NEXT_PUBLIC_SITE_ENV=production`) hides every page that isn't ready (see `lib/pages.ts`: Insights articles until `ready: true` in `lib/insights.ts`, and `/about/csr/` until a real CSR event is published on `/admin/`) from menus, the footer, home-page cards and diagram links. Do not set `NEXT_PUBLIC_SHOW_UNFINISHED=true` on Production. The variable is read at build time, so redeploy after changing it. Mark each page `ready: true` as its real content goes in. Open the site and confirm no menu item leads to a "being written" page.
 - [ ] The CI "Placeholder gate" passes on the `launch` branch (merge the release candidate there first).
-- [ ] The cartoon placeholder illustrations are replaced with real photos or screenshots (see [visual-asset-brief.md](visual-asset-brief.md)).
+- [ ] The placeholder photos are replaced with real ones on `/admin/`, and at least one real CSR event is published (see [photo-requests.md](photo-requests.md) §3). Check with `npm run placeholders -- --strict --manifest` and the production `BLOB_READ_WRITE_TOKEN` in the environment: it reads the published photos, which the CI gate can't.
 - [x] A lawyer has reviewed the Privacy Policy, Cookie Policy and Terms, and the "Draft" badges are removed.
 - [x] The grievance officer and retention periods are filled in on the Privacy Policy.
 
@@ -44,7 +44,7 @@ From the brief's own launch checklist. Decisions on each are in [content-decisio
 ## 5. Vercel environment variables
 Set these in **Project → Settings → Environment Variables**. "Prod only" means set it for the Production environment only.
 
-**Admin settings.** Once the Blob store and the admin password are set up, everything from the Turnstile keys to the Upstash token (and `CRM_PROVIDER`) can instead be entered at **`/admin/` → Settings**, separately for Production and Preview, and changed later without a redeploy. A value saved there wins over the Vercel variable. Only these must stay in Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_ENV`, `NEXT_PUBLIC_SHOW_UNFINISHED`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`.
+**Admin settings.** Once the Blob store and the admin password are set up, everything from the Turnstile keys to the Upstash token (and `CRM_PROVIDER`) can instead be entered at **`/admin/` → Settings**, separately for Production and Preview, and changed later without a redeploy. A value saved there wins over the Vercel variable. Only these must stay in Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_ENV`, `NEXT_PUBLIC_SHOW_UNFINISHED`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`. To put Turnstile on the `/admin/` sign-in, also set both Turnstile keys in Vercel: the sign-in ignores the keys saved on the admin page.
 
 | Variable | Value | Scope |
 | --- | --- | --- |
