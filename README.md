@@ -27,7 +27,8 @@ With no delivery keys set, local form submissions are accepted and only the form
 | `npm run test:e2e` | Playwright against a production build (run `npm run build` first): every route loads, one `<h1>`, no serious axe violations, navigation, forms, headers, redirects |
 | `node scripts/generate-placeholder-images.mjs` | Regenerates the placeholder illustrations |
 | `node scripts/generate-brand-images.mjs` | Regenerates the link-preview image and icons (`app/*.png`) after a logo or colour change |
-| `npm run placeholders` | Lists unconfirmed content (`TO VERIFY`, `TO CONFIRM`, `[X]`, `<Placeholder>`). Add `-- --strict` to fail if any remain |
+| `npm run placeholders` | Lists unconfirmed content (`TO VERIFY`, `TO CONFIRM`, `[X]`, `<Placeholder>`). Add `-- --strict` to fail if any remain, and `-- --manifest` to also count placeholder photos still published |
+| `node scripts/hash-admin-password.mjs "…"` | Generates `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET` for the photo admin |
 
 CI (`.github/workflows/ci.yml`) runs typecheck, lint, unit tests, build and Playwright on every push to `master` and on pull requests.
 
@@ -42,7 +43,6 @@ app/
   insights/, insights/<article>/   index from lib/insights.ts; one dedicated page per article
   about/ (leadership at #leadership), about/csr/, careers/, careers/shambhavi-108/, contact/
   legal/privacy|cookies|terms/   legal pages (reviewed by legal counsel)
-  [...slug]/page.tsx      interim pages for routes in lib/pages.ts (always noindex)
   actions/                server actions: enquiry, community, shambhavi
   robots.ts, sitemap.ts
   opengraph-image.png, twitter-image.png, icon.png, apple-icon.png   static so trailingSlash never redirects them
@@ -59,12 +59,16 @@ components/
   Turnstile.tsx, Honeypot.tsx
 lib/
   site.ts                 contact details, offices, nav, DEMO_HREF, Organization JSON-LD
-  company.ts              credentials, testimonials, leaders, roles, hiring steps, Shambhavi 108 steps
+  company.ts              credentials, testimonials, leaders, hiring steps, Shambhavi 108 steps
+  roles/                  open roles managed on /admin/?tab=jobs: schema, built-in roles, edits (ops), description format, storage
+  jobs.ts                 job application form: fields and CV checks
   case-studies.ts         case studies (founder brief, Dec 2026, and the Texiri Profile 2026)
   offers.ts               offer buttons (health check, assessments, workshop) and their prefilled contact links
   insights.ts             Insights article list (home cards and /insights/)
-  pages.ts                interim page content; which pages are ready or hidden (isReady, isLive)
-  gallery.ts              Life at Texiri photos (Careers) and CSR events with their photos (/about/csr/)
+  pages.ts                which pages are ready or hidden (isReady, isLive)
+  photos/                 photo manifest managed on /admin/: schema and limits, defaults, draft edits (ops), storage (Vercel Blob or .data/)
+  admin/                  admin session (signed cookie) and password check
+  settings/               admin settings: definitions and descriptions, encrypted storage, runtime getters
   enquiry.ts, community.ts, shambhavi.ts   Zod schemas shared by client and server
   leads.ts                delivery: Resend notification + acknowledgement, Google Sheet row
   forms.ts, turnstile.ts, rate-limit.ts    shared form helpers, Turnstile check, optional Upstash limit
@@ -79,8 +83,17 @@ tests/unit/, e2e/         Vitest and Playwright tests
 ## Link previews
 Shared links show `app/opengraph-image.png`: the logo, centred so it survives the square crop some apps apply. Until www.texiri.com points at this site, `METADATA_BASE` in `lib/site.ts` uses the Vercel deployment's own address for image URLs. www.texiri.com is still the old WordPress site, which doesn't have the image. Preview deployments behind Vercel Authentication can't be scraped, so test previews on the public production URL.
 
+## Photos and the admin page
+Photos (the six Life at Texiri slots, the office building and Shambhavi 108, each a carousel of up to 4 photos; the leadership portraits; CSR events) are managed on the hidden page **`/admin/`**: upload, caption, reorder, then publish. They are stored with a manifest in Vercel Blob, and the public pages stay static and refresh within seconds of a publish (`revalidateTag("photos")`). Limits (photos per section and per CSR event) are in `lib/photos/limits.ts`. How to use it: `docs/photo-requests.md` §3. Setup: `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET` (`docs/launch-checklist.md` §5). Without a Blob token the site shows the built-in photos from `lib/photos/defaults.ts`; `npm run dev` stores uploads in `.data/`.
+
+**Job openings tab** (`/admin/?tab=jobs`): post, edit, hide and delete the open roles on `/careers/`, and edit the teams. Each change is saved at once as a new version of one JSON document (Vercel Blob or `.data/roles.json`, shared by every environment, like the photos) and the Careers pages refresh within seconds (`revalidateTag("roles")`). Until the first save, the built-in roles in `lib/roles/defaults.ts` are shown. Each published role has a page at `/careers/roles/<slug>/` with JobPosting data and an application form (`app/actions/jobs.ts`); the CV is emailed as an attachment to `JOBS_NOTIFY_TO` and never stored.
+
+**Settings tab** (`/admin/?tab=settings`): the form email, Google Sheet, Turnstile, Upstash and CRM settings, each with its description. They are stored encrypted per environment next to the photos (`lib/settings/`), read at runtime (`getSettings()`), and take effect on save without a deployment. A saved value wins; otherwise the Vercel variable of the same name applies. Deployment-level variables (site URL and environment, unfinished pages, storage and admin login) stay in Vercel and are shown read-only.
+
+To run the e2e tests while `npm run dev` is running, build to another folder so the dev server doesn't overwrite the build: `NEXT_DIST_DIR=.next-e2e npm run build && NEXT_DIST_DIR=.next-e2e npm run test:e2e`.
+
 ## Images
-All images and their alt text live in `lib/images.ts`, and pages render them with `<SiteImage>` from `components/ui.tsx`. The founder portrait is the real photo from the old site. Everything else is an on-brand placeholder illustration, generated by `node scripts/generate-placeholder-images.mjs` into `public/images/placeholders/` and shown with a "PLACEHOLDER IMAGE" badge. Generated illustrations accepted as final (the article covers and the AI Services pilots image) are written to `public/images/illustrations/` instead and carry no badge; real supplied images live in their own folders (`team/`, `sap/`). To replace one, add the real file under `public/images/`, update `src` and remove `placeholder: true`. Gallery photos (Life at Texiri, CSR events) are listed the same way in `lib/gallery.ts`. The open items are tracked in `docs/content-decisions.md` §9.
+Illustrations, diagrams and their alt text live in `lib/images.ts`, and pages render them with `<SiteImage>` from `components/ui.tsx`. None of them is a placeholder any more. `node scripts/generate-placeholder-images.mjs` draws the article illustrations into `public/images/illustrations/`, and the built-in placeholder photos (shown with a "PLACEHOLDER IMAGE" badge until a real photo is published on `/admin/`) into `public/images/placeholders/`; real supplied images live in their own folders (`team/`, `sap/`). Photos are not in `lib/images.ts`: see above. The open items are tracked in `docs/content-decisions.md` §9.
 
 ## Motion
 - **Hero entrance:** `hero-enter` makes a hero's children rise in one after another on page load, and `hero-enter-late` delays the second column. This is pure CSS, so nothing waits for JavaScript.
@@ -107,6 +120,7 @@ See [.env.example](.env.example) and the table in [docs/launch-checklist.md](doc
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` / `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile |
 | `RESEND_API_KEY`, `LEAD_FROM` | Email delivery |
 | `LEAD_NOTIFY_TO`, `COMMUNITY_NOTIFY_TO`, `CAREERS_NOTIFY_TO` | Inbox per form (default info@texiri.com) |
+| `JOBS_NOTIFY_TO` | Inbox for job applications, CV attached (default careers@texiri.com); needs `RESEND_API_KEY` |
 | `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET` | Google Sheet log |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional rate limiting |
 | `CRM_PROVIDER` | `hubspot` or `zoho` (step 7) |

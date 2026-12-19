@@ -1,10 +1,10 @@
 import { Linkedin } from "lucide-react";
 import { Kicker, SiteImage } from "./ui";
-import { images } from "@/lib/images";
+import type { PhotoManifest } from "@/lib/photos/schema";
 import { leaders } from "@/lib/company";
 
 /** Leadership on the About page (the separate leadership page redirects to /about/#leadership). */
-export function LeadershipSection() {
+export function LeadershipSection({ photos }: { photos: Pick<PhotoManifest, "founder" | "santosh"> }) {
   return (
     <section id="leadership" aria-labelledby="lead-h" className="scroll-mt-20 border-t-2 border-rule py-section">
       <div className="container-content">
@@ -12,7 +12,7 @@ export function LeadershipSection() {
         <h2 id="lead-h" className="m-0 max-w-[18ch] text-h2">Senior people who still work on the projects.</h2>
         {leaders.map((l, i) => (
           <article key={l.name} aria-labelledby={`leader-${i}-h`} className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-6 border-t-2 border-ink pt-6 md:grid-cols-2">
-            <div className="w-full max-w-[360px]"><SiteImage {...images[l.image]} ratio="aspect-[4/5]" sizes="360px" /></div>
+            <div className="w-full max-w-[360px]"><SiteImage {...photos[l.image]} ratio="aspect-[4/5]" sizes="360px" /></div>
             <div className="flex flex-col gap-4">
               <span className="text-kicker font-semibold uppercase tracking-[0.1em] text-muted">{l.role}</span>
               <h3 id={`leader-${i}-h`} className="m-0 text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.05]">{l.name}</h3>

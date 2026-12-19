@@ -1,14 +1,15 @@
+import { getSettings } from "./settings/store";
+
 const LIMIT = 5;
 const WINDOW_SECONDS = 600;
 
 /**
- * Fixed-window limit of 5 submissions per 10 minutes per IP and form, via the Upstash REST API.
- * Does nothing unless UPSTASH_REDIS_REST_URL and UPSTASH_REDIS_REST_TOKEN are set, and fails open
+ * Fixed-window limit of 5 submissions per 10 minutes per IP and form (and the /admin/ sign-in), via the Upstash REST API.
+ * Does nothing unless the Upstash URL and token are set (admin settings, or the Vercel variables), and fails open
  * if Upstash is unreachable (Turnstile and the honeypot still apply).
  */
 export async function isRateLimited(scope: string, ip: string | null): Promise<boolean> {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const { UPSTASH_REDIS_REST_URL: url, UPSTASH_REDIS_REST_TOKEN: token } = await getSettings();
   if (!url || !token || !ip) return false;
   const key = `rl:${scope}:${ip}`;
   try {

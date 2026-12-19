@@ -3,17 +3,19 @@ import Link from "next/link";
 import { Instagram, Linkedin, MapPin } from "lucide-react";
 import { FooterColumns } from "./FooterColumns";
 import { isLive } from "@/lib/pages";
+import { CSR_HREF, csrLive } from "@/lib/photos/readiness";
 import { contact, offices } from "@/lib/site";
 
-// Specialist repositioning (founder brief, Dec 2026). CSR drops out automatically while its page isn't ready (isLive).
+// Specialist repositioning (founder brief, Dec 2026). CSR drops out automatically while its page isn't ready (csrLive).
 const cols: { title: string; links: [string, string][] }[] = [
   { title: "SAP Expertise", links: [["RE-FX & Lease Accounting", "/sap/re-fx/"], ["Project Systems", "/sap/project-systems/"], ["Finance (FICO)", "/sap/fico/"], ["Support & extensions", "/sap/support/"]] },
   { title: "Migration & AI", links: [["SAP data migration", "/migration/"], ["2Klicks", "/2klicks/"], ["AI for SAP", "/ai/"]] },
   { title: "Company", links: [["About", "/about/"], ["Case studies", "/case-studies/"], ["Insights", "/insights/"], ["Careers", "/careers/"], ["Shambhavi 108", "/careers/shambhavi-108/"], ["AI Community", "/ai-community/"], ["CSR", "/about/csr/"], ["Contact", "/contact/"]] },
 ];
 
-export function SiteFooter() {
-  const visibleCols = cols.map((c) => ({ ...c, links: c.links.filter(([, href]) => isLive(href)) as [string, string][] })).filter((c) => c.links.length > 0);
+export async function SiteFooter() {
+  const showCsr = await csrLive();
+  const visibleCols = cols.map((c) => ({ ...c, links: c.links.filter(([, href]) => (href === CSR_HREF ? showCsr : isLive(href))) as [string, string][] })).filter((c) => c.links.length > 0);
   return (
     <footer className="surface-dark bg-navy-900 text-on-navy">
       <div className="container-content pb-8 pt-16">

@@ -5,6 +5,9 @@ import { Motion } from "@/components/Motion";
 import { SiteFooter } from "@/components/SiteFooter";
 import { isProd } from "@/lib/env";
 import { hiddenHrefs } from "@/lib/pages";
+import { CSR_HREF, csrLive } from "@/lib/photos/readiness";
+import { getSetting } from "@/lib/settings/store";
+import { SiteSettingsProvider } from "@/components/SiteSettings";
 import { METADATA_BASE, organizationJsonLd } from "@/lib/site";
 import "./globals.css";
 
@@ -24,14 +27,16 @@ export const metadata: Metadata = {
   robots: isProd ? undefined : { index: false, follow: false },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={archivo.variable}>
       <body>
-        <SiteHeader hidden={hiddenHrefs()} />
+        <SiteSettingsProvider value={{ turnstileSiteKey: await getSetting("NEXT_PUBLIC_TURNSTILE_SITE_KEY") }}>
+        <SiteHeader hidden={[...hiddenHrefs(), ...((await csrLive()) ? [] : [CSR_HREF])]} />
         <main id="main">{children}</main>
         <SiteFooter />
         <Motion />
+        </SiteSettingsProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
       </body>
     </html>

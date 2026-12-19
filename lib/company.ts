@@ -1,8 +1,7 @@
 // Company, leadership and careers content. Move to the CMS once Sanity/Payload is chosen.
 
-/** `verify` marks a claim still awaiting confirmation (rendered with a placeholder badge). */
 /** `icon` is a key into the icon map in components/sections.tsx. The home proof bar (founder brief, Dec 2026). */
-export const credentials: { t: string; d?: string; icon: "experience" | "countries" | "clients" | "tools"; verify?: string }[] = [
+export const credentials: { t: string; d?: string; icon: "experience" | "countries" | "clients" | "tools" }[] = [
   { t: "17,000+ lease contracts", d: "In RE-FX solutions architected by our founder.", icon: "clients" },
   { t: "Ex-SAP Labs founder", d: "22+ years in SAP.", icon: "experience" },
   // Content decision X10: speed is an "up to" figure.
@@ -30,7 +29,7 @@ export const principles: { title: string; body: string; icon: "people" | "tools"
 export type Leader = {
   name: string;
   role: string;
-  /** Key into `images` in lib/images.ts. */
+  /** Which portrait in the photo manifest (managed on /admin/, lib/photos/). */
   image: "founder" | "santosh";
   bio: string[];
   facts: [string, string][];
@@ -66,24 +65,10 @@ export const leaders: Leader[] = [
 
 export const founder = leaders[0];
 
-/** Content decision H2. The mailbox must exist before launch, or CVs bounce. */
+/** Content decision H2. The default inbox for job applications (the JOBS_NOTIFY_TO setting). The mailbox must exist before launch. */
 export const CAREERS_EMAIL = "careers@texiri.com";
 
-export type RoleTeam = "SAP" | "Migration" | "Development" | "AI";
-export type Role = { team: RoleTeam; title: string; where: string; exp: string; skills: string; body: string };
-/**
- * Evergreen roles, always listed (founder brief, Dec 2026). Experience, skills and summaries are drafts awaiting the
- * founder's review (content decision D13).
- */
-const where = "Vijayapura or Navi Mumbai";
-export const roles: Role[] = [
-  { team: "SAP", title: "RE-FX Consultant", where, exp: "3+ years in SAP RE-FX", skills: "RE-FX master data and contracts, conditions, IFRS 16 / ASC 842 lease accounting, integration with FI-AA", body: "Implement, migrate and support SAP RE-FX for lease portfolios on ECC, S/4HANA and C4RE, and run mass changes with 2Klicks." },
-  { team: "SAP", title: "PS Consultant", where, exp: "3+ years in SAP Project Systems", skills: "WBS and network design, budgets and availability control, results analysis, settlement to assets", body: "Design and support capital projects in SAP Project Systems, and move open projects to S/4HANA with their budgets and settlement rules." },
-  { team: "SAP", title: "FICO Consultant", where, exp: "3+ years in SAP FI/CO", skills: "General ledger, AP/AR, controlling, new asset accounting, RE-FX and PS integration with Finance", body: "Configure and support SAP Finance where it meets RE-FX and PS, and reconcile balances through S/4HANA migrations." },
-  { team: "Migration", title: "Data Migration Consultant (Syniti ADM / SAP BODS)", where, exp: "2+ years in SAP data migration", skills: "Syniti ADM / ADMM or SAP Data Services, mapping, cleansing, loading and reconciliation, SQL", body: "Plan, build and run data migrations to S/4HANA across SAP modules, from mapping to signed reconciliation." },
-  { team: "Development", title: "ABAP Developer (RE-FX / PS / FI)", where, exp: "3+ years in ABAP", skills: "ABAP, RAP, Fiori/UI5, SAP BTP, clean-core extensions", body: "Build clean-core extensions for RE-FX, PS and FICO, and help develop 2Klicks." },
-  { team: "AI", title: "AI Engineer (SAP data)", where, exp: "2+ years building with LLMs or machine learning", skills: "Python, LLM applications, document extraction; SAP data structures an advantage", body: "Build the AI agents we use with RE-FX: keeping lease documents and RE-FX in sync, and answering RE-FX users' questions." },
-];
+// The open roles moved to /admin/?tab=jobs (lib/roles/); the six evergreen roles are the built-in defaults there.
 
 /** Texiri Academy (founder brief, Dec 2026): one learning path per practice. Level names await confirmation (D14). */
 export const academy = {

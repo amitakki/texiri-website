@@ -1,14 +1,24 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import { Check, Users } from "lucide-react";
+import { ArrowRight, Check, Users } from "lucide-react";
 import { Button, Kicker, H2 } from "@/components/ui";
-import { PhotoGrid } from "@/components/PhotoGrid";
-import { lifePhotos } from "@/lib/gallery";
+import { PhotoSetGrid } from "@/components/PhotoSet";
+import { getPhotos } from "@/lib/photos/store";
+import { publishedRoles } from "@/lib/roles/ops";
+import { getRoles } from "@/lib/roles/store";
 import { Breadcrumbs } from "@/components/sections";
 import { Track } from "@/components/visuals";
 import { RoleList } from "@/components/RoleList";
-import { Shambhavi108 } from "@/components/Shambhavi108";
-import { academy, CAREERS_EMAIL, hiringSteps, lifeAtTexiri } from "@/lib/company";
+import { shambhaviLogo } from "@/lib/images";
+import { academy, hiringSteps, lifeAtTexiri } from "@/lib/company";
+
+// The Shambhavi 108 and AI Community cards share one shape; only their colours and badge differ.
+const card = "lift group relative isolate flex flex-col items-start gap-5 overflow-hidden rounded-[27px] p-[clamp(1.75rem,4vw,3rem)] text-navy-900 no-underline shadow-md hover:text-navy-900 hover:shadow-xl";
+const pill = "rounded-pill inline-flex items-center gap-2 bg-white px-3.5 py-1.5 text-[13px] font-bold";
+const heading = "m-0 text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08]";
+const body = "m-0 max-w-[48ch] text-[17px] text-navy-900/80";
+const cta = "rounded-pill mt-auto inline-flex min-h-13 items-center gap-2.5 bg-navy-900 px-6 font-extrabold text-on-navy group-hover:bg-navy-700";
 
 export const metadata: Metadata = {
   title: "Careers: SAP RE-FX, PS, FICO and Data Migration Jobs",
@@ -16,7 +26,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers/" },
 };
 
-export default function CareersPage() {
+export default async function CareersPage() {
+  const [lifeSets, rolesDoc] = await Promise.all([getPhotos().then((p) => p.life), getRoles()]);
+  const roles = publishedRoles(rolesDoc);
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }]} />
@@ -31,12 +43,12 @@ export default function CareersPage() {
         </div>
       </section>
 
-      {/* Evergreen roles are always listed (founder brief, Dec 2026): the page never says "no roles". */}
+      {/* Roles are managed on /admin/?tab=jobs. With none published, RoleList says so and offers the general application. */}
       <section id="roles" aria-labelledby="roles-h" className="scroll-mt-20 border-t-2 border-ink pb-section pt-[clamp(3rem,6vw,5rem)]">
         <div className="container-content">
           <Kicker>Open roles</Kicker>
-          <RoleList headingId="roles-h" />
-          <p className="mb-0 mt-6 text-muted">Don&apos;t see your role? Send your CV to <a href={`mailto:${CAREERS_EMAIL}?subject=General%20application`} className="font-bold text-ink">{CAREERS_EMAIL}</a></p>
+          <RoleList headingId="roles-h" roles={roles} teams={rolesDoc.teams} />
+          {roles.length > 0 && <p className="mb-0 mt-6 text-muted">Don&apos;t see your role? <Link href="/careers/apply/" className="font-bold text-ink">Send a general application</Link> with your CV.</p>}
         </div>
       </section>
 
@@ -52,17 +64,27 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <Shambhavi108 />
-
-      <section aria-labelledby="com-h" className="py-section">
-        <div className="container-content">
-          <Link href="/ai-community/" data-track="cta_click" data-vertical="community" className="lift rounded-com grid items-center gap-x-8 gap-y-4 bg-com-bg p-[clamp(1.5rem,4vw,3rem)] no-underline md:grid-cols-[auto_1fr_auto]">
-            <Users aria-hidden className="size-10 text-com-ink" />
-            <div>
-              <h2 id="com-h" className="m-0 text-[clamp(1.5rem,2.8vw,2.125rem)]">TEXIRI AI Community</h2>
-              <p className="m-0 mt-2 max-w-[56ch] text-muted">Sessions, workshops and projects for anyone curious about AI. It started in Vijayapura.</p>
-            </div>
-            <span className="font-extrabold">Join the community →</span>
+      {/* Two matching cards: Shambhavi 108 in Texiri orange with its logo, the AI Community in its own yellow. */}
+      <section id="shambhavi-108" aria-label="Shambhavi 108 and the TEXIRI AI Community" className="scroll-mt-20 py-section">
+        <div className="container-content grid gap-6 lg:grid-cols-2">
+          <Link href="/careers/shambhavi-108/" data-track="cta_click" className={`${card} surface-bright bg-logo-fade`}>
+            <span aria-hidden className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-white/20" />
+            <span aria-hidden className="absolute -bottom-28 left-[38%] -z-10 size-56 rounded-full bg-accent-700/15" />
+            <Image {...shambhaviLogo} alt="Shambhavi 108" sizes="180px" className="-my-1 h-20 w-auto" />
+            <span className={`${pill} text-accent-700`}><span aria-hidden className="size-2 rounded-full bg-accent" />Career restart programme</span>
+            <h2 className={heading}>Took a career break? Restart in software.</h2>
+            <p className={body}>Structured SAP training from Texiri, mostly online, and a path to a job when you finish.</p>
+            <span className={cta}>Register for Shambhavi 108<ArrowRight aria-hidden className="size-4.5" /></span>
+          </Link>
+          {/* Styled like the community's own pages (/ai-community/), so it reads as a separate brand. */}
+          <Link href="/ai-community/" data-track="cta_click" data-vertical="community" className={`${card} bg-com`}>
+            <span aria-hidden className="absolute -right-20 -top-24 -z-10 size-72 rounded-full bg-com-tint-strong/70" />
+            <span aria-hidden className="absolute -bottom-28 left-[38%] -z-10 size-56 rounded-full bg-com-orange/35" />
+            <span aria-hidden className="grid size-18 place-items-center rounded-full bg-navy-900"><Users className="size-9 text-com" /></span>
+            <span className={`${pill} text-com-ink`}><span aria-hidden className="size-2 rounded-full bg-com-orange" />TEXIRI AI Community</span>
+            <h2 className={heading}>Learn AI. Build with AI. <span className="text-com-blue">Grow together.</span></h2>
+            <p className={body}>Sessions, workshops and projects for anyone curious about AI. It started in Vijayapura.</p>
+            <span className={cta}>Join the community<ArrowRight aria-hidden className="size-4.5" /></span>
           </Link>
         </div>
       </section>
@@ -78,7 +100,7 @@ export default function CareersPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-[clamp(2rem,4vw,3rem)]"><PhotoGrid photos={lifePhotos} label="Photos from life at Texiri" /></div>
+          <div className="mt-[clamp(2rem,4vw,3rem)]"><PhotoSetGrid sets={lifeSets} label="Photos from life at Texiri" /></div>
         </div>
       </section>
 

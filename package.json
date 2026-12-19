@@ -14,6 +14,8 @@
     "placeholders": "node scripts/check-placeholders.mjs"
   },
   "dependencies": {
+    "@vercel/blob": "^3.0.0",
+    "heic-to": "^1.6.7",
     "lucide-react": "^0.460.0",
     "next": "^15.0.0",
     "react": "^19.0.0",

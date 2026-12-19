@@ -5,7 +5,7 @@ import { Button, H2, Kicker, Section, SiteImage } from "./ui";
 import { CaseStudyCard } from "./sections";
 import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
 import type { Leader } from "@/lib/company";
-import { images } from "@/lib/images";
+import { getPhotos } from "@/lib/photos/store";
 
 /*
  * Building blocks shared by the practice pages (RE-FX, Project Systems, FICO, Support, Migration), written to the
@@ -129,11 +129,12 @@ export function CaseCards({ cases, id = "case-h", title = "Delivered" }: { cases
 }
 
 /** Practice lead: photo, name, title, a two-line bio and LinkedIn. */
-export function PracticeLead({ leader, bio }: { leader: Leader; bio: string }) {
+export async function PracticeLead({ leader, bio }: { leader: Leader; bio: string }) {
+  const photos = await getPhotos();
   return (
     <Section labelledBy="lead-h" tone="surface" ruled>
       <div className="grid items-center gap-x-[clamp(2rem,4vw,4rem)] gap-y-6 sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)]">
-        <div className="w-full max-w-[200px]"><SiteImage {...images[leader.image]} ratio="aspect-[4/5]" sizes="200px" /></div>
+        <div className="w-full max-w-[200px]"><SiteImage {...photos[leader.image]} ratio="aspect-[4/5]" sizes="200px" /></div>
         <div className="flex flex-col items-start gap-3">
           <Kicker>Practice lead</Kicker>
           <h2 id="lead-h" className="m-0 text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.05]">{leader.name}</h2>

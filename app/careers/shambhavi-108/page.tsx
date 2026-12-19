@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { images } from "@/lib/images";
-import { Kicker, H2, SiteImage } from "@/components/ui";
+import { getPhotos } from "@/lib/photos/store";
+import { PhotoSetFigure } from "@/components/PhotoSet";
+import { Kicker, H2 } from "@/components/ui";
 import { shambhavi108 } from "@/lib/company";
 import { Breadcrumbs } from "@/components/sections";
 import { Shambhavi108 } from "@/components/Shambhavi108";
@@ -13,11 +14,11 @@ export const metadata: Metadata = {
   alternates: { canonical: "/careers/shambhavi-108/" },
 };
 
-export default function Shambhavi108Page() {
+export default async function Shambhavi108Page() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }, { label: "Shambhavi 108", href: "/careers/shambhavi-108/" }]} />
-      <Shambhavi108 asPage />
+      <Shambhavi108 />
       <section aria-labelledby="about-h" className="py-[clamp(3rem,6vw,5rem)]">
         <div className="container-content grid items-center gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-2">
           <div>
@@ -25,7 +26,7 @@ export default function Shambhavi108Page() {
             {/* The three "who / what / after" blocks are in the hero above. */}
             <p className="mb-0 mt-6 max-w-[48ch] text-lg text-muted">{shambhavi108.format}</p>
           </div>
-          <SiteImage {...images.learners} ratio="aspect-[8/5]" />
+          <PhotoSetFigure set={(await getPhotos()).learners} ratio="aspect-[8/5]" />
         </div>
       </section>
       <section id="register" aria-labelledby="reg-h" className="scroll-mt-20 border-t-2 border-ink bg-surface py-section">

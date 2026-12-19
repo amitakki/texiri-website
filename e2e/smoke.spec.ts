@@ -5,7 +5,7 @@ const routes = [
   "/", "/sap/re-fx/", "/sap/project-systems/", "/sap/fico/", "/sap/support/", "/migration/", "/2klicks/", "/ai/",
   "/case-studies/", "/case-studies/retail-usa/", "/case-studies/utility-australia/", "/case-studies/telecom-refx-2klicks/",
   "/case-studies/singapore-re-classic-to-re-fx/", "/case-studies/oil-gas-eam/", "/ai-community/", "/ai-community/join/",
-  "/about/", "/about/csr/", "/careers/", "/careers/shambhavi-108/", "/contact/", "/legal/privacy/", "/legal/cookies/", "/legal/terms/",
+  "/about/", "/about/csr/", "/careers/", "/careers/apply/", "/careers/roles/re-fx-consultant/", "/careers/shambhavi-108/", "/contact/", "/legal/privacy/", "/legal/cookies/", "/legal/terms/",
   "/insights/", "/insights/ecc-2027-start-with-the-data/", "/insights/re-fx-after-go-live/", "/insights/re-fx-lease-sync-ai/",
 ];
 

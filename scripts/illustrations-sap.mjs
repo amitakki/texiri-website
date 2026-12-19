@@ -1,119 +1,8 @@
-// SAP-side placeholder illustrations: consulting, 2Klicks UI, offices, team, articles.
-import { C, SKIN, HAIR, arm, circ, g, grad, laptopBack, line, path, person, plant, poly, radial, rect, rr, shadow, sticky, svg, text, tick, warn } from "./illustration-kit.mjs";
+// SAP-side illustrations: office and team placeholder photos, article covers. (The consulting-team, 2Klicks UI and
+// portrait stand-ins were removed in Dec 2026: no page used them.)
+import { C, SKIN, HAIR, circ, g, grad, line, path, person, plant, poly, radial, rect, rr, shadow, svg, text } from "./illustration-kit.mjs";
 
 const out = {};
-
-// ── 2Klicks: download template → update data → upload, with a validation log ───────────────────
-{
-  const cols = [["Contract", 120], ["Company code", 150], ["Start date", 140], ["Monthly rent", 150], ["Currency", 110], ["ZZ_REGION ★", 190]];
-  const rows = [
-    ["LC-100231", "1000", "01.04.2026", "12,500.00", "INR", "NORTH"],
-    ["LC-100232", "1000", "01.05.2026", "8,200.00", "INR", "SOUTH"],
-    ["LC-100233", "1900", "15.05.2026", "15,750.00", "INR", "WEST"],
-    ["LC-100234", "1000", "01.06.2026", "9,400.00", "INR", "NORTH"],
-    ["LC-100235", "1000", "01.06.2026", "11,100.00", "INR", "EAST"],
-    ["LC-100236", "1000", "01.07.2026", "7,900.00", "INR", "SOUTH"],
-    ["LC-100237", "1000", "15.07.2026", "13,300.00", "INR", "WEST"],
-  ];
-  const tx = 350, ty = 300, rh = 60;
-  let cx = tx;
-  const colX = cols.map(([, w]) => { const x = cx; cx += w; return x; });
-  const objects = ["Lease contracts", "Rental objects", "Buildings", "Business entities", "Business partners", "Conditions"];
-  out["2klicks-ui"] = svg(1600, 1000, grad([[0, "#e6eaf1"], [1, C.ground]], "d"), g(
-    shadow(rr(30, 30, 1540, 940, 16, C.white)),
-    `<path d="M30,102 V46 a16,16 0 0 1 16,-16 h1508 a16,16 0 0 1 16,16 V102 Z" fill="${C.navy}"/>`,
-    rr(58, 54, 26, 26, 4, C.accent), text(98, 78, "2Klicks", C.onNavy, 28, 800),
-    rr(1090, 52, 250, 32, 16, C.navy7), text(1215, 75, "SAP DEV-100 · RE-FX", C.onNavyMuted, 18, 700, 'text-anchor="middle"'),
-    circ(1480, 68, 20, C.accent3), text(1480, 75, "AK", C.navy, 17, 800, 'text-anchor="middle"'), text(1425, 75, "", C.white, 1),
-    // sidebar
-    rect(30, 102, 280, 868, C.surface, 'rx="0"'),
-    text(56, 150, "OBJECTS", C.muted, 16, 700, 'letter-spacing="2"'),
-    ...objects.map((t, i) => g(
-      i === 0 ? rr(44, 172 + i * 62, 252, 52, 6, C.navy) + rect(44, 172 + i * 62, 6, 52, C.accent) : "",
-      rr(64, 188 + i * 62, 20, 20, 4, i === 0 ? C.accent : C.strong),
-      text(98, 205 + i * 62, t, i === 0 ? C.onNavy : C.ink, 20, 600))),
-    // main header
-    text(350, 160, "Lease contracts · template", C.ink, 34, 800),
-    text(350, 192, "Template for RE-FX lease contracts · 1 custom field recognised from your system", C.muted, 18, 600),
-    rr(960, 126, 120, 46, 6, C.white, `stroke="${C.ink}" stroke-width="2"`), text(1020, 156, "Download", C.ink, 19, 700, 'text-anchor="middle"'),
-    rr(1092, 126, 118, 46, 6, C.accent), text(1151, 156, "Upload →", C.navy, 19, 800, 'text-anchor="middle"'),
-    // stepper
-    ...[["Download template", 0, true], ["Enter or modify data", 1, true], ["Upload", 2, false]].map(([t, i, done]) => g(
-      rr(350 + i * 292, 222, 276, 46, 23, done ? C.greenTint : C.navy),
-      done ? tick(378 + i * 292, 245, 13, C.green) : circ(378 + i * 292, 245, 13, C.accent) + text(378 + i * 292, 252, "3", C.navy, 17, 800, 'text-anchor="middle"'),
-      text(404 + i * 292, 252, t, done ? C.green : C.onNavy, 19, 700))),
-    // sheet
-    rr(tx, ty - 4, 860, 48 + rows.length * rh + 8, 8, C.white, `stroke="${C.line}" stroke-width="2"`),
-    rect(tx, ty, 860, 48, C.accent2),
-    ...cols.map(([t], i) => text(colX[i] + 16, ty + 31, t, C.ink, 18, 800)),
-    rect(colX[5], ty, 190, 48 + rows.length * rh, "rgba(252,154,58,0.12)"),
-    ...rows.map((r, ri) => g(
-      ri === 2 ? rect(tx, ty + 48 + ri * rh, 860, rh, "rgba(252,154,58,0.18)") : "",
-      line(tx, ty + 48 + (ri + 1) * rh, tx + 860, ty + 48 + (ri + 1) * rh, C.line, 2),
-      ...r.map((v, ci) => text(colX[ci] + 16, ty + 48 + ri * rh + 37, v, ci === 5 ? C.accent7 : ci === 1 && ri === 2 ? C.accent7 : C.ink, 19, ci === 5 || (ci === 1 && ri === 2) ? 800 : 600)),
-      ri === 2 ? warn(colX[1] + 104, ty + 48 + ri * rh + 30, 12) : "")),
-    ...[1, 2, 3, 4, 5].map((i) => line(colX[i], ty, colX[i], ty + 48 + rows.length * rh, C.line, 2)),
-    // warning tooltip
-    shadow(g(poly([[560, 535], [576, 550], [592, 535]], C.navy), rr(430, 548, 330, 50, 8, C.navy), warn(458, 573, 13), text(482, 580, "Company code 1900 not found", C.onNavy, 18, 700)), "sh2"),
-    // summary
-    ...[["1,248", "rows read", C.ink], ["2", "warnings", C.accent7], ["1,246", "ready to load", C.green]].map(([n, l, c], i) => g(
-      rr(350 + i * 292, 846, 276, 98, 8, C.surface), text(372 + i * 292, 894, n, c, 40, 800), text(372 + i * 292, 924, l, C.muted, 18, 600))),
-    // validation log
-    rr(1240, 102, 330, 868, 0, C.navy),
-    `<path d="M1240,970 H1554 a16,16 0 0 0 16,-16 V970 Z" fill="${C.navy}"/>`,
-    text(1272, 160, "Validation log", C.onNavy, 28, 800),
-    text(1272, 190, "Mock load 3 · just now", C.onNavyMuted, 17, 600),
-    ...[["1,248 rows read", "ok"], ["3 custom fields found", "ok"], ["Date formats valid", "ok"], ["Company codes · 2 rows", "warn"], ["Ready to load", "wait"]].map(([t, k], i) => g(
-      line(1286, 262 + i * 84, 1286, 262 + i * 84 + 40, "rgba(255,255,255,0.18)", 3),
-      k === "ok" ? tick(1286, 240 + i * 84, 15, C.ai, C.navy) : k === "warn" ? warn(1286, 240 + i * 84, 15) : circ(1286, 240 + i * 84, 15, "none", `stroke="${C.onNavyMuted}" stroke-width="3"`),
-      text(1316, 247 + i * 84, t, k === "wait" ? C.onNavyMuted : C.onNavy, 19, 600))),
-    text(1272, 700, "Validated", C.onNavyMuted, 16, 700, 'letter-spacing="2"'), text(1536, 700, "98%", C.onNavy, 22, 800, 'text-anchor="end"'),
-    rr(1272, 716, 264, 14, 7, C.navy7), rr(1272, 716, 258 * 0.98, 14, 7, C.accent),
-    rr(1272, 800, 264, 62, 8, C.accent), text(1404, 840, "Upload to SAP  →", C.navy, 24, 800, 'text-anchor="middle"'),
-  ));
-}
-
-// ── SAP consulting: a programme-roadmap workshop ──────────────────────────────────────────────────
-{
-  const lanes = [["Data migration", 0, [[0, 0.22, C.ai], [0.22, 0.58, C.accent], [0.58, 0.92, C.accent4]]], ["Finance · FI/CO", 1, [[0.05, 0.4, C.accent4], [0.4, 0.78, C.ai]]], ["Integration", 2, [[0.15, 0.55, C.ai], [0.55, 0.85, C.accent4]]], ["Testing", 3, [[0.4, 0.95, C.navy6]]]];
-  const sx = 490, sy = 90, sw = 850, sh = 360;
-  out["consulting-team"] = svg(1500, 1000, grad([[0, "#f1efe9"], [1, "#e4e1da"]], "v"), g(
-    rect(0, 700, 1500, 300, grad([[0, "#d8d4cc"], [1, "#c9c4ba"]], "v")),
-    // window with skyline
-    shadow(rr(60, 110, 320, 420, 6, grad([[0, "#cfeaf7"], [1, "#f4fafd"]], "v"))),
-    ...[[90, 330, 70, 200], [170, 280, 80, 250], [260, 360, 60, 170], [320, 310, 50, 220]].map(([x, y, w, h], i) => rect(x, y, w, h, i % 2 ? "#a6bad0" : "#b9cade")),
-    line(220, 110, 220, 530, C.white, 8), line(60, 320, 380, 320, C.white, 8),
-    // pendant lamps
-    ...[250, 1260].map((x) => line(x, 0, x, 60, C.navy7, 3) + path(`M${x - 50},96 Q${x},30 ${x + 50},96 Z`, C.navy7) + `<ellipse cx="${x}" cy="98" rx="46" ry="8" fill="${C.accent3}"/>`),
-    // screen
-    shadow(rr(sx - 14, sy - 14, sw + 28, sh + 28, 12, C.navy)),
-    rr(sx, sy, sw, sh, 6, C.navy8),
-    text(sx + 28, sy + 46, "S/4HANA programme roadmap", C.onNavy, 28, 800),
-    ...["Blueprint", "Build", "Test", "Go-live"].map((t, i) => g(rect(sx + 220 + i * 150, sy + 66, 150, 34, i === 3 ? C.accent : C.navy7), text(sx + 295 + i * 150, sy + 89, t, i === 3 ? C.navy : C.onNavyMuted, 16, 800, 'text-anchor="middle"'))),
-    ...lanes.map(([t, li, bars]) => g(
-      line(sx + 20, sy + 124 + li * 56, sx + sw - 20, sy + 124 + li * 56, C.navy6, 1.5),
-      text(sx + 28, sy + 162 + li * 56, t, C.onNavyMuted, 17, 700),
-      ...bars.map(([a, b, col]) => rr(sx + 220 + a * 600, sy + 138 + li * 56, (b - a) * 600, 26, 5, col)))),
-    line(sx + 220 + 600 * 0.92, sy + 100, sx + 220 + 600 * 0.92, sy + 340, C.accent, 3, 'stroke-dasharray="8 6"'),
-    poly([[sx + 220 + 552, sy + 306], [sx + 220 + 564, sy + 318], [sx + 220 + 552, sy + 330], [sx + 220 + 540, sy + 318]], C.accent),
-    // seated team
-    ...[[220, 510, 1.1, { shirt: C.accent6, skin: SKIN[0], hair: HAIR[0], style: "short" }], [520, 495, 1.12, { shirt: C.navy, skin: SKIN[5], hair: HAIR[1], style: "long" }], [820, 515, 1.08, { shirt: C.aiInk, skin: SKIN[3], hair: HAIR[4], style: "curly", glasses: true }]].map(([x, y, s, o]) => person(x, y, s, o)),
-    // table
-    rect(60, 700, 1090, 34, grad([[0, "#e9e5dc"], [1, "#d9d4c9"]], "v")),
-    rect(60, 734, 1090, 266, grad([[0, "#b8b2a4"], [1, "#a39d90"]], "v")),
-    rect(60, 688, 1090, 14, C.strong),
-    ...[220, 520, 820].map((x, i) => laptopBack(x, 700, 1.05, i === 1 ? C.navy8 : C.navy7, i === 1 ? C.ai : C.accent)),
-    sticky(960, 660, 0.55, C.accent3, -6), sticky(1005, 668, 0.55, C.ai, 5),
-    // presenter
-    person(1320, 470, 1.2, { shirt: C.navy7, skin: SKIN[2], hair: HAIR[2], style: "short", lanyard: true }),
-    arm(1262, 596, 1215, 560, 1150, 470, C.navy7, SKIN[2], 30),
-    line(1150, 470, 1090, 280, C.accent4, 7, 'stroke-linecap="round"'),
-    // credenza + plant
-    rr(1190, 800, 330, 200, 6, grad([[0, "#c7b79c"], [1, "#b3a285"]], "v")), line(1355, 810, 1355, 1000, "rgba(0,0,0,0.12)", 3),
-    plant(1440, 800, 0.95, C.accent6),
-  ));
-}
-
 // ── Vijayapura office ─────────────────────────────────────────────────────────────────────────────
 {
   const win = (x, y, w, h, lit) => rect(x, y, w, h, lit ? grad([[0, C.accent3], [1, C.accent2]], "v") : grad([[0, "#7b94b8"], [1, "#46628c"]], "d")) + (lit ? "" : poly([[x, y + h], [x + w * 0.55, y], [x + w * 0.8, y], [x + w * 0.25, y + h]], "rgba(255,255,255,0.14)"));
@@ -213,11 +102,5 @@ const out = {};
     ${path("M1000,700 q30,-50 60,-8 t60,-6 t60,10 t60,-22", "none", `stroke="${C.navy}" stroke-width="5" stroke-linecap="round"`)}${circ(1370, 690, 48, C.accent)}${`<polyline points="1348,690 1364,708 1396,668" fill="none" stroke="${C.navy}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`}</g>`,
   ));
 }
-
-// ── Leadership portrait stand-in (4:5), until the real photo arrives ───────────────────────────────
-out["portrait"] = svg(800, 1000, grad([[0, "#e6eaf1"], [1, C.surface]], "v"), g(
-  circ(400, 470, 330, "rgba(252,154,58,0.10)"),
-  person(400, 420, 4.2, { len: 260, shirt: C.navy7, skin: SKIN[1], hair: HAIR[0], glasses: true }),
-));
 
 export default out;

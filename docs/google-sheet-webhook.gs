@@ -2,7 +2,7 @@
  * Texiri website → Google Sheet log
  *
  * Appends one row per form submission to a tab named after the form
- * ("enquiry", "community" or "shambhavi"). The tab and its header row are
+ * ("enquiry", "community", "shambhavi" or "job"). The tab and its header row are
  * created automatically the first time that form is submitted.
  *
  * SETUP
@@ -24,7 +24,8 @@
  * version, so the URL stays the same.
  */
 
-const ALLOWED_FORMS = ["enquiry", "community", "shambhavi"];
+// "job" (job applications) added Dec 2026: redeploy the script (Deploy → Manage deployments → Edit → New version).
+const ALLOWED_FORMS = ["enquiry", "community", "shambhavi", "job"];
 
 function doPost(e) {
   let body;
