@@ -7,6 +7,8 @@ const isDev = process.env.NODE_ENV === "development";
 const vercelLive = process.env.VERCEL_ENV === "preview" ? " https://vercel.live wss://ws-us3.pusher.com" : "";
 const turnstile = "https://challenges.cloudflare.com";
 
+const blobHost = "https://*.public.blob.vercel-storage.com";
+
 // Static pages can't carry per-request nonces, so inline scripts (Next's hydration data, JSON-LD) need 'unsafe-inline'.
 const csp = [
   "default-src 'self'",
@@ -23,6 +25,14 @@ const csp = [
   ...(isDev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
+// The photo admin (/admin/) also shows Blob photos directly, uploads straight to Vercel Blob, and converts HEIC with
+// a WebAssembly worker (heic-to/csp). Only these pages get the wider policy.
+const adminCsp = csp
+  .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
+  .replace("img-src 'self' data: blob:", `img-src 'self' data: blob: ${blobHost}`)
+  .replace("connect-src 'self'", `connect-src 'self' https://vercel.com https://*.blob.vercel-storage.com`)
+  .concat("; worker-src 'self' blob:");
+
 const securityHeaders = [
   { key: "Content-Security-Policy", value: csp },
   // Add includeSubDomains (and consider preload) once every texiri.com subdomain is HTTPS-only.
@@ -35,10 +45,23 @@ const securityHeaders = [
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // Optional: build to another folder (e.g. NEXT_DIST_DIR=.next-e2e for `next build` and `next start`), so a
+  // production build for the e2e tests isn't overwritten by a running `npm run dev`.
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   trailingSlash: true,
+  // Job applications carry the CV (up to 4 MB, lib/jobs.ts). Vercel itself caps a request at 4.5 MB.
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
+  // Photos uploaded on /admin/ are stored in Vercel Blob; next/image resizes them like local images.
+  images: { remotePatterns: [{ protocol: "https", hostname: "*.public.blob.vercel-storage.com", pathname: "/photos/**" }] },
   async headers() {
     const headers = isProd ? securityHeaders : [...securityHeaders, { key: "X-Robots-Tag", value: "noindex, nofollow" }];
-    return [{ source: "/:path*", headers }];
+    // Later entries override earlier ones for the same header key.
+    const admin = [
+      { key: "Content-Security-Policy", value: adminCsp },
+      { key: "X-Robots-Tag", value: "noindex, nofollow" },
+      { key: "Cache-Control", value: "no-store" },
+    ];
+    return [{ source: "/:path*", headers }, { source: "/admin", headers: admin }, { source: "/admin/:path*", headers: admin }];
   },
   // 301 map. Every old URL goes straight to its final page (no chains). Fragments (#eam, #finance) never reach the
   // server, so /sap/re-fx/ forwards the old /sap/consulting/#… anchors itself (components/HashForward.tsx).

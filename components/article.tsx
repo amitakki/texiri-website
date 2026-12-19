@@ -163,7 +163,7 @@ export function ArticleSources({ sources }: { sources: { t: string; by: string; 
   );
 }
 
-/** Related links (articles and interim pages); pass only live pages (see isLive in lib/pages.ts). Renders nothing when the list is empty. */
+/** Related links; pass only live pages (see isLive in lib/pages.ts). Renders nothing when the list is empty. */
 export function ArticleRelated({ items }: { items: { label: string; href: string }[] }) {
   if (items.length === 0) return null;
   return (

@@ -9,3 +9,8 @@ test-results
 playwright-report
 debug.log
 *.log
+
+# Photo admin (local storage driver: npm run dev, e2e)
+.data
+.data-e2e
+.next-e2e

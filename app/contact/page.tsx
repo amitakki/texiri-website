@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { images } from "@/lib/images";
+import { getPhotos } from "@/lib/photos/store";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { Kicker, SiteImage } from "@/components/ui";
+import { PhotoSetFigure } from "@/components/PhotoSet";
+import { Kicker } from "@/components/ui";
 import { Breadcrumbs, NumberedGrid } from "@/components/sections";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 import { EnquiryForm } from "@/components/EnquiryForm";
@@ -22,7 +23,7 @@ const next = [
   { title: "A clear proposal", body: "Scope, team and approach in writing, or an honest referral if we're not the fit." },
 ];
 
-export default function ContactPage() {
+export default async function ContactPage() {
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact/" }]} />
@@ -49,7 +50,7 @@ export default function ContactPage() {
             </div>
             <div>
               <h2 className="mb-3 mt-0 text-kicker font-semibold uppercase tracking-[0.1em] text-muted">Offices</h2>
-              <SiteImage {...images.office} ratio="aspect-[2/1]" className="mb-4" sizes="(min-width: 1024px) 40vw, 100vw" />
+              <PhotoSetFigure set={(await getPhotos()).office} ratio="aspect-[2/1]" className="mb-4" sizes="(min-width: 1024px) 40vw, 100vw" />
               <div className="grid gap-4 sm:grid-cols-2">
                 {offices.map((o) => (
                   <address key={o.name} className="border-t-2 border-ink pt-3 not-italic">

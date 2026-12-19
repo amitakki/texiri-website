@@ -1,10 +1,14 @@
 import type { MetadataRoute } from "next";
 import { caseHref, caseStudies } from "@/lib/case-studies";
 import { articles } from "@/lib/insights";
-import { interimPages, isReady } from "@/lib/pages";
+import { isReady } from "@/lib/pages";
+import { CSR_HREF, csrReady } from "@/lib/photos/readiness";
+import { publishedRoles } from "@/lib/roles/ops";
+import { roleHref } from "@/lib/roles/schema";
+import { getRoles } from "@/lib/roles/store";
 import { SITE_URL } from "@/lib/site";
 
-// Dedicated pages once they are ready (see isReady), plus interim pages (app/[...slug]) once marked `ready` in lib/pages.ts.
+// Pages once they are ready (see isReady in lib/pages.ts).
 const routes: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/sap/re-fx/", priority: 0.9 },
@@ -22,6 +26,7 @@ const routes: { path: string; priority: number }[] = [
   { path: "/about/", priority: 0.6 },
   { path: "/about/csr/", priority: 0.4 },
   { path: "/careers/", priority: 0.6 },
+  { path: "/careers/apply/", priority: 0.4 },
   { path: "/careers/shambhavi-108/", priority: 0.6 },
   { path: "/ai-community/", priority: 0.5 },
   { path: "/ai-community/join/", priority: 0.4 },
@@ -31,7 +36,9 @@ const routes: { path: string; priority: number }[] = [
   { path: "/legal/terms/", priority: 0.2 },
 ];
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const ready = Object.entries(interimPages).filter(([, p]) => p.ready === true).map(([path]) => ({ path, priority: 0.5 }));
-  return [...routes.filter((r) => isReady(r.path)), ...ready].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, changeFrequency: "monthly", priority }));
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [csr, rolesDoc] = await Promise.all([csrReady(), getRoles()]);
+  // Published roles only (managed on /admin/?tab=jobs); hidden ones redirect to /careers/.
+  const roles = publishedRoles(rolesDoc).map((r) => ({ path: roleHref(r), priority: 0.5 }));
+  return [...routes.filter((r) => (r.path === CSR_HREF ? csr : isReady(r.path))), ...roles].map(({ path, priority }) => ({ url: `${SITE_URL}${path}`, changeFrequency: "monthly", priority }));
 }

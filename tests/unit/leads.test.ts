@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import type { Lead } from "@/lib/leads";
+import { deliverLead, type Lead } from "@/lib/leads";
 
 const lead: Lead = {
   form: "enquiry",
@@ -21,11 +21,7 @@ function mockFetch(respond: Responder) {
   return calls;
 }
 
-// lib/leads.ts reads the notification inboxes at import time, so load it after stubbing env.
-async function load() {
-  vi.resetModules();
-  return import("@/lib/leads");
-}
+// lib/leads.ts reads its settings (inboxes, keys) on every call, falling back to the env stubbed below.
 
 const isResend = (url: string) => url.includes("resend.com");
 
@@ -46,7 +42,6 @@ afterEach(() => {
 describe("deliverLead", () => {
   it("emails the inbox, logs to the Sheet and acknowledges the sender", async () => {
     const calls = mockFetch((url) => ({ ok: true, json: isResend(url) ? { id: "1" } : { ok: true } }));
-    const { deliverLead } = await load();
     expect(await deliverLead(lead)).toEqual({ delivered: true, ackSent: true });
 
     const emails = calls.filter((c) => isResend(c.url));
@@ -58,19 +53,16 @@ describe("deliverLead", () => {
 
   it("still counts as delivered when only the Sheet works", async () => {
     mockFetch((url) => (isResend(url) ? { ok: false } : { ok: true, json: { ok: true } }));
-    const { deliverLead } = await load();
     expect(await deliverLead(lead)).toEqual({ delivered: true, ackSent: false });
   });
 
   it("treats a Sheet rejection in the response body as a failure", async () => {
     mockFetch((url) => (isResend(url) ? { ok: false } : { ok: true, json: { ok: false, error: "unauthorised" } }));
-    const { deliverLead } = await load();
     expect(await deliverLead(lead)).toEqual({ delivered: false, ackSent: false });
   });
 
   it("sends no acknowledgement when nothing was delivered", async () => {
     const calls = mockFetch(() => ({ ok: false }));
-    const { deliverLead } = await load();
     expect(await deliverLead(lead)).toEqual({ delivered: false, ackSent: false });
     expect(calls.filter((c) => isResend(c.url))).toHaveLength(1);
   });
@@ -79,7 +71,6 @@ describe("deliverLead", () => {
     vi.stubEnv("RESEND_API_KEY", "");
     vi.stubEnv("SHEETS_WEBHOOK_URL", "");
     const calls = mockFetch(() => ({ ok: true }));
-    const { deliverLead } = await load();
     expect(await deliverLead(lead)).toEqual({ delivered: false, ackSent: false });
     expect(calls).toHaveLength(0);
   });
@@ -89,7 +80,38 @@ describe("deliverLead", () => {
     vi.stubEnv("SHEETS_WEBHOOK_URL", "");
     vi.stubEnv("NODE_ENV", "development");
     mockFetch(() => ({ ok: true }));
-    const { deliverLead } = await load();
     expect(await deliverLead(lead)).toEqual({ delivered: true, ackSent: false });
+  });
+});
+
+describe("deliverLead for job applications", () => {
+  const job: Lead = { ...lead, form: "job", requireEmail: true, attachments: [{ filename: "CV - Asha Rao.pdf", content: "JVBERi0=" }] };
+
+  it("sends the CV to the jobs inbox (careers@ by default) and not with the acknowledgement", async () => {
+    const calls = mockFetch((url) => ({ ok: true, json: isResend(url) ? { id: "1" } : { ok: true } }));
+    expect(await deliverLead(job)).toEqual({ delivered: true, ackSent: true });
+    const [notify, ack] = calls.filter((c) => isResend(c.url));
+    expect(notify.body.to).toEqual(["careers@texiri.com"]);
+    expect(notify.body.attachments).toEqual(job.attachments);
+    expect(ack.body.attachments).toBeUndefined();
+  });
+
+  it("uses the Job applications inbox setting", async () => {
+    vi.stubEnv("JOBS_NOTIFY_TO", "hr@texiri.com");
+    const calls = mockFetch((url) => ({ ok: true, json: isResend(url) ? { id: "1" } : { ok: true } }));
+    await deliverLead(job);
+    expect(calls.find((c) => isResend(c.url))!.body.to).toEqual(["hr@texiri.com"]);
+  });
+
+  it("is not delivered when only the Sheet works, because the CV travels by email", async () => {
+    mockFetch((url) => (isResend(url) ? { ok: false } : { ok: true, json: { ok: true } }));
+    expect(await deliverLead(job)).toEqual({ delivered: false, ackSent: false });
+  });
+
+  it("fails outside development without Resend, even with the Sheet set up", async () => {
+    vi.stubEnv("RESEND_API_KEY", "");
+    const calls = mockFetch(() => ({ ok: true, json: { ok: true } }));
+    expect(await deliverLead(job)).toEqual({ delivered: false, ackSent: false });
+    expect(calls).toHaveLength(0);
   });
 });

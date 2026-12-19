@@ -14,7 +14,7 @@ export type Article = { href: string; title: string; category: (typeof INSIGHT_C
 
 export const articles: Article[] = [
   {
-    // Drafted from the founder brief (Dec 2026) for sign-off: content decisions §12. Stays hidden until ready.
+    // Drafted from the founder brief (Dec 2026); signed off 19 Dec 2026 (content decisions R14).
     href: "/insights/re-fx-lease-sync-ai/",
     title: "Does RE-FX match your signed leases?",
     category: "AI for SAP",
@@ -22,7 +22,7 @@ export const articles: Article[] = [
     published: "2026-12-12",
     readTime: "5 min read",
     image: images.articleLeaseSync,
-    ready: false,
+    ready: true,
   },
   {
     href: "/insights/re-fx-after-go-live/",

@@ -13,13 +13,14 @@ Work through this list before pointing www.texiri.com at the new site. Tick each
 
 ## 1b. Specialist repositioning (founder brief, Dec 2026)
 From the brief's own launch checklist. Decisions on each are in [content-decisions.md §12](content-decisions.md#12-specialist-repositioning-dec-2026).
-- [ ] Every value the brief left in brackets is confirmed or removed: the missing `[X]` lines and quotes (R4), article #5 (R14), the drafted roles (R15), the Academy ladder (R16), the AI use-case and banner wording (R22, R23) and the drafted SEO titles (R24).
+- [ ] Every value the brief left in brackets is confirmed or removed: the missing `[X]` lines and quotes (R4). Article #5, the roles, the Academy ladder, the AI wording and the SEO titles were approved on 19 Dec 2026 (R14–R16, R22–R24).
 - [x] Practice lead names, photos and bios: not required; About shows Muttu and Santosh, the RE-FX page shows Muttu (R17).
 - [ ] Real team and office photos, with no placeholder images left (IMG2, IMG3, IMG11–13).
 - [x] At least 3 case studies with outcome numbers: retail (10,000+ leases), utility (20,000+ WBS elements), telecom (days to hours) and Singapore (8,000+ contracts). Quotes carry a role where one is approved (R6); the telecom and Singapore quotes are still to come (R4).
 - [ ] 2Klicks PS and FI/CO object lists confirmed by the 2Klicks product lead.
 - [ ] Assessment and health-check offers priced and scoped (the site states durations only: RE-FX health check 5 working days; PS and finance migration assessments 3 working days).
 - [x] Careers lists evergreen roles and the Texiri Academy (drafts, R15 and R16).
+- [ ] HR reviews the open roles on `/admin/?tab=jobs` (R15, R28): correct, hide or delete each one, and add any new ones.
 - [x] 301 redirects in place (`next.config.ts`; see section 7 for the list to test).
 - [ ] SEO title and meta description set on every page as written in the brief (check each page's `<title>` against the brief).
 - [ ] Form submissions tested end to end with the new enquiry types and fields (section 6).
@@ -29,7 +30,7 @@ From the brief's own launch checklist. Decisions on each are in [content-decisio
 - [ ] Create a Resend account and add the domain `texiri.com`.
 - [ ] Add the SPF, DKIM and (recommended) DMARC DNS records Resend gives you, and wait for the domain to show **Verified**.
 - [ ] Create an API key with "sending" access only.
-- [ ] Decide which inboxes receive each form (see `LEAD_NOTIFY_TO`, `COMMUNITY_NOTIFY_TO`, `CAREERS_NOTIFY_TO` below).
+- [ ] Decide which inboxes receive each form (see `LEAD_NOTIFY_TO`, `COMMUNITY_NOTIFY_TO`, `CAREERS_NOTIFY_TO`, `JOBS_NOTIFY_TO` below). Job applications are delivered only by email (the CV is attached), so they need Resend.
 
 ## 3. Google Sheet log
 - [ ] Create a Google Sheet owned by a company Google account (not a personal one).
@@ -43,6 +44,8 @@ From the brief's own launch checklist. Decisions on each are in [content-decisio
 ## 5. Vercel environment variables
 Set these in **Project → Settings → Environment Variables**. "Prod only" means set it for the Production environment only.
 
+**Admin settings.** Once the Blob store and the admin password are set up, everything from the Turnstile keys to the Upstash token (and `CRM_PROVIDER`) can instead be entered at **`/admin/` → Settings**, separately for Production and Preview, and changed later without a redeploy. A value saved there wins over the Vercel variable. Only these must stay in Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_ENV`, `NEXT_PUBLIC_SHOW_UNFINISHED`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`.
+
 | Variable | Value | Scope |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | `https://www.texiri.com` | All |
@@ -54,17 +57,24 @@ Set these in **Project → Settings → Environment Variables**. "Prod only" mea
 | `LEAD_NOTIFY_TO` | Inbox for business enquiries (default `info@texiri.com`) | All |
 | `COMMUNITY_NOTIFY_TO` | Inbox for community sign-ups | All |
 | `CAREERS_NOTIFY_TO` | Inbox for Shambhavi 108 applications | All |
+| `JOBS_NOTIFY_TO` | Inbox for job applications from the role pages and `/careers/apply/`, with the CV attached (default careers@texiri.com) | All |
 | `SHEETS_WEBHOOK_URL` | Apps Script web-app URL | All |
 | `SHEETS_WEBHOOK_SECRET` | The same secret set in the Apps Script | All |
-| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash credentials (optional) | All |
+| `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN` | Upstash credentials (optional). Turns on rate limiting for the forms and the `/admin/` sign-in: 5 tries per 10 minutes per IP. The sign-in also has a basic limit that is always on (per server instance), but Upstash is what holds across instances. The `/admin/` sign-in uses only the Turnstile keys set here in Vercel, never the ones saved on the admin page | All |
+| `BLOB_READ_WRITE_TOKEN` | Set automatically when a Blob store is connected: **Storage → Create → Blob**, then connect it to this project for Production and Preview. Photos uploaded on `/admin/` and the photo manifest live there | All |
+| `ADMIN_PASSWORD_HASH` / `ADMIN_SESSION_SECRET` | From `node scripts/hash-admin-password.mjs "the password"` (at least 8 characters). Share the password only with the people who manage photos. To change it, generate new values and redeploy; this also signs everyone out | All |
 
 ## 6. Test on the preview deployment
-- [ ] Submit each form (enquiry on `/contact/`, demo on `/2klicks/`, community join, Shambhavi 108). Submit the enquiry once with a current system and target go-live filled in, and check the Google Sheet gains those two columns. Open an offer link (for example "Book a RE-FX health check") and check the enquiry type and message are filled in. For each one, check that:
+- [ ] Redeploy the Apps Script from `docs/google-sheet-webhook.gs` (it now accepts the "job" form): Deploy → Manage deployments → Edit → New version. The web-app URL stays the same.
+- [ ] Submit each form (enquiry on `/contact/`, demo on `/2klicks/`, community join, Shambhavi 108, a job application on a role page with a PDF CV, and a general application on `/careers/apply/`). For the job applications, check the CV arrives attached and opens. Submit the enquiry once with a current system and target go-live filled in, and check the Google Sheet gains those two columns. Open an offer link (for example "Book a RE-FX health check") and check the enquiry type and message are filled in. For each one, check that:
   - the notification email arrives in the right inbox;
   - the acknowledgement email reaches the person who submitted;
   - a row appears in the right tab of the Google Sheet.
 - [ ] Open `/contact/` by clicking through from another page, and check that the Turnstile widget still appears.
 - [ ] Check that `/robots.txt` on the preview says `Disallow: /`.
+- [ ] Website admin: sign in at `/admin/` and upload the photos (docs/photo-requests.md §3). Upload one iPhone HEIC photo and check it is the right way up. Publish, and check the Careers, About, Contact and Shambhavi 108 pages show the new photos within a few seconds (reload once if needed). Remove a photo, publish, and check its file is gone from the Blob store.
+- [ ] Website admin, Job openings tab: add a test role, check it appears first on `/careers/` and on its own page within a few seconds, paste its address into Google's Rich Results Test (JobPosting), then hide and delete it.
+- [ ] Before launch, run `npm run placeholders -- --manifest` with `BLOB_READ_WRITE_TOKEN` set: it lists any placeholder photos still published.
 
 ## 7. Domain cutover
 - [ ] Add `www.texiri.com` and `texiri.com` to the Vercel project. Set `texiri.com` to redirect to `www.texiri.com` (permanent).

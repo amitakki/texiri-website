@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { jsonLd as toJsonLd } from "@/lib/json-ld";
 import { Award, Building2, Check, Globe, Plus, Wrench, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, H2, Kicker, Placeholder } from "./ui";
+import { Button, H2, Kicker } from "./ui";
 import { credentials } from "@/lib/company";
 import { SITE_URL } from "@/lib/site";
 import { ResultBars } from "./visuals";
@@ -29,7 +30,7 @@ export function Breadcrumbs({ items, tone = "light" }: { items: { label: string;
           </li>
         ))}
       </ol>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
     </nav>
   );
 }
@@ -55,14 +56,13 @@ export function CredibilityStrip() {
   return (
     <section aria-label="Credentials" className="border-y-2 border-rule">
       <div className="container-content grid grid-cols-2 lg:grid-cols-4">
-        {credentials.map(({ t, d, icon, verify }) => {
+        {credentials.map(({ t, d, icon }) => {
           const Icon = credentialIcons[icon];
           return (
           <div key={t} className="border-hairline py-6 pr-6 lg:border-r lg:last:border-r-0">
             <Icon aria-hidden className="mb-3 size-6 text-accent-700" />
             <div className="text-lg font-extrabold">{t}</div>
             {d && <div className="mt-1 text-sm text-muted">{d}</div>}
-            {verify && <div className="mt-2"><Placeholder>{verify}</Placeholder></div>}
           </div>
           );
         })}
@@ -112,9 +112,9 @@ export function TestimonialCard({ quote, who }: { quote: string; who: string }) 
   );
 }
 
-/** `verify` shows a placeholder badge while the metric is unconfirmed. `bars` adds a before/after chart once real values exist. */
-export function CaseStudyCard({ sector, title, metric, metricLabel, href, verify, bars }:
-  { sector: string; title: string; metric: string; metricLabel: string; href: string; verify?: boolean; bars?: { before: number; after: number; unit: string } }) {
+/** `bars` adds a before/after chart once real values exist. */
+export function CaseStudyCard({ sector, title, metric, metricLabel, href, bars }:
+  { sector: string; title: string; metric: string; metricLabel: string; href: string; bars?: { before: number; after: number; unit: string } }) {
   return (
     <article className="flex flex-col gap-3 border-t-2 border-ink pt-4">
       <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{sector}</span>
@@ -122,7 +122,6 @@ export function CaseStudyCard({ sector, title, metric, metricLabel, href, verify
       <div className="flex flex-wrap items-baseline gap-2 bg-surface p-4">
         <span className="text-[40px] font-extrabold leading-none">{metric}</span>
         <span className="text-sm text-muted">{metricLabel}</span>
-        {verify && <Placeholder />}
         {bars && <div className="w-full"><ResultBars {...bars} /></div>}
       </div>
       <Link href={href} className="flex min-h-11 items-center gap-2 font-extrabold no-underline">
@@ -133,7 +132,7 @@ export function CaseStudyCard({ sector, title, metric, metricLabel, href, verify
 }
 
 export function FAQAccordion({ id, title, faqs, vertical = "sap" }: { id: string; title: string; faqs: { q: string; a: string }[]; vertical?: "sap" | "ai" }) {
-  // Answers still awaiting confirmation ("[TO CONFIRM]") are left out of the structured data.
+  // Answers still awaiting confirmation (see isUnconfirmed) are left out of the structured data.
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.filter((f) => !isUnconfirmed(f.a)).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
   return (
     <section aria-labelledby={id} className="py-section">

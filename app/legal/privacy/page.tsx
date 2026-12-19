@@ -27,7 +27,7 @@ const sections: LegalSection[] = [
     id: "scope", title: "What this policy covers",
     body: (
       <>
-        <p>This policy covers personal data we collect through texiri.com, mainly through its three forms: business enquiries (including 2Klicks demo requests), TEXIRI AI Community sign-ups and Shambhavi 108 applications.</p>
+        <p>This policy covers personal data we collect through texiri.com, mainly through its four forms: business enquiries (including 2Klicks demo requests), TEXIRI AI Community sign-ups, Shambhavi 108 applications and job applications.</p>
         <p>It does not cover data we process for clients during SAP or AI projects. That is governed by our contracts with those clients.</p>
       </>
     ),
@@ -42,6 +42,7 @@ const sections: LegalSection[] = [
             ["Business enquiry and 2Klicks demo", "Name, email, company, role, enquiry type, phone (optional), your message, the page you sent it from, the time you gave consent.", "To reply, arrange a scoping call or demo, and prepare a proposal. We note whether the email is a personal address so we can route it.", "Your consent (DPDP Act s.6). Under the GDPR, also our legitimate interest in answering business enquiries and steps you ask us to take before a contract."],
             ["TEXIRI AI Community", "Name, email, city, role, AI experience, why you're joining (optional), phone (optional), the time you gave consent.", "To send community updates, plan sessions, and suggest a learning path. Never used for sales.", "Your consent."],
             ["Shambhavi 108", "Reference, name, location, highest qualification, graduation year, mobile, email, occupation, laptop availability, a self-rating of English, and your written answers about your education, career break, motivation, family, strengths and commitment.", "To assess your application for the programme, contact you about it, and plan training.", "Your consent, given with the checkbox on the form."],
+            ["Job applications", "The role you apply for (or a general application), name, email, phone, current city, the locations you can work from, total experience, current employer and job title, notice period, current and expected CTC, LinkedIn profile (optional), your note on why the role interests you (optional), your CV, and the time you gave consent.", "To assess your application, contact you about it, and arrange interviews. Your CV is emailed to our careers team; the website does not keep a copy.", "Your consent, given with the checkbox on the form."],
             ["Every visitor", "IP address and technical data from your browser.", "To protect the forms from spam and abuse (Cloudflare Turnstile) and to run the website securely (hosting logs).", "Our legitimate interest in keeping the site secure (GDPR); reasonable purposes for security (DPDP Act)."],
           ]}
         />
@@ -60,7 +61,7 @@ const sections: LegalSection[] = [
             ["Vercel Inc.", "Hosts the website and processes form submissions.", "USA and other regions"],
             ["Cloudflare, Inc.", "Turnstile spam protection on the forms.", "Global network"],
             ["Resend", "Delivers form notifications and confirmation emails.", "USA"],
-            ["Google LLC", "Google Workspace email and Google Sheets, where we keep a record of submissions.", "Global"],
+            ["Google LLC", "Google Workspace email (where job applications and CVs arrive) and Google Sheets, where we keep a record of submissions (without CVs).", "Global"],
             ["Upstash, Inc. (if enabled)", "Counts submissions per IP address to limit abuse. Stores only the IP address, for 10 minutes.", "Region chosen by us"],
           ]}
         />
@@ -83,6 +84,7 @@ const sections: LegalSection[] = [
           ["Business enquiries", "24 months after our last contact with you, or longer if you become a client."],
           ["Community members", "Until you leave the community. We delete your details within 30 days of you leaving."],
           ["Shambhavi 108 applications", "12 months after the selection decision, unless you join the programme."],
+          ["Job applications and CVs", "12 months after the hiring decision, unless you join Texiri."],
           ["Rate-limit counters", "10 minutes."],
         ]}
       />
@@ -131,7 +133,7 @@ export default function PrivacyPage() {
     <LegalPage
       title="Privacy Policy"
       href="/legal/privacy/"
-      updated="21 November 2026"
+      updated="19 December 2026"
       intro={<p className="m-0">How we collect, use and protect personal data when you contact us, join the TEXIRI AI Community or apply to Shambhavi 108.</p>}
       sections={sections}
     />

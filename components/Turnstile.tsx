@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-const SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+import { usePublicSettings } from "./SiteSettings";
 const SRC = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 type TurnstileApi = {
@@ -30,8 +29,12 @@ function loadTurnstile(): Promise<TurnstileApi> {
  * Cloudflare Turnstile, rendered explicitly so it works after client-side navigation and on the
  * last step of a multi-step form. Turnstile adds the hidden `cf-turnstile-response` input itself.
  * Change `resetKey` after each submission: tokens are single-use.
+ * `siteKey` overrides the admin setting (null: no widget); the /admin/ sign-in passes the Vercel variable.
  */
-export function Turnstile({ resetKey, className = "" }: { resetKey?: unknown; className?: string }) {
+export function Turnstile({ resetKey, siteKey, className = "" }: { resetKey?: unknown; siteKey?: string | null; className?: string }) {
+  // The site key is an admin setting, read at runtime (components/SiteSettings.tsx).
+  const fromSettings = usePublicSettings().turnstileSiteKey;
+  const SITE_KEY = siteKey === undefined ? fromSettings : siteKey;
   const el = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
 
@@ -46,7 +49,7 @@ export function Turnstile({ resetKey, className = "" }: { resetKey?: unknown; cl
       if (widget.current) window.turnstile?.remove(widget.current);
       widget.current = null;
     };
-  }, []);
+  }, [SITE_KEY]);
 
   useEffect(() => { if (widget.current) window.turnstile?.reset(widget.current); }, [resetKey]);
 

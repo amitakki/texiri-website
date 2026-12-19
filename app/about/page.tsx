@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { images } from "@/lib/images";
 import Link from "next/link";
+import { PhotoSetFigure } from "@/components/PhotoSet";
 import { Button, Kicker, H2, SiteImage } from "@/components/ui";
 import { ShieldCheck, UserCheck, Wrench, LifeBuoy } from "lucide-react";
 import { Breadcrumbs, CTABand, NumberedGrid } from "@/components/sections";
@@ -9,8 +9,10 @@ import { LeadershipSection } from "@/components/LeadershipSection";
 import { clientRegions, principles } from "@/lib/company";
 import { DEMO_HREF, offices } from "@/lib/site";
 import { offer } from "@/lib/offers";
-import { csrEvents } from "@/lib/gallery";
-import { isLive } from "@/lib/pages";
+import { csrLive } from "@/lib/photos/readiness";
+import { getPhotos } from "@/lib/photos/store";
+import { listedCsrEvents } from "@/lib/photos/view";
+import { csrDisplayPhotos } from "@/lib/photos/schema";
 
 export const metadata: Metadata = {
   title: "About Us: SAP RE-FX, PS and FICO Specialists",
@@ -19,11 +21,14 @@ export const metadata: Metadata = {
 };
 
 const principleIcons = { people: UserCheck, tools: Wrench, verify: ShieldCheck, support: LifeBuoy };
-const csrCover = csrEvents[0]?.photos[0];
 // Facts strip (founder brief, Dec 2026).
 const facts: [string, string][] = [["2021", "Founded"], ["Aug 2026", "Private Limited since"], ["30", "People"], ["2", "Delivery centres"], ["10+", "Clients"], ["6+", "Countries"]];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const photos = await getPhotos();
+  const newestEvent = listedCsrEvents(photos)[0];
+  const csrCover = newestEvent && csrDisplayPhotos(newestEvent)[0];
+  const showCsr = await csrLive();
   return (
     <>
       <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About", href: "/about/" }]} />
@@ -45,7 +50,7 @@ export default function AboutPage() {
 
       <section aria-labelledby="story-h" className="py-section">
         <div className="container-content grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-2">
-          <div className="flex flex-col gap-8"><div><Kicker>Our story</Kicker><H2 id="story-h" className="max-w-[14ch]">Built from Vijayapura for SAP teams worldwide.</H2></div><SiteImage {...images.office} ratio="aspect-[4/3]" /></div>
+          <div className="flex flex-col gap-8"><div><Kicker>Our story</Kicker><H2 id="story-h" className="max-w-[14ch]">Built from Vijayapura for SAP teams worldwide.</H2></div><PhotoSetFigure set={photos.office} ratio="aspect-[4/3]" /></div>
           <div className="flex max-w-[60ch] flex-col gap-4 text-[17px] leading-relaxed">
             <p className="m-0">Texiri began with one observation from 22+ years of SAP projects: the hardest weeks are rarely configuration. They are the data, especially leases, projects and finance balances.</p>
             <p className="m-0">So we built 2Klicks to load and change that data from Excel. Around these tools we built a team that goes deep on three modules, and a migration practice that moves data for every SAP module with Syniti and SAP Data Services.</p>
@@ -58,9 +63,9 @@ export default function AboutPage() {
         <div className="container-content"><Kicker>How we work</Kicker><H2 id="how-h">Four commitments</H2><NumberedGrid items={principles.map((p) => ({ ...p, icon: principleIcons[p.icon] }))} cols={4} /></div>
       </section>
 
-      <LeadershipSection />
+      <LeadershipSection photos={photos} />
 
-      {isLive("/about/csr/") && csrCover && (
+      {showCsr && csrCover && (
         <section aria-labelledby="csr-h" className="surface-dark bg-navy-900 text-on-navy">
           <Link href="/about/csr/" className="container-content grid items-center gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 py-[clamp(3rem,6vw,5rem)] text-on-navy no-underline hover:text-on-navy md:grid-cols-2">
             <div>
