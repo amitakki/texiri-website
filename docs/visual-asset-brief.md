@@ -12,12 +12,12 @@ The site uses on-brand placeholder illustrations (marked "PLACEHOLDER IMAGE") wh
 
 | ID | Subject | Ratio · minimum size | Appears on | Supplier | Consent / approval |
 | --- | --- | --- | --- | --- | --- |
-| IMG1 | Texiri SAP consultants working with a client team (workshop, whiteboard or screen review). Optional now: the SAP pages use a lifecycle diagram instead. | 4:3 · 1600×1200 | SAP Services, SAP sub-pages | Marketing | Everyone shown; client approval if the client is identifiable |
+| IMG1 | Texiri SAP consultants working with a client team (workshop, whiteboard or screen review). Optional: not shown on any page today. | 4:3 · 1600×1200 | Not used (fallback for interim pages) | Marketing | Everyone shown; client approval if the client is identifiable |
 | IMG2 | The Texiri team at the Vijayapura office | 4:3 · 1600×1200 | Careers → Life at Texiri | HR | Everyone shown |
 | IMG3 | The Vijayapura office building or entrance, daylight | 4:3 · 1600×1200 | About → Our story | Founder | None |
-| IMG4 | A real migration diagram (redacted) or project photo. **Done:** a supplied workflow diagram is live on the Data Migration page (Nov 2026) | 16:9 · 1920×1080 | Data Migration, case studies | Delivery lead | Client approval |
+| IMG4 | A real migration diagram (redacted) or project photo. **Done:** a supplied workflow diagram is live on the SAP data migration page (Nov 2026) | 16:9 · 1920×1080 | SAP data migration (`/migration/`) | Delivery lead | Client approval |
 | IMG5 | **Real 2Klicks screenshots**: template screen, upload, validation log. Light theme, browser chrome removed, sample data only. | 16:10 · 2400×1500 | Home 2Klicks band, 2Klicks hero | 2Klicks product lead | No real client data |
-| IMG6 | An AI readiness workshop in progress | 4:3 · 1600×1200 | AI Services, AI sub-pages | AI practice lead | Everyone shown |
+| IMG6 | An AI readiness workshop in progress. **Not needed:** the AI Services page was replaced by AI for SAP (Dec 2026), which has no photo | 4:3 · 1600×1200 | None | AI practice lead | Everyone shown |
 | IMG7 | A TEXIRI AI Community workshop, wide shot | 4:3 · 1600×1200 | Community hero, events | Community lead | Everyone shown |
 | IMG8 | A community member presenting their project | 4:3 · 1600×1200 | Community hero, Join, learning paths | Community lead | The presenter and anyone in frame |
 | IMG9 | Three member project screenshots (one per project) | 16:10 · 1600×1000 each | Community → Built by members | Community lead | Member name and consent per project |

@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AlertTriangle, Trophy, Wrench, type LucideIcon } from "lucide-react";
-import { Kicker, Section } from "@/components/ui";
-import { CaseFlow } from "@/components/visuals";
+import { Check } from "lucide-react";
+import { H2, Kicker, Section } from "@/components/ui";
 import { Breadcrumbs, CTABand, TestimonialCard } from "@/components/sections";
-import { caseBySlug, caseHref, caseStudies } from "@/lib/case-studies";
+import { ProofStats } from "@/components/article";
+import { caseBySlug, caseHref, caseStudies, caseTagLine, listedCaseStudies } from "@/lib/case-studies";
 import { testimonials } from "@/lib/company";
 
 // Only the case studies in lib/case-studies.ts exist; anything else is a real 404.
@@ -19,26 +19,27 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = caseBySlug((await params).slug);
-  return c ? { title: `Case Study: ${c.title}`, description: c.summary, alternates: { canonical: caseHref(c) } } : {};
+  if (!c) return {};
+  // Unlisted cases stay reachable at their URL but are kept out of search results (content decision D11).
+  return { title: `Case Study: ${c.cardTitle}`, description: c.summary, alternates: { canonical: caseHref(c) }, ...(c.listed ? {} : { robots: { index: false, follow: true } }) };
 }
 
+/**
+ * The case-study template from the founder brief (Dec 2026): outcome headline, snapshot, challenge, what we did,
+ * results, quote, and a call to action matched to the module.
+ */
 export default async function CaseStudyPage({ params }: Props) {
   const c = caseBySlug((await params).slug);
   if (!c) notFound();
-  const columns: { t: string; icon: LucideIcon; items: string[]; dark?: boolean }[] = [
-    { t: "Client challenge", icon: AlertTriangle, items: c.challenge },
-    { t: "Texiri solution", icon: Wrench, items: c.solution },
-    { t: "Business impact", icon: Trophy, items: c.impact, dark: true },
-  ];
-  const others = caseStudies.filter((o) => o.slug !== c.slug);
+  const others = listedCaseStudies.filter((o) => o.slug !== c.slug);
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case Studies", href: "/case-studies/" }, { label: c.sector, href: caseHref(c) }]} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies/" }, { label: c.cardTitle, href: caseHref(c) }]} />
       <section aria-labelledby="hero-h" className="pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
         <div className="hero-enter container-content">
-          <Kicker>Case study · {c.sector}</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-[clamp(2.25rem,5vw,4rem)] font-extrabold leading-[1.04] tracking-[-0.018em]">{c.title}</h1>
+          <Kicker>Case study · {caseTagLine(c)}</Kicker>
+          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[26ch] text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.018em]">{c.headline}</h1>
           <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <p className="m-0 max-w-[52ch] text-lead text-muted">{c.summary}</p>
             <div className="flex flex-wrap items-baseline gap-3 bg-surface p-5">
@@ -49,23 +50,55 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
       </section>
 
-      <div className="container-content pb-[clamp(2.5rem,5vw,4rem)]">
-        <CaseFlow from={c.from} steps={c.steps} note={c.stepsNote} target={c.target} />
-      </div>
-
-      <section aria-label="Challenge, solution and impact" className="pb-section">
-        <div className="container-content grid gap-4 lg:grid-cols-3">
-          {columns.map((col) => (
-            <div key={col.t} className={`flex flex-col gap-4 border-t-4 p-6 ${col.dark ? "surface-dark border-accent bg-navy-900 text-on-navy" : "border-ink bg-surface"}`}>
-              <h2 className={`m-0 flex items-center gap-3 text-[22px] ${col.dark ? "text-on-navy" : ""}`}><col.icon aria-hidden className={`size-6 ${col.dark ? "text-accent" : "text-accent-700"}`} />{col.t}</h2>
-              <ul className="m-0 flex flex-col gap-2.5 pl-5 text-[16px]">{col.items.map((it) => <li key={it}>{it}</li>)}</ul>
-            </div>
-          ))}
+      <section aria-labelledby="snap-h" className="pb-[clamp(2.5rem,5vw,4rem)]">
+        <div className="container-content">
+          <div className="border-t-4 border-ink bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+            <h2 id="snap-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Snapshot</h2>
+            <dl className="m-0 mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+              {c.snapshot.map(([k, v]) => <div key={k} className="border-t border-rule py-3"><dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{k}</dt><dd className="m-0 mt-1 font-bold">{v}</dd></div>)}
+            </dl>
+          </div>
         </div>
       </section>
 
+      <Section labelledBy="ch-h" ruled>
+        <div className="grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div><H2 id="ch-h">The challenge</H2></div>
+          <div className="flex max-w-[64ch] flex-col gap-4 text-[17px] leading-relaxed">
+            {c.challenge.map((p) => <p key={p} className="m-0">{p}</p>)}
+          </div>
+        </div>
+        {c.challengeAreas && (
+          <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
+            {c.challengeAreas.map((a) => <li key={a.t} className="border-t-4 border-accent bg-surface p-5"><h3 className="m-0 text-[19px]">{a.t}</h3><p className="m-0 mt-2 text-[15px] text-muted">{a.d}</p></li>)}
+          </ul>
+        )}
+      </Section>
+
+      <Section labelledBy="did-h" tone="surface">
+        <div className="grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+          <div><H2 id="did-h">What we did</H2></div>
+          <ol className="m-0 list-none border-t-2 border-ink p-0">
+            {c.whatWeDid.map((w, i) => <li key={w} className="grid grid-cols-[36px_1fr] gap-3 border-b border-hairline py-3.5 text-[17px]"><span className="text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>{w}</li>)}
+          </ol>
+        </div>
+      </Section>
+
+      <Section labelledBy="res-h" tone="navy">
+        <H2 id="res-h" className="text-on-navy">Results</H2>
+        {c.numbers && <div className="text-ink"><ProofStats items={c.numbers} /></div>}
+        <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-x-8 p-0 md:grid-cols-2">
+          {c.results.map((r) => (
+            <li key={r.t} className="grid grid-cols-[28px_1fr] gap-3 border-t-2 border-on-navy/25 py-5">
+              <Check aria-hidden className="mt-0.5 size-5.5 text-accent" />
+              <div><h3 className="m-0 text-[19px] text-on-navy">{r.t}</h3><p className="m-0 mt-1 text-[15px] text-on-navy-muted">{r.d}</p></div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
       {c.testimonial && (
-        <section aria-labelledby="quote-h" className="pb-section">
+        <section aria-labelledby="quote-h" className="py-section">
           <div className="container-content max-w-[60rem]">
             <h2 id="quote-h" className="mb-4 mt-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">What the client said</h2>
             <TestimonialCard {...testimonials[c.testimonial]} />
@@ -73,15 +106,18 @@ export default async function CaseStudyPage({ params }: Props) {
         </section>
       )}
 
-      <Section labelledBy="rel-h" ruled>
-        <h2 id="rel-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Related</h2>
-        <ul className="mt-6 grid list-none gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-3">
-          {c.services.map((s) => <li key={s.href} className="border-t border-hairline py-4"><Link href={s.href} className="font-extrabold">{s.label} →</Link></li>)}
-          {others.map((o) => <li key={o.slug} className="border-t border-hairline py-4"><Link href={caseHref(o)} className="font-extrabold">Case study: {o.title} →</Link></li>)}
-        </ul>
-      </Section>
+      {(c.related.length > 0 || (c.listed && others.length > 0)) && (
+        <Section labelledBy="rel-h" ruled>
+          <h2 id="rel-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Related</h2>
+          <ul className="mt-6 grid list-none gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-3">
+            {c.related.map((s) => <li key={s.href} className="border-t border-hairline py-4"><Link href={s.href} className="font-extrabold">{s.label} →</Link></li>)}
+            {c.listed && others.map((o) => <li key={o.slug} className="border-t border-hairline py-4"><Link href={caseHref(o)} className="font-extrabold">Case study: {o.cardTitle} →</Link></li>)}
+          </ul>
+        </Section>
+      )}
 
-      <CTABand title="Planning something similar? Talk to the team that delivered it." note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: "/contact/" }} />
+      {/* "Talk to an SAP expert" stays the primary button (content decision D20); the module offer sits beside it. */}
+      <CTABand title={c.cta.title} note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: "/contact/" }} secondary={c.cta.offer} />
     </>
   );
 }

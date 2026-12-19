@@ -1,35 +1,32 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui";
-import { Breadcrumbs, CaseStudyCard, CTABand, Hero } from "@/components/sections";
-import { caseHref, caseStudies } from "@/lib/case-studies";
+import { Breadcrumbs, CTABand, Hero } from "@/components/sections";
+import { CaseFilter } from "@/components/CaseFilter";
+import { CASE_MODULES, caseHref, caseTagLine, listedCaseStudies } from "@/lib/case-studies";
+import { offer } from "@/lib/offers";
 
 export const metadata: Metadata = {
-  title: "Case Studies: SAP Programmes and Results",
-  description: "SAP case studies: an S/4HANA data migration for an Australian utility, RE-FX and IFRS 16 lease accounting for a US retailer, and predictive asset management in oil and gas.",
+  title: "Case Studies: SAP RE-FX, PS, FICO and Data Migration",
+  description: "SAP case studies: IFRS 16 lease accounting in RE-FX for a US retailer, Project Systems and Finance migrated to S/4HANA for an Australian utility, RE Classic to RE-FX in Singapore, and RE-FX mass updates with 2Klicks.",
   alternates: { canonical: "/case-studies/" },
 };
+
+const cards = listedCaseStudies.map((c) => ({ slug: c.slug, href: caseHref(c), tagLine: caseTagLine(c), title: c.cardTitle, metric: c.metric, metricLabel: c.metricLabel, summary: c.summary, modules: c.modules }));
 
 export default function CaseStudiesPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case Studies", href: "/case-studies/" }]} />
+      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies/" }]} />
       <Hero
-        kicker="Case Studies"
-        title="Results from SAP programmes."
-        lead="Selected engagements across utilities, retail, and oil and gas: data migration to S/4HANA, RE-FX lease accounting and predictive asset management."
+        kicker="Case studies"
+        title="RE-FX, PS and FICO, delivered."
+        lead="Selected programmes where our consultants and tools moved and managed the hardest SAP data."
         actions={<Button href="/contact/" arrow data-track="cta_click" data-vertical="sap">Talk to an SAP expert</Button>}
       />
       <section aria-label="All case studies" className="pb-section">
-        <div className="container-content grid gap-x-6 gap-y-12 lg:grid-cols-3">
-          {caseStudies.map((c) => (
-            <div key={c.slug} className="flex flex-col gap-3">
-              <CaseStudyCard sector={c.sector} title={c.title} metric={c.metric} metricLabel={c.metricLabel} href={caseHref(c)} />
-              <p className="m-0 text-[15px] text-muted">{c.summary}</p>
-            </div>
-          ))}
-        </div>
+        <div className="container-content"><CaseFilter cases={cards} modules={CASE_MODULES} /></div>
       </section>
-      <CTABand title="Planning something similar? Talk to the team that delivered it." note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: "/contact/" }} />
+      <CTABand title="Planning something similar? Talk to the team that delivered it." note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: "/contact/" }} secondary={offer("migration-assessment")} />
     </>
   );
 }

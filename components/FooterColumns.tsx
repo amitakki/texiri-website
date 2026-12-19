@@ -23,7 +23,7 @@ export function FooterColumns({ cols }: { cols: Col[] }) {
   }, []);
 
   return (
-    <div ref={root} className="grid gap-x-6 gap-y-0 py-4 md:grid-cols-4 md:gap-y-8 md:py-8">
+    <div ref={root} className="grid gap-x-6 gap-y-0 py-4 md:grid-cols-3 md:gap-y-8 md:py-8">
       {cols.map((c) => (
         <details key={c.title} open className="group border-b border-on-navy/20 md:border-b-0">
           <summary className="flex min-h-12 items-center justify-between text-[15px] font-bold md:pointer-events-none md:min-h-0 md:mb-2 md:text-xs md:font-semibold md:uppercase md:tracking-[0.1em] md:text-on-navy-muted">

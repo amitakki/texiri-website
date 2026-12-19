@@ -2,10 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 const routes = [
-  "/", "/sap/", "/sap/data-migration/", "/sap/consulting/", "/sap/btp/", "/sap/managed-services/", "/industries/", "/case-studies/",
-  "/case-studies/utility-australia/", "/2klicks/", "/ai-services/", "/ai-community/", "/ai-community/join/",
-  "/about/", "/about/leadership/", "/about/csr/", "/careers/", "/careers/shambhavi-108/", "/contact/", "/legal/privacy/", "/legal/cookies/", "/legal/terms/",
-  "/insights/", "/insights/ecc-2027-start-with-the-data/", "/insights/re-fx-after-go-live/", "/insights/first-ai-use-case/",
+  "/", "/sap/re-fx/", "/sap/project-systems/", "/sap/fico/", "/sap/support/", "/migration/", "/2klicks/", "/ai/",
+  "/case-studies/", "/case-studies/retail-usa/", "/case-studies/utility-australia/", "/case-studies/telecom-refx-2klicks/",
+  "/case-studies/singapore-re-classic-to-re-fx/", "/case-studies/oil-gas-eam/", "/ai-community/", "/ai-community/join/",
+  "/about/", "/about/csr/", "/careers/", "/careers/shambhavi-108/", "/contact/", "/legal/privacy/", "/legal/cookies/", "/legal/terms/",
+  "/insights/", "/insights/ecc-2027-start-with-the-data/", "/insights/re-fx-after-go-live/", "/insights/re-fx-lease-sync-ai/",
 ];
 
 for (const path of routes) {
@@ -41,8 +42,8 @@ test("menu toggle and header CTA are fully on screen on small phones", async ({ 
   }
 });
 
-test("founder photo is shown on the leadership page", async ({ page }) => {
-  await page.goto("/about/leadership/");
+test("founder photo is shown in the About leadership section", async ({ page }) => {
+  await page.goto("/about/#leadership");
   const photo = page.getByRole("img", { name: /Muttu Sarashetti/ });
   await expect(photo).toBeVisible();
   expect(await photo.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
@@ -77,20 +78,30 @@ test("security headers are set", async ({ request }) => {
   expect(h["referrer-policy"]).toBe("strict-origin-when-cross-origin");
 });
 
-test("old WordPress URLs redirect", async ({ request }) => {
-  for (const [from, to] of [["/services/", "/sap/"], ["/about/team/", "/about/leadership/"], ["/2klicks-create/", "/2klicks/"], ["/2klicks/create/", "/2klicks/"], ["/2klicks/update/", "/2klicks/"], ["/sap/integration/", "/sap/btp/"]]) {
+test("old URLs redirect straight to their new page", async ({ request }) => {
+  for (const [from, to] of [
+    // Old WordPress site
+    ["/services/", "/"], ["/services/single-service/", "/sap/re-fx/"], ["/services/managed-services/", "/sap/support/"], ["/about/team/", "/about/#leadership"],
+    ["/2klicks-create/", "/2klicks/"], ["/2klicks/create/", "/2klicks/"], ["/2klicks/update/", "/2klicks/"],
+    // Specialist repositioning (Dec 2026)
+    ["/sap/", "/"], ["/sap/consulting/", "/sap/re-fx/"], ["/sap/integration/", "/sap/support/"], ["/sap/btp/", "/sap/support/"], ["/sap/managed-services/", "/sap/support/"],
+    ["/sap/data-migration/", "/migration/"], ["/ai-services/", "/ai/"], ["/ai-services/generative-ai/", "/ai/"], ["/industries/", "/case-studies/"],
+    ["/about/leadership/", "/about/#leadership"], ["/insights/first-ai-use-case/", "/ai/"],
+  ]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect(res.status(), from).toBe(308);
     expect(res.headers().location).toBe(to);
   }
 });
 
-test("desktop mega-menu links to the section overview", async ({ page, isMobile }) => {
+test("desktop SAP Expertise menu links to the module pages", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop navigation only");
   await page.goto("/contact/");
-  await page.getByRole("button", { name: "SAP Services" }).click();
-  await page.getByRole("link", { name: "SAP Services overview" }).click();
-  await expect(page).toHaveURL(/\/sap\/$/);
+  await page.getByRole("button", { name: "SAP Expertise" }).click();
+  const menu = page.getByRole("region", { name: "SAP Expertise", exact: true });
+  for (const name of ["RE-FX & Lease Accounting", "Project Systems", "Finance (FICO)", "Support & extensions"]) await expect(menu.getByRole("link", { name })).toBeVisible();
+  await menu.getByRole("link", { name: "Project Systems" }).click();
+  await expect(page).toHaveURL(/\/sap\/project-systems\/$/);
 });
 
 test("mobile menu opens with focus inside and closes on Escape", async ({ page, isMobile }) => {
@@ -105,15 +116,15 @@ test("mobile menu opens with focus inside and closes on Escape", async ({ page, 
   await expect(page.getByRole("button", { name: "Open menu" })).toBeFocused();
 });
 
-test("AI Services breadcrumbs are readable on the navy hero", async ({ page }) => {
-  await page.goto("/ai-services/");
+test("AI for SAP breadcrumbs are readable on the navy hero", async ({ page }) => {
+  await page.goto("/ai/");
   const current = page.getByRole("navigation", { name: "Breadcrumb" }).locator('[aria-current="page"]');
   await expect(current).toHaveCSS("color", "rgb(245, 244, 241)");
 });
 
 test("enquiry form shows errors and keeps what was typed", async ({ page }) => {
   await page.goto("/contact/?type=ai");
-  await expect(page.getByLabel("Enquiry type")).toHaveValue("AI Services");
+  await expect(page.getByLabel("Enquiry type")).toHaveValue("AI for SAP");
   await page.getByLabel("Full name *").fill("Asha Rao");
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.locator("#f-email-error")).toContainText("valid email");
@@ -133,27 +144,27 @@ test("unknown URLs get a branded 404 with ways forward", async ({ page }) => {
   expect(res?.status()).toBe(404);
   await expect(page.getByRole("heading", { level: 1 })).toContainText("isn't here");
   await expect(page.getByRole("link", { name: "Go to the home page" })).toBeVisible();
-  await expect(page.getByRole("link", { name: /^SAP Services →/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^RE-FX & Lease Accounting →/ })).toBeVisible();
 });
 
-test("2Klicks sits under SAP Services; Community is a menu item, not inside AI Services", async ({ page, isMobile }) => {
+test("2Klicks sits under Migration; AI Community sits under Company", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop navigation only");
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary" }).first();
   await expect(nav.getByRole("link", { name: "2Klicks", exact: true })).toHaveCount(0);
-  await expect(nav.getByRole("link", { name: "Community" })).toBeVisible();
-  await page.getByRole("button", { name: "SAP Services" }).click();
-  await expect(page.getByRole("region", { name: "SAP Services", exact: true }).getByRole("link", { name: /2Klicks/ }).first()).toBeVisible();
+  await expect(nav.getByRole("link", { name: "AI for SAP" })).toBeVisible();
+  await page.getByRole("button", { name: "Migration" }).click();
+  await expect(page.getByRole("region", { name: "Migration", exact: true }).getByRole("link", { name: /2Klicks/ })).toBeVisible();
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "AI Services" }).click();
-  await expect(page.getByRole("region", { name: "AI Services", exact: true }).getByRole("link", { name: /Community/ })).toHaveCount(0);
+  await page.getByRole("button", { name: "Company" }).click();
+  await expect(page.getByRole("region", { name: "Company", exact: true }).getByRole("link", { name: /AI Community/ })).toBeVisible();
 });
 
-test("community breadcrumbs do not route through AI Services", async ({ page }) => {
+test("community breadcrumbs do not route through AI for SAP", async ({ page }) => {
   await page.goto("/ai-community/");
   const crumbs = page.getByRole("navigation", { name: "Breadcrumb" });
   await expect(crumbs).toContainText("AI Community");
-  await expect(crumbs).not.toContainText("AI Services");
+  await expect(crumbs).not.toContainText("AI for SAP");
 });
 
 test("there is no sticky bottom CTA bar", async ({ page }) => {
@@ -167,17 +178,66 @@ test("enquiry form does not require a role", async ({ page }) => {
   await expect(page.locator("#f-role-error")).toHaveText("");
 });
 
-test("home page is not described as founder-led or patented, and names SAP BTP", async ({ page }) => {
+test("home page is not described as founder-led or patented, and links the three modules", async ({ page }) => {
   await page.goto("/");
   const main = page.locator("main");
   await expect(main).not.toContainText(/founder-led/i);
   await expect(main).not.toContainText(/patent/i);
-  await expect(main).not.toContainText("SAP Integration");
-  await expect(main.getByRole("link", { name: /SAP BTP & Development/ }).first()).toBeVisible();
+  await expect(main).not.toContainText(/5 continents|five continents|Fortune 500|round-the-clock/i);
+  for (const href of ["/sap/re-fx/", "/sap/project-systems/", "/sap/fico/"]) await expect(main.locator(`a[href="${href}"]`).first()).toBeVisible();
 });
 
-test("leadership page lists the founder and the CRO", async ({ page }) => {
-  await page.goto("/about/leadership/");
+test("About lists the founder and the CRO", async ({ page }) => {
+  await page.goto("/about/");
   await expect(page.getByRole("heading", { level: 3, name: "Muttu Sarashetti" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "Santosh S Angadi" })).toBeVisible();
+});
+
+test("offer buttons open the enquiry form with the type and message filled in", async ({ page }) => {
+  await page.goto("/sap/re-fx/");
+  await page.getByRole("link", { name: "Book a RE-FX health check" }).first().click();
+  await expect(page).toHaveURL(/\/contact\/\?type=refx&offer=refx-health-check/);
+  await expect(page.getByLabel("Enquiry type")).toHaveValue("RE-FX & lease accounting");
+  await expect(page.getByLabel(/message/i)).toHaveValue(/RE-FX health check/);
+});
+
+test("enquiry type must be chosen when the form opens without one", async ({ page }) => {
+  await page.goto("/contact/");
+  await expect(page.getByLabel("Enquiry type")).toHaveValue("");
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  await expect(page.locator("#f-type-error")).toContainText("Choose what your enquiry is about");
+});
+
+test("old /sap/consulting/ anchors land on the matching module page", async ({ page }) => {
+  await page.goto("/sap/consulting/#eam");
+  await expect(page).toHaveURL(/\/sap\/project-systems\/$/);
+  await page.goto("/sap/consulting/#finance");
+  await expect(page).toHaveURL(/\/sap\/fico\/$/);
+});
+
+test("the unlisted oil & gas case study is reachable but not listed or indexed", async ({ page }) => {
+  await page.goto("/case-studies/");
+  await expect(page.locator('main a[href="/case-studies/oil-gas-eam/"]')).toHaveCount(0);
+  await page.goto("/case-studies/oil-gas-eam/");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+});
+
+test("case-study filter narrows the list", async ({ page }) => {
+  await page.goto("/case-studies/");
+  const cards = page.locator('main a[href^="/case-studies/"]');
+  const all = await cards.count();
+  await page.getByRole("button", { name: "PS", exact: true }).click();
+  await expect(page.getByRole("button", { name: "PS", exact: true })).toHaveAttribute("aria-pressed", "true");
+  expect(await cards.count()).toBeLessThan(all);
+});
+
+test("2Klicks module tabs work from the keyboard", async ({ page }) => {
+  await page.goto("/2klicks/");
+  const first = page.getByRole("tab").first();
+  await first.focus();
+  await page.keyboard.press("ArrowRight");
+  const second = page.getByRole("tab").nth(1);
+  await expect(second).toBeFocused();
+  await expect(second).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toBeVisible();
 });

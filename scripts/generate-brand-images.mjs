@@ -16,7 +16,7 @@ const share = `<!doctype html><html><head>${head}</head><body>
 <div style="width:1200px;height:630px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative">
   <img src="${logo}" style="width:500px;height:auto">
   <div style="margin-top:38px;width:120px;height:6px;background:${C.accent}"></div>
-  <div style="margin-top:30px;font-size:34px;font-weight:600;color:${C.onNavyMuted};letter-spacing:.2px">SAP consulting · S/4HANA migration · 2Klicks tools</div>
+  <div style="margin-top:30px;font-size:34px;font-weight:600;color:${C.onNavyMuted};letter-spacing:.2px">SAP RE-FX · Project Systems · FICO · Data migration</div>
   <div style="position:absolute;left:0;right:0;bottom:0;height:14px;display:flex"><div style="flex:3;background:${C.accent}"></div><div style="flex:1;background:${C.ai}"></div></div>
 </div></body></html>`;
 
@@ -44,6 +44,6 @@ for (const [out, html, width, height] of jobs) {
 }
 await browser.close();
 
-const alt = "Texiri Solutions — SAP consulting, S/4HANA migration and 2Klicks tools";
+const alt = "Texiri Solutions — SAP RE-FX, Project Systems and FICO specialists, SAP data migration and 2Klicks";
 writeFileSync("app/opengraph-image.alt.txt", alt);
 writeFileSync("app/twitter-image.alt.txt", alt);

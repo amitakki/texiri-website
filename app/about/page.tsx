@@ -3,23 +3,25 @@ import { images } from "@/lib/images";
 import Link from "next/link";
 import { Button, Kicker, H2, SiteImage } from "@/components/ui";
 import { ShieldCheck, UserCheck, Wrench, LifeBuoy } from "lucide-react";
-import { Breadcrumbs, CTABand, CredibilityStrip, NumberedGrid } from "@/components/sections";
+import { Breadcrumbs, CTABand, NumberedGrid } from "@/components/sections";
 import { DeliveryNetwork } from "@/components/visuals";
 import { LeadershipSection } from "@/components/LeadershipSection";
-import { principles } from "@/lib/company";
-import { contact, offices } from "@/lib/site";
+import { clientRegions, principles } from "@/lib/company";
+import { DEMO_HREF, offices } from "@/lib/site";
+import { offer } from "@/lib/offers";
 import { csrEvents } from "@/lib/gallery";
 import { isLive } from "@/lib/pages";
 
 export const metadata: Metadata = {
-  title: "About Us: SAP Consulting Since 2021",
-  description: "Texiri Solutions is an SAP consultancy founded in 2021. Our CEO began his career at SAP Labs India. 20+ years in SAP, clients on five continents, and our own proprietary 2Klicks migration tools.",
+  title: "About Us: SAP RE-FX, PS and FICO Specialists",
+  description: "Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. Founded in 2021 by an ex-SAP Labs engineer with 22+ years in SAP, with delivery centres in Vijayapura and Navi Mumbai and our own 2Klicks tool.",
   alternates: { canonical: "/about/" },
 };
 
 const principleIcons = { people: UserCheck, tools: Wrench, verify: ShieldCheck, support: LifeBuoy };
 const csrCover = csrEvents[0]?.photos[0];
-const deliveryRegions = ["USA", "Europe", "Middle East", "Australia", "India"];
+// Facts strip (founder brief, Dec 2026).
+const facts: [string, string][] = [["2021", "Founded"], ["Aug 2026", "Private Limited since"], ["30", "People"], ["2", "Delivery centres"], ["10+", "Clients"], ["6+", "Countries"]];
 
 export default function AboutPage() {
   return (
@@ -28,23 +30,26 @@ export default function AboutPage() {
       <section aria-labelledby="hero-h" className="pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
         <div className="hero-enter container-content">
           <Kicker>About Texiri</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">An SAP company, founded by an SAP engineer.</h1>
+          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">An SAP specialist, founded by an SAP engineer.</h1>
           <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
-            <p className="m-0 max-w-[52ch] text-lead text-muted">Texiri Solutions implements SAP, migrates it to S/4HANA and keeps it running well. We build our own tools where manual work slows projects down, and we apply AI where it earns its place.</p>
-            <div className="flex flex-wrap gap-3"><Button href="/about/leadership/">Meet the leadership</Button><Button href="/careers/" variant="secondary">Work with us</Button></div>
+            <p className="m-0 max-w-[52ch] text-lead text-muted">Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. We build our own tools and AI agents where manual work slows projects down.</p>
+            <div className="flex flex-wrap gap-3"><Button href="#leadership">Meet the leadership</Button><Button href="/careers/" variant="secondary">Work with us</Button></div>
           </div>
         </div>
       </section>
-      <CredibilityStrip />
+      <section aria-label="Texiri in numbers" className="border-y-2 border-rule">
+        <dl className="container-content m-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
+          {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse border-hairline py-6 pr-4 lg:border-r lg:last:border-r-0"><dt className="mt-1 text-sm text-muted">{k}</dt><dd className="m-0 text-[clamp(1.5rem,3vw,2rem)] font-extrabold leading-none">{v}</dd></div>)}
+        </dl>
+      </section>
 
       <section aria-labelledby="story-h" className="py-section">
         <div className="container-content grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-2">
           <div className="flex flex-col gap-8"><div><Kicker>Our story</Kicker><H2 id="story-h" className="max-w-[14ch]">Built from Vijayapura for SAP teams worldwide.</H2></div><SiteImage {...images.office} ratio="aspect-[4/3]" /></div>
           <div className="flex max-w-[60ch] flex-col gap-4 text-[17px] leading-relaxed">
-            <p className="m-0">Texiri started with one observation from years of SAP projects: the hardest weeks are rarely the configuration. They&apos;re the data. Every migration object needed its own programs before a single record could load.</p>
-            <p className="m-0">So we built 2Klicks, our own proprietary tools that turn Excel templates into SAP loads and mass updates. Around them we grew a consulting practice covering the full lifecycle, from blueprint to managed services.</p>
-            <p className="m-0">Today we deliver from Vijayapura, Karnataka and Navi Mumbai to clients on five continents: the USA, Europe, the Middle East, Australia and India, including Fortune 500 companies. We also run the TEXIRI AI Community, a platform for AI learning and collaboration that began in Vijayapura.</p>
-            <div className="text-sm text-muted">Founded <strong className="text-ink">2021</strong> as Texiri Solutions LLP · Converted to {contact.legalName} in <strong className="text-ink">August 2026</strong></div>
+            <p className="m-0">Texiri began with one observation from 22+ years of SAP projects: the hardest weeks are rarely configuration. They are the data, especially leases, projects and finance balances.</p>
+            <p className="m-0">So we built 2Klicks to load and change that data from Excel. Around these tools we built a team that goes deep on three modules, and a migration practice that moves data for every SAP module with Syniti and SAP Data Services.</p>
+            <p className="m-0">We deliver from Vijayapura, Karnataka and Navi Mumbai to clients in the USA, Europe, Australia, the Middle East and Singapore.</p>
           </div>
         </div>
       </section>
@@ -71,15 +76,15 @@ export default function AboutPage() {
 
       <section aria-labelledby="off-h" className="rule-section py-[clamp(4rem,9vw,7rem)]">
         <div className="container-content">
-          <Kicker>Where we are</Kicker><H2 id="off-h">Two delivery centres, clients on five continents</H2>
+          <Kicker>Where we are</Kicker><H2 id="off-h">Two delivery centres, clients worldwide</H2>
           <div className="mt-[clamp(2.5rem,5vw,4rem)]">
-            <DeliveryNetwork offices={offices.map((o) => ({ name: `${o.locality}, ${o.region}`, label: o.label }))} countries={deliveryRegions} />
+            <DeliveryNetwork offices={offices.map((o) => ({ name: `${o.locality}, ${o.region}`, label: o.label }))} countries={clientRegions} />
             <p className="mb-0 mt-6 text-[15px] text-muted">Full addresses and opening hours are on the <Link href="/contact/" className="font-bold">contact page</Link>.</p>
           </div>
         </div>
       </section>
 
-      <CTABand title="Talk to the people who will do the work." note="A senior consultant reads every enquiry and replies personally." primary={{ label: "Contact us", href: "/contact/" }} secondary={{ label: "See open roles", href: "/careers/" }} />
+      <CTABand title="Talk to the people who will do the work." note="A senior consultant reads every enquiry and replies personally." primary={offer("migration-assessment")} secondary={{ label: "Request a 2Klicks demo", href: DEMO_HREF }} />
     </>
   );
 }

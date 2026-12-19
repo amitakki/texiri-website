@@ -43,6 +43,8 @@ export async function submitEnquiry(_: EnquiryState, form: FormData): Promise<En
       "Personal email address": isFreeMail(lead.email),
       Company: lead.company,
       Role: lead.role,
+      "Current system": lead.currentSystem,
+      "Target go-live": lead.targetGoLive,
       Phone: lead.phone,
       Message: lead.message,
       Page: h.get("referer"),

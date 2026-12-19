@@ -5,24 +5,28 @@ import { Button, H2, Kicker, Section } from "@/components/ui";
 import { Breadcrumbs, FAQAccordion, NumberedGrid } from "@/components/sections";
 import { KlicksTimeline, klicksSteps } from "@/components/visuals";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { Tabs } from "@/components/Tabs";
 
 export const metadata: Metadata = {
-  title: "2Klicks — SAP RE-FX Mass Data Management",
-  description: "2Klicks creates, updates and migrates SAP RE-FX master and transaction data from one Excel template, with no programs to develop. Runs inside SAP ECC and S/4HANA. RE-FX, FI/CO and PS.",
+  title: "2Klicks: SAP RE-FX, PS and FI/CO Mass Data",
+  description: "2Klicks creates, updates and migrates SAP RE-FX, PS and FI/CO data from one Excel template. No ABAP, no specs, no transports. Runs inside SAP ECC and S/4HANA.",
   alternates: { canonical: "/2klicks/" },
 };
 
 const productJsonLd = {
   "@context": "https://schema.org", "@type": "SoftwareApplication",
   name: "2Klicks", applicationCategory: "BusinessApplication",
-  description: "Mass data management for SAP RE-FX on SAP ECC and S/4HANA: create, update and migrate master and transaction data from one template. Supports RE-FX, FI/CO and PS.",
+  description: "Mass data management for SAP RE-FX, Project Systems and FI/CO on SAP ECC and S/4HANA: create, update and migrate data from one Excel template.",
   publisher: { "@type": "Organization", name: "Texiri Solutions" },
 };
 
 // Content decision X10: speed and cost are "up to" figures.
 const stats: [string, string, boolean?][] = [["10×", "Faster", true], ["75%", "Lower cost", true], ["0", "Programs to develop"]];
 const uses = ["Data migration", "Mass creation", "Mass updates & corrections"];
-const objects = ["Business Entity", "Building", "Property", "Contract", "Contract Offer", "Rental Object"];
+// By-module capability tabs (founder brief, Dec 2026).
+const refxObjects = ["Business entity", "Building", "Property", "Rental object", "Contract offer", "Contract"];
+const psObjects = ["Projects", "WBS elements", "Networks", "Activities"];
+const ficoObjects: [string, string[]][] = [["Master data", ["Cost centres", "Profit centres", "Assets", "GL accounts"]], ["Transaction data", ["FI documents"]]];
 const features = [
   ["Mass creation by copy", "Duplicate RE-FX objects at scale from an existing one."],
   ["Cross-company-code transfer", "Move RE-FX data from one company code to another."],
@@ -33,7 +37,6 @@ const features = [
   ["Custom fields", "Custom Z-fields are handled alongside the standard fields."],
   ["Dynamic templates", "Templates adapt to the objects and fields you pick, instead of a fixed layout."],
 ];
-const modules = [["RE-FX", "Flexible Real Estate (core)"], ["FI/CO", "Finance & Controlling"], ["PS", "Project System"]];
 // From the gap-analysis slide, without the client name.
 const comparison: [string, string, string, boolean][] = [
   ["Mass creation & change", "A separate program for each object", "One template across every RE-FX object", true],
@@ -52,7 +55,7 @@ const technical: [string, string][] = [
   ["Audit trail", "Changes are recorded in standard SAP change documents."],
 ];
 const faqs = [
-  { q: "Which objects does 2Klicks support?", a: "In RE-FX: business entities, buildings, properties, contracts, contract offers and rental objects, plus business partners and their roles. It also covers FI/CO and PS. We share the full object list during the demo." },
+  { q: "Which objects does 2Klicks support?", a: "In RE-FX: business entities, buildings, properties, rental objects, contract offers and contracts, with their supplementary texts, memos and custom fields, plus business partners and their roles. In PS: projects, WBS elements, networks and activities. In FI/CO: cost centres, profit centres, assets, GL accounts and FI documents. We share the full object list during the demo." },
   { q: "Can it change data that is already in SAP?", a: "Yes. The same download, update and upload workflow handles new records, mass changes after reorganisations and data corrections." },
   { q: "Do we need ABAP development?", a: "No. There are no functional or technical specs and no development. Business and data teams work from templates." },
   { q: "Does it replace S/4HANA Migration Cockpit?", a: "No. It works alongside it. Many projects use Migration Cockpit for some objects and 2Klicks for RE-FX, where custom fields and validations matter most." },
@@ -67,11 +70,11 @@ export default function TwoKlicksPage() {
         <div className="container-content">
           <div className="hero-enter grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <div>
-              <div className="mb-6 flex items-center gap-2.5"><span className="bg-navy-900 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-on-navy">2Klicks by Texiri</span><span className="text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">SAP RE-FX</span></div>
-              <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[13ch] text-display">SAP RE-FX mass data, in two clicks.</h1>
+              <div className="mb-6 flex items-center gap-2.5"><span className="bg-navy-900 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-on-navy">2Klicks by Texiri</span><span className="text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">SAP RE-FX · PS · FI/CO</span></div>
+              <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[16ch] text-display">RE-FX, PS and FI/CO mass data, in two clicks.</h1>
             </div>
             <div>
-              <p className="m-0 max-w-[50ch] text-lead text-muted">Create, update and migrate RE-FX master and transaction data from one template. No ABAP, no specs, no development. Runs inside your SAP ECC or S/4HANA system.</p>
+              <p className="m-0 max-w-[50ch] text-lead text-muted">Create, update and migrate SAP data from one Excel template. No ABAP, no specs, no transports. Runs inside your ECC or S/4HANA system.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="#demo" arrow data-track="2klicks_demo_click">Request a demo</Button>
                 <Button href="#how" variant="secondary">How it works</Button>
@@ -105,23 +108,55 @@ export default function TwoKlicksPage() {
 
       <Section labelledBy="cap-h" tone="surface" ruled>
         <Kicker>Capabilities</Kicker>
-        <H2 id="cap-h">RE-FX master and transaction data, end to end</H2>
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[1fr_2fr]">
-          <div>
-            <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">RE-FX objects</span>
-            <ul className="m-0 list-none border-t-2 border-ink p-0">
-              {objects.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
+        <H2 id="cap-h">RE-FX, PS and FI/CO data, module by module</H2>
+        <div className="mt-[clamp(2rem,4vw,3rem)]">
+          <Tabs label="2Klicks capabilities by module" idBase="cap" tabs={[
+            {
+              id: "re-fx", label: "RE-FX",
+              panel: (
+                <div className="grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[1fr_2fr]">
+                  <div>
+                    <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">RE-FX objects</span>
+                    <ul className="m-0 list-none border-t-2 border-ink p-0">
+              {refxObjects.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
             </ul>
-            <span className="mb-3 mt-8 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">Supported modules</span>
-            <ul className="m-0 grid list-none gap-3 p-0">
-              {modules.map(([m, n]) => <li key={m} className="bg-ground p-4"><div className="text-[22px] font-extrabold">{m}</div><div className="text-sm text-muted">{n}</div></li>)}
+                    <p className="mb-0 mt-4 text-[15px] text-muted">With their supplementary texts, memos and custom fields.</p>
+                  </div>
+                  <ul className="m-0 grid list-none content-start gap-x-8 p-0 sm:grid-cols-2">
+                    {features.map(([t, d]) => (
+                      <li key={t} className="border-t-2 border-ink py-5"><h3 className="m-0 text-[19px]">{t}</h3><p className="m-0 mt-1.5 text-[15px] text-muted">{d}</p></li>
+                    ))}
+                  </ul>
+                </div>
+              ),
+            },
+            {
+              id: "ps", label: "PS",
+              panel: (
+                <div className="max-w-xl">
+                  <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">Project Systems objects</span>
+                  <ul className="m-0 list-none border-t-2 border-ink p-0">
+              {psObjects.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
             </ul>
-          </div>
-          <ul className="m-0 grid list-none content-start gap-x-8 p-0 sm:grid-cols-2">
-            {features.map(([t, d]) => (
-              <li key={t} className="border-t-2 border-ink py-5"><h3 className="m-0 text-[19px]">{t}</h3><p className="m-0 mt-1.5 text-[15px] text-muted">{d}</p></li>
-            ))}
-          </ul>
+                </div>
+              ),
+            },
+            {
+              id: "fico", label: "FI/CO",
+              panel: (
+                <div className="grid max-w-4xl gap-8 sm:grid-cols-2">
+                  {ficoObjects.map(([group, list]) => (
+                    <div key={group}>
+                      <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">{group}</span>
+                      <ul className="m-0 list-none border-t-2 border-ink p-0">
+              {list.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
+            </ul>
+                    </div>
+                  ))}
+                </div>
+              ),
+            },
+          ]} />
         </div>
       </Section>
 
@@ -155,9 +190,9 @@ export default function TwoKlicksPage() {
       <Section labelledBy="ind-h" tone="navy">
         <div className="grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-[2fr_3fr]">
           <div>
-            <Kicker onNavy>Where it runs</Kicker>
-            <H2 id="ind-h" className="text-on-navy">In use across three continents and six industries</H2>
-            <p className="mb-0 mt-6 text-lg text-on-navy-muted">Clients in the US, Australia and Europe.</p>
+            <Kicker onNavy>Proof</Kicker>
+            <H2 id="ind-h" className="text-on-navy">10 clients across 6 industries, on three continents</H2>
+            <p className="mb-0 mt-6 text-lg text-on-navy-muted">Clients in the US, Europe and Australia.</p>
           </div>
           <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3">
             {industries.map((i) => <li key={i} className="border-t-2 border-accent bg-navy-800 p-4 text-[17px] font-bold">{i}</li>)}
@@ -193,9 +228,9 @@ export default function TwoKlicksPage() {
       <section aria-label="Related" className="surface-dark bg-navy-900 text-on-navy">
         <div className="container-content grid md:grid-cols-3">
           {[
-            ["The service around it", "S/4HANA, Data Migration & MDG", "/sap/data-migration/"],
-            ["After go-live", "SAP Managed Services", "/sap/managed-services/"],
-            ["Implementation", "RE-FX & Lease Accounting", "/sap/consulting/#re-fx"],
+            ["The service around it", "SAP data migration", "/migration/"],
+            ["After go-live", "Support & extensions", "/sap/support/"],
+            ["Implementation", "RE-FX & Lease Accounting", "/sap/re-fx/"],
           ].map(([kicker, label, href], i) => (
             <Link key={href} href={href} className={`flex flex-col gap-2 py-8 text-on-navy no-underline hover:text-accent ${i > 0 ? "border-on-navy/20 md:border-l md:pl-8" : ""} md:pr-8`}><span className="text-xs font-semibold uppercase tracking-[0.1em] text-on-navy-muted">{kicker}</span><h2 className="m-0 text-[26px] text-inherit">{label} →</h2></Link>
           ))}
