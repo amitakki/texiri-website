@@ -33,7 +33,7 @@ export function PhotoCarousel({ photos, label, ratio, sizes, className = "" }: P
     el.scrollTo({ left: next * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
     setIndex(next);
   };
-  const arrow = "absolute top-1/2 z-10 grid size-10 -translate-y-1/2 place-items-center border-2 border-ink bg-ground/90 text-ink hover:bg-ground disabled:hidden";
+  const arrow = "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center border-2 border-ink bg-ground/90 text-ink hover:bg-ground disabled:hidden";
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} className={`relative ${className}`}>

@@ -10,7 +10,8 @@ import { contact, offices } from "@/lib/site";
 const cols: { title: string; links: [string, string][] }[] = [
   { title: "SAP Expertise", links: [["RE-FX & Lease Accounting", "/sap/re-fx/"], ["Project Systems", "/sap/project-systems/"], ["Finance (FICO)", "/sap/fico/"], ["Support & extensions", "/sap/support/"]] },
   { title: "Migration & AI", links: [["SAP data migration", "/migration/"], ["2Klicks", "/2klicks/"], ["AI for SAP", "/ai/"]] },
-  { title: "Company", links: [["About", "/about/"], ["Case studies", "/case-studies/"], ["Insights", "/insights/"], ["Careers", "/careers/"], ["Shambhavi 108", "/careers/shambhavi-108/"], ["AI Community", "/ai-community/"], ["CSR", "/about/csr/"], ["Contact", "/contact/"]] },
+  { title: "Company", links: [["About", "/about/"], ["Case studies", "/case-studies/"], ["Insights", "/insights/"], ["Contact", "/contact/"]] },
+  { title: "People & community", links: [["Careers", "/careers/"], ["Shambhavi 108", "/careers/shambhavi-108/"], ["AI Community", "/ai-community/"], ["CSR", "/about/csr/"]] },
 ];
 
 export async function SiteFooter() {
@@ -27,8 +28,8 @@ export async function SiteFooter() {
           <div className="grid gap-6 text-[15px] sm:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <address className="flex flex-col gap-1.5 not-italic">
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">Contact</span>
-              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="min-h-8 text-on-navy no-underline hover:text-accent">{contact.phoneDisplay}</a>
-              <a href={`mailto:${contact.email}`} className="min-h-8 text-on-navy no-underline hover:text-accent">{contact.email}</a>
+              <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center text-on-navy no-underline hover:text-accent md:min-h-8">{contact.phoneDisplay}</a>
+              <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center text-on-navy no-underline hover:text-accent md:min-h-8">{contact.email}</a>
               <span className="text-on-navy-muted">{contact.hours}</span>
             </address>
             {offices.map((o) => (
@@ -38,7 +39,7 @@ export async function SiteFooter() {
                 <span>{o.locality}, {o.region} {o.postalCode}</span>
                 <a href={o.mapUrl} target="_blank" rel="noopener" data-track="outbound_maps"
                   aria-label={`Get directions to the ${o.locality} office (opens Google Maps in a new tab)`}
-                  className="flex min-h-8 items-center gap-1.5 self-start text-on-navy no-underline hover:text-accent"><MapPin aria-hidden className="size-4" />Get directions</a>
+                  className="flex min-h-11 items-center gap-1.5 self-start md:min-h-8 text-on-navy no-underline hover:text-accent"><MapPin aria-hidden className="size-4" />Get directions</a>
               </address>
             ))}
           </div>

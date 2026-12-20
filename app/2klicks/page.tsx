@@ -195,7 +195,7 @@ export default function TwoKlicksPage() {
             <p className="mb-0 mt-6 text-lg text-on-navy-muted">Clients in the US, Europe and Australia.</p>
           </div>
           <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3">
-            {industries.map((i) => <li key={i} className="border-t-2 border-accent bg-navy-800 p-4 text-[17px] font-bold">{i}</li>)}
+            {industries.map((i) => <li key={i} className="border-t-2 border-accent bg-navy-800 p-4 text-[17px] font-bold max-[22.5rem]:px-3 max-[22.5rem]:text-[15px]">{i}</li>)}
           </ul>
         </div>
       </Section>
