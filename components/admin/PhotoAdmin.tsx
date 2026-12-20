@@ -1,6 +1,8 @@
 "use client";
 
+import { ArrowLeft, ArrowRight, ImageUp, Star, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { IconButton, iconControl, Tip } from "./IconButton";
 import { publish } from "@/app/admin/actions";
 import { LIMITS, type PhotoSection } from "@/lib/photos/limits";
 import * as ops from "@/lib/photos/ops";
@@ -187,6 +189,18 @@ function UploadButton({ label, multiple = true, disabled, small, ariaLabel, onFi
   );
 }
 
+/** UploadButton as an icon control, for Replace on a photo card. */
+function IconUpload({ tip, ariaLabel, disabled, onFiles }: { tip: string; ariaLabel: string; disabled?: boolean; onFiles: (files: File[]) => void }) {
+  return (
+    <label className={`${iconControl()} ${disabled ? "pointer-events-none opacity-40" : "cursor-pointer"} focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink`}>
+      <ImageUp className="size-[18px]" aria-hidden="true" strokeWidth={2.25} />
+      <Tip>{tip}</Tip>
+      <input type="file" className="sr-only" aria-label={ariaLabel} accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" disabled={disabled}
+        onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onFiles(files); }} />
+    </label>
+  );
+}
+
 function Counter({ children }: { children: ReactNode }) {
   return <span className="text-sm font-bold">{children}</span>;
 }
@@ -235,13 +249,16 @@ function SetEditor({ set, name, section, apply, edit, handleFiles, readOnly, bus
           <PhotoCard key={p.id} photo={p} label={`${name}, photo ${i + 1}`} section={i === 0 ? section : uploadSection} describe={false} onChange={edit(p.id)}
             badges={!p.placeholder && i === 0 && set.photos.length > 1 ? <Badge tone="accent">Shown first</Badge> : undefined}
             actions={<>
-              <UploadButton label={p.placeholder ? "Replace with a photo" : "Replace"} small multiple={false} disabled={readOnly || busy}
-                ariaLabel={`Replace ${name}, photo ${i + 1}${p.placeholder ? " (placeholder)" : ""}`}
-                onFiles={(f) => handleFiles(f.slice(0, 1), uploadSection, 1, (d, [photo]) => (p.placeholder ? ops.addSetPhotos(d, set.id, [photo]) : ops.replaceSetPhoto(d, set.id, p.id, photo)))} />
-              {!p.placeholder && <>
-                <button type="button" className={smallButton} disabled={i === 0} onClick={() => apply((d) => ops.moveSetPhoto(d, set.id, p.id, -1))} aria-label={`Move ${name}, photo ${i + 1} earlier`}>← Earlier</button>
-                <button type="button" className={smallButton} disabled={i === set.photos.length - 1} onClick={() => apply((d) => ops.moveSetPhoto(d, set.id, p.id, 1))} aria-label={`Move ${name}, photo ${i + 1} later`}>Later →</button>
-                <button type="button" className={smallButton} onClick={() => apply((d) => ops.removeSetPhoto(d, set.id, p.id))} aria-label={`Remove ${name}, photo ${i + 1}`}>Remove</button>
+              {p.placeholder ? (
+                // The only action on a placeholder, so it keeps its words.
+                <UploadButton label="Replace with a photo" small multiple={false} disabled={readOnly || busy} ariaLabel={`Replace ${name}, photo ${i + 1} (placeholder)`}
+                  onFiles={(f) => handleFiles(f.slice(0, 1), uploadSection, 1, (d, [photo]) => ops.addSetPhotos(d, set.id, [photo]))} />
+              ) : <>
+                <IconUpload tip="Replace photo" disabled={readOnly || busy} ariaLabel={`Replace ${name}, photo ${i + 1}`}
+                  onFiles={(f) => handleFiles(f.slice(0, 1), uploadSection, 1, (d, [photo]) => ops.replaceSetPhoto(d, set.id, p.id, photo))} />
+                <IconButton icon={ArrowLeft} tip="Move earlier" disabled={i === 0} onClick={() => apply((d) => ops.moveSetPhoto(d, set.id, p.id, -1))} label={`Move ${name}, photo ${i + 1} earlier`} />
+                <IconButton icon={ArrowRight} tip="Move later" disabled={i === set.photos.length - 1} onClick={() => apply((d) => ops.moveSetPhoto(d, set.id, p.id, 1))} label={`Move ${name}, photo ${i + 1} later`} />
+                <IconButton icon={Trash2} tip="Remove photo" danger className="ml-auto" onClick={() => apply((d) => ops.removeSetPhoto(d, set.id, p.id))} label={`Remove ${name}, photo ${i + 1}`} />
               </>}
             </>}
           />
@@ -320,10 +337,10 @@ function CsrEventEditor({ event: e, apply, edit, handleFiles, readOnly, busy }: 
             <PhotoCard key={p.id} photo={p} label={`${name}, photo ${i + 1}`} section={i === 0 ? "featured" : "csr"} describe={false} onChange={edit(p.id)}
               badges={i === 0 ? <Badge tone="accent">Cover</Badge> : undefined}
               actions={<>
-                {i > 0 && <button type="button" className={smallButton} onClick={() => apply((d) => ops.makeCsrCover(d, e.id, p.id))} aria-label={`Make photo ${i + 1} the cover of ${name}`}>Make cover</button>}
-                <button type="button" className={smallButton} disabled={i === 0} onClick={() => apply((d) => ops.moveCsrPhoto(d, e.id, p.id, -1))} aria-label={`Move photo ${i + 1} of ${name} up`}>↑ Up</button>
-                <button type="button" className={smallButton} disabled={i === e.photos.length - 1} onClick={() => apply((d) => ops.moveCsrPhoto(d, e.id, p.id, 1))} aria-label={`Move photo ${i + 1} of ${name} down`}>↓ Down</button>
-                <button type="button" className={smallButton} onClick={() => apply((d) => ops.removeCsrPhoto(d, e.id, p.id))} aria-label={`Remove photo ${i + 1} of ${name}`}>Remove</button>
+                <IconButton icon={Star} tip="Make cover" disabled={i === 0} onClick={() => apply((d) => ops.makeCsrCover(d, e.id, p.id))} label={`Make photo ${i + 1} the cover of ${name}`} />
+                <IconButton icon={ArrowLeft} tip="Move earlier" disabled={i === 0} onClick={() => apply((d) => ops.moveCsrPhoto(d, e.id, p.id, -1))} label={`Move photo ${i + 1} of ${name} earlier`} />
+                <IconButton icon={ArrowRight} tip="Move later" disabled={i === e.photos.length - 1} onClick={() => apply((d) => ops.moveCsrPhoto(d, e.id, p.id, 1))} label={`Move photo ${i + 1} of ${name} later`} />
+                <IconButton icon={Trash2} tip="Remove photo" danger className="ml-auto" onClick={() => apply((d) => ops.removeCsrPhoto(d, e.id, p.id))} label={`Remove photo ${i + 1} of ${name}`} />
               </>}
             />
           ))}
