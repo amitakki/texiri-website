@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import type { ComponentProps, ReactNode } from "react";
+import { ArrowRight, MoveHorizontal } from "lucide-react";
+import type { ComponentProps, CSSProperties, ReactNode } from "react";
 
 type Variant = "primary" | "secondary" | "navy" | "outline-on-navy" | "ai";
 const variants: Record<Variant, string> = {
@@ -68,6 +68,28 @@ export function SiteImage({ src, alt, ratio = "aspect-video", placeholder, prior
       <Image src={src} alt={alt} fill sizes={sizes} priority={priority} unoptimized={src.endsWith(".svg")} className={`object-cover ${imgClassName}`} />
       {/* Shorter badge on small tiles so it never wraps over the picture */}
       {placeholder && <span className="absolute bottom-2 left-2 whitespace-nowrap @sm:bottom-3 @sm:left-3"><Placeholder><span className="@max-[14rem]:hidden">PLACEHOLDER IMAGE</span><span className="hidden @max-[14rem]:inline">PLACEHOLDER</span></Placeholder></span>}
+    </div>
+  );
+}
+
+/**
+ * An image with text in it (a diagram or chart). From md up it is a plain SiteImage. On phones, shrinking it to the screen
+ * would make its labels unreadable, so it keeps `mobileWidth` (wide enough for the labels to be about 11–12px) inside a
+ * strip that scrolls sideways, with a link to the full-size file for pinch zoom.
+ */
+export function Diagram({ mobileWidth, className = "", ...image }: ComponentProps<typeof SiteImage> & { mobileWidth: string }) {
+  return (
+    <div className={className}>
+      <div role="region" aria-label="Diagram: scroll sideways to see all of it" tabIndex={0} className="outline-offset-2 focus-visible:outline-3 focus-visible:outline-ink max-md:overflow-x-auto">
+        <div style={{ "--diagram-w": mobileWidth } as CSSProperties} className="max-md:w-(--diagram-w)">
+          <SiteImage {...image} />
+        </div>
+      </div>
+      {/* The link's vertical padding enlarges its tap area without changing the line height. */}
+      <p className="mb-0 mt-2 text-sm text-muted md:hidden">
+        <MoveHorizontal aria-hidden className="mr-1.5 inline size-4 align-[-0.2em]" />Swipe sideways to see the whole diagram, or{" "}
+        <a href={image.src} target="_blank" rel="noopener" className="py-3 font-bold text-ink">open it full size</a>.
+      </p>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { Kicker, SiteImage } from "@/components/ui";
+import { Diagram, Kicker } from "@/components/ui";
 import type { SiteImageData } from "@/lib/images";
 import { formatDate, type Article } from "@/lib/insights";
 
@@ -19,7 +19,7 @@ export function ArticleHero({ article, lead, byline, image }: { article: Article
             By {byline} · <time dateTime={article.published}>{formatDate(article.published)}</time> · {article.readTime}
           </p>
         </div>
-        <div className="hero-enter-late"><SiteImage {...image} priority /></div>
+        <Diagram {...image} priority mobileWidth="64rem" className="hero-enter-late min-w-0" />
       </div>
     </section>
   );
@@ -57,7 +57,7 @@ export function Part({ id, n, title, body, image, children }: { id: string; n: s
         {image ? (
           <div className="grid items-start gap-x-[clamp(2rem,4vw,4rem)] gap-y-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
             <Prose>{body}</Prose>
-            <SiteImage {...image} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" className="lg:sticky lg:top-24" />
+            <Diagram {...image} ratio="aspect-[4/3]" sizes="(min-width: 1024px) 45vw, 100vw" mobileWidth="50rem" className="min-w-0 lg:sticky lg:top-24" />
           </div>
         ) : <Prose>{body}</Prose>}
         {children}

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ClipboardCheck, DatabaseZap, PencilRuler, Repeat, Rocket } from "lucide-react";
 import { EccTimeline, Track } from "@/components/visuals";
-import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
+import { Button, Diagram, H2, Kicker, Section } from "@/components/ui";
 import { Breadcrumbs, CTABand, NumberedGrid, TestimonialCard } from "@/components/sections";
 import { FeaturedOffer, ServiceJsonLd, ServiceTable } from "@/components/practice";
 import { testimonials } from "@/lib/company";
@@ -90,7 +90,7 @@ export default function MigrationPage() {
           ))}
         </ul>
         <p className="mb-0 mt-6 max-w-[70ch] text-[17px]">We also work with S/4HANA Migration Cockpit, LTMC/LTMOM and LSMW, and fit into whichever toolset your programme or SI has chosen.</p>
-        <SiteImage {...images.dataMigration} ratio="aspect-[1672/941]" className="mt-[clamp(2.5rem,5vw,4rem)]" sizes="(min-width: 1280px) 1280px, 100vw" />
+        <Diagram {...images.dataMigration} ratio="aspect-[1672/941]" mobileWidth="60rem" className="mt-[clamp(2.5rem,5vw,4rem)]" sizes="(min-width: 1280px) 1280px, (min-width: 768px) 100vw, 60rem" />
       </Section>
 
       <ServiceTable id="mig-h" rows={objects} kicker="All modules" title="What we migrate" firstColumn="Area" />
@@ -107,7 +107,7 @@ export default function MigrationPage() {
               label: p.name,
               icon: p.icon,
               badge: p.repeats ? "Repeats until reconciled" : undefined,
-              note: <>{p.d}<span className="mt-2 block text-[11px] font-semibold uppercase tracking-[0.08em]">Deliverable</span><strong className="block text-ink">{p.out}</strong></>,
+              note: <>{p.d}<span className="mt-2 block text-xs font-semibold uppercase tracking-[0.08em]">Deliverable</span><strong className="block text-ink">{p.out}</strong></>,
             }))}
           />
         </div>

@@ -94,8 +94,8 @@ export function ShambhaviForm() {
     <>
       <ol aria-label="Progress" className="m-0 mt-8 grid list-none grid-cols-4 gap-1 p-0">
         {S108_STEPS.map((s, i) => (
-          <li key={s.label} aria-current={i === step ? "step" : undefined} className={`border-t-4 pt-2 text-[13px] font-bold ${i <= step ? "border-accent text-ink" : "border-neutral-400 text-muted"}`}>
-            <span className="block">Step {i + 1}</span><span className="block font-semibold">{s.label}</span>
+          <li key={s.label} aria-current={i === step ? "step" : undefined} className={`min-w-0 border-t-4 pt-2 text-[13px] font-bold ${i <= step ? "border-accent text-ink" : "border-neutral-400 text-muted"}`}>
+            <span className="block">Step {i + 1}</span><span className="block hyphens-auto break-words font-semibold max-[22.5rem]:sr-only">{s.label}</span>
           </li>
         ))}
       </ol>

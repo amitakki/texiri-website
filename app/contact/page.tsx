@@ -37,12 +37,19 @@ export default async function ContactPage() {
       <section aria-label="Enquiry form and contact details" className="border-t-2 border-ink">
         <div className="container-content grid gap-x-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
           <div className="py-[clamp(2rem,4vw,3.5rem)]">
+            <div className="mb-8 border-l-4 border-accent pl-4 lg:hidden">
+              <p className="m-0 text-[15px] text-muted">Prefer to talk? {contact.hours}</p>
+              <div className="flex flex-wrap gap-x-6">
+                <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center gap-2 font-extrabold no-underline"><Phone aria-hidden className="size-4.5" />{contact.phoneDisplay}</a>
+                <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center gap-2 font-extrabold no-underline"><Mail aria-hidden className="size-4.5" />{contact.email}</a>
+              </div>
+            </div>
             <h2 id="form-h" className="mb-6 mt-0 text-[clamp(1.5rem,2.6vw,2rem)]">Send an enquiry</h2>
             {/* ?type= and ?offer= (e.g. /contact/?type=refx&offer=refx-health-check) preselect the enquiry type and start the message on the client, keeping this page static (lib/offers.ts) */}
             <Suspense fallback={<EnquiryForm headingId="form-h" />}><ContactEnquiryForm headingId="form-h" /></Suspense>
           </div>
           <aside aria-label="Contact details" className="flex flex-col gap-8 py-[clamp(2rem,4vw,3.5rem)]">
-            <div className="surface-dark flex flex-col gap-3 border-t-4 border-accent bg-navy-900 p-6 text-on-navy">
+            <div className="surface-dark flex flex-col gap-3 border-t-4 border-accent bg-navy-900 p-6 text-on-navy max-lg:hidden">
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">Direct</span>
               <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center gap-2.5 text-[22px] font-extrabold text-on-navy no-underline hover:text-accent"><Phone aria-hidden className="size-5" />{contact.phoneDisplay}</a>
               <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center gap-2.5 text-[22px] font-extrabold text-on-navy no-underline hover:text-accent"><Mail aria-hidden className="size-5" />{contact.email}</a>

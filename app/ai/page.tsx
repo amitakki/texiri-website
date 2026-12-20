@@ -46,8 +46,8 @@ function LeaseSyncTrace() {
             <div className="min-w-0 text-[15px]">
               <strong className="block">{c.field}<span className="sr-only">: {c.ok ? "matches" : "mismatch"}</span></strong>
               <span className="mt-1 grid grid-cols-2 gap-3 text-on-navy-muted">
-                <span><span className="block text-[11px] font-semibold uppercase tracking-[0.08em]">Lease</span>{c.lease}</span>
-                <span><span className="block text-[11px] font-semibold uppercase tracking-[0.08em]">RE-FX</span><span className={c.ok ? "" : "font-bold text-accent"}>{c.refx}</span></span>
+                <span><span className="block text-xs font-semibold uppercase tracking-[0.08em]">Lease</span>{c.lease}</span>
+                <span><span className="block text-xs font-semibold uppercase tracking-[0.08em]">RE-FX</span><span className={c.ok ? "" : "font-bold text-accent"}>{c.refx}</span></span>
               </span>
               <span className="mt-1 flex items-center gap-1.5 text-[13px] text-on-navy-muted"><FileSearch aria-hidden className="size-3.5" />{c.source}</span>
             </div>
