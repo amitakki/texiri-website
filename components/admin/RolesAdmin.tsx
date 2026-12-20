@@ -1,7 +1,9 @@
 "use client";
 
+import { ExternalLink, Eye, EyeOff, Pencil, Save, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
+import { IconButton, iconControl, Tip } from "./IconButton";
 import { roleAction, teamAction, type RolesState } from "@/app/admin/actions";
 import { allRolesNewestFirst, teamName } from "@/lib/roles/ops";
 import { employmentLabel, formatDate, formatLocations, roleHref, type RolesDoc } from "@/lib/roles/schema";
@@ -81,16 +83,23 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
                     <td className="py-3 pr-4 whitespace-nowrap">{formatDate(r.postedAt)}</td>
                     <td className="py-3 pr-4 whitespace-nowrap">{r.closingDate ? formatDate(r.closingDate) : "—"}</td>
                     <td className="py-3">
-                      <div className="flex flex-wrap justify-end gap-2">
-                        {r.published && <Link href={roleHref(r)} target="_blank" className={`${btn} inline-flex items-center no-underline`} aria-label={`View ${r.title} on the site (opens in a new tab)`}>View</Link>}
-                        <Link href={`/admin/?tab=jobs&edit=${encodeURIComponent(r.id)}`} aria-label={`Edit ${r.title}`} className={`${btn} inline-flex items-center no-underline ${readOnly ? "pointer-events-none opacity-40" : ""}`}>Edit</Link>
+                      <div className="flex justify-end gap-1.5">
+                        {r.published && (
+                          <Link href={roleHref(r)} target="_blank" className={iconControl()} aria-label={`View ${r.title} on the site (opens in a new tab)`}>
+                            <ExternalLink className="size-[18px]" aria-hidden="true" strokeWidth={2.25} /><Tip>View on site</Tip>
+                          </Link>
+                        )}
+                        <Link href={`/admin/?tab=jobs&edit=${encodeURIComponent(r.id)}`} aria-label={`Edit ${r.title}`} className={`${iconControl()} ${readOnly ? "pointer-events-none opacity-40" : ""}`}>
+                          <Pencil className="size-[18px]" aria-hidden="true" strokeWidth={2.25} /><Tip>Edit</Tip>
+                        </Link>
                         <form action={roleFormAction}>
                           {hidden(r.published ? "hide" : "show", r.id)}
-                          <button type="submit" disabled={readOnly || rolePending} aria-label={`${r.published ? "Hide" : "Publish"} ${r.title}`} className={btn}>{r.published ? "Hide" : "Publish"}</button>
+                          <IconButton type="submit" disabled={readOnly || rolePending} icon={r.published ? EyeOff : Eye}
+                            tip={r.published ? "Hide from Careers" : "Publish on Careers"} label={`${r.published ? "Hide" : "Publish"} ${r.title}`} />
                         </form>
                         <form action={roleFormAction} onSubmit={confirmDelete(`the job opening "${r.title}"`)}>
                           {hidden("delete", r.id)}
-                          <button type="submit" disabled={readOnly || rolePending} aria-label={`Delete ${r.title}`} className={`${btn} border-accent-700 text-accent-800`}>Delete</button>
+                          <IconButton type="submit" disabled={readOnly || rolePending} icon={Trash2} tip="Delete" label={`Delete ${r.title}`} danger />
                         </form>
                       </div>
                     </td>
@@ -119,11 +128,11 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
                     <label className="sr-only" htmlFor={`team-${t.id}`}>Name of the {t.name} team</label>
                     <input id={`team-${t.id}`} name="name" defaultValue={t.name} maxLength={40} disabled={readOnly} className="min-h-11 w-64 border-2 border-rule bg-ground px-3" />
                     <span className="min-w-20 text-sm text-muted">{count} {count === 1 ? "opening" : "openings"}</span>
-                    <button type="submit" disabled={readOnly || teamPending} aria-label={`Rename ${t.name}`} className={btn}>Rename</button>
+                    <IconButton type="submit" disabled={readOnly || teamPending} icon={Save} tip="Save new name" label={`Rename ${t.name}`} />
                   </form>
                   <form action={teamFormAction} onSubmit={confirmDelete(`the team "${t.name}"`)}>
                     {hidden("delete", t.id)}
-                    <button type="submit" disabled={readOnly || teamPending} aria-label={`Delete team ${t.name}`} className={`${btn} border-accent-700 text-accent-800`}>Delete</button>
+                    <IconButton type="submit" disabled={readOnly || teamPending} icon={Trash2} tip="Delete team" label={`Delete team ${t.name}`} danger />
                   </form>
                 </div>
               </li>
