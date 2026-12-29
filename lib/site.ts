@@ -26,7 +26,7 @@ export const contact = {
 export type Office = { name: string; label: string; street: string[]; locality: string; region: string; postalCode: string; mapUrl: string; hq?: boolean };
 
 export const offices: Office[] = [
-  { name: "Vijayapura (HQ)", label: "Headquarters", street: ["1st Floor, Toravi building, Anand Nagar", "Ashram Road, Opp. BLDE Engineering College"], locality: "Vijayapura", region: "Karnataka", postalCode: "586103", mapUrl: "https://maps.app.goo.gl/WXfn24zBGUPnfs969", hq: true },
+  { name: "Vijayapura (HQ)", label: "Headquarters", street: ["1st Floor, Torali Building, Anand Nagar", "Ashram Road, Opp. BLDE Engineering College"], locality: "Vijayapura", region: "Karnataka", postalCode: "586103", mapUrl: "https://maps.app.goo.gl/WXfn24zBGUPnfs969", hq: true },
   { name: "Navi Mumbai", label: "Office", street: ["CG Parivar House, EL-86, T.T.C Industrial Area", "MIDC Mahape"], locality: "Navi Mumbai", region: "Maharashtra", postalCode: "400701", mapUrl: "https://maps.app.goo.gl/DHUqUtoN45C6rndA8" },
 ];
 
