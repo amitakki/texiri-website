@@ -35,6 +35,7 @@ export async function SiteFooter() {
             {offices.map((o) => (
               <address key={o.name} className="flex flex-col gap-1 not-italic text-on-navy-muted">
                 <span className="mb-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-accent">{o.name}</span>
+                {o.hq && <span>{contact.legalName}</span>}
                 {o.street.map((line) => <span key={line}>{line}</span>)}
                 <span>{o.locality}, {o.region} {o.postalCode}</span>
                 <a href={o.mapUrl} target="_blank" rel="noopener" data-track="outbound_maps"
