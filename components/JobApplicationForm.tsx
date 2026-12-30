@@ -60,7 +60,7 @@ export function JobApplicationForm({ role }: { role: { id: string; title: string
   }
 
   return (
-    <form onSubmit={onSubmit} noValidate encType="multipart/form-data" aria-label={role ? `Apply for ${role.title}` : "General application"} className="mt-8 grid gap-x-5 gap-y-3 sm:grid-cols-2">
+    <form onSubmit={onSubmit} noValidate encType="multipart/form-data" aria-label={role ? `Apply for ${role.title}` : "General application"} className="card-white mt-8 grid gap-x-5 gap-y-3 p-[clamp(1.25rem,3vw,2.5rem)] sm:grid-cols-2">
       <Honeypot />
       {role && <input type="hidden" name="roleId" value={role.id} />}
       <div><label htmlFor="job-name" className={label}>Full name *</label><input {...a("name")} autoComplete="name" className={input} /><span id="job-name-error" className={err}>{errors.name}</span></div>

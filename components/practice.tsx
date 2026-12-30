@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Check, TriangleAlert } from "lucide-react";
+import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, H2, Kicker, Section, SiteImage } from "./ui";
 import { FoldCards } from "./Fold";
@@ -29,7 +29,7 @@ export function WhoFor({ children, photo }: { children: ReactNode; photo: SiteIm
 }
 
 /** "The problems we solve": four cards, each a problem in bold and a sentence on how it shows up. */
-export function ProblemCards({ items, kicker }: { items: { t: string; d: string }[]; kicker?: string }) {
+export function ProblemCards({ items, kicker }: { items: { t: string; d: string; icon: LucideIcon }[]; kicker?: string }) {
   return (
     <Section labelledBy="prob-h">
       {kicker && <Kicker>{kicker}</Kicker>}
@@ -37,7 +37,7 @@ export function ProblemCards({ items, kicker }: { items: { t: string; d: string 
       <ul className="m-0 mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
         {items.map((p) => (
           <li key={p.t} className="card grid grid-cols-[44px_1fr] content-start gap-x-4 gap-y-2 p-5 md:grid-cols-1 md:gap-y-3 md:p-6">
-            <span className="row-span-2 grid size-11 place-items-center rounded-control bg-accent md:row-span-1"><TriangleAlert aria-hidden className="size-6 text-navy-900" /></span>
+            <span className="row-span-2 grid size-11 place-items-center rounded-control bg-accent md:row-span-1"><p.icon aria-hidden className="size-6 text-navy-900" /></span>
             <h3 className="m-0 text-[19px] leading-snug">{p.t}</h3>
             <p className="m-0 text-[15px] text-muted">{p.d}</p>
           </li>
@@ -101,8 +101,12 @@ export function Callout({ id, kicker, title, children, link }: { id: string; kic
   );
 }
 
+const noteFor = (href: string) =>
+  href.startsWith("/insights/") ? "Article" : href.startsWith("/case-studies/") ? "Case study" : href.startsWith("/2klicks/") ? "Our tool" : "Service";
+
 /** Links to related pages, above the closing banner or the footer. `note` is the small line above each title. */
-export function RelatedLinks({ items }: { items: { label: string; href: string; note: string }[] }) {
+export function RelatedLinks({ items }: { items: { label: string; href: string; note?: string }[] }) {
+  if (items.length === 0) return null;
   return (
     <Section labelledBy="rel-h" tone="surface" ruled className="!py-[clamp(2.5rem,5vw,4rem)]">
       <h2 id="rel-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Related</h2>
@@ -110,7 +114,7 @@ export function RelatedLinks({ items }: { items: { label: string; href: string; 
         {items.map((r) => (
           <li key={r.href} className="grid">
             <Link href={r.href} className="card lift flex items-center justify-between gap-4 p-5 no-underline hover:text-ink">
-              <span className="min-w-0"><span className="block text-[13px] text-muted">{r.note}</span><strong className="mt-1 block text-lg leading-snug">{r.label}</strong></span>
+              <span className="min-w-0"><span className="block text-[13px] text-muted">{r.note ?? noteFor(r.href)}</span><strong className="mt-1 block text-lg leading-snug">{r.label}</strong></span>
               <ArrowRight aria-hidden className="size-5 flex-none text-accent-700" />
             </Link>
           </li>

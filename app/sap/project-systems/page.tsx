@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { FolderSync, Gauge, Network, Unlink } from "lucide-react";
 import { Button, Section } from "@/components/ui";
 import { CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { relatedModules } from "@/components/diagrams";
@@ -18,10 +19,10 @@ export const metadata: Metadata = {
 const assessment = offer("ps-migration-assessment");
 
 const problems = [
-  { t: "Project costs don't tie to finance.", d: "Settlement rules, results analysis and AuC postings are set up inconsistently." },
-  { t: "WBS structures grew without design.", d: "Thousands of elements, mixed standards, no clean reporting." },
-  { t: "Budget control is weak.", d: "Availability control is switched off or ignored, so overruns appear at month-end." },
-  { t: "PS migration is underestimated.", d: "Open projects, commitments, budgets and settlement history are hard to move to S/4HANA." },
+  { icon: Unlink, t: "Project costs don't tie to finance.", d: "Settlement rules, results analysis and AuC postings are set up inconsistently." },
+  { icon: Network, t: "WBS structures grew without design.", d: "Thousands of elements, mixed standards, no clean reporting." },
+  { icon: Gauge, t: "Budget control is weak.", d: "Availability control is switched off or ignored, so overruns appear at month-end." },
+  { icon: FolderSync, t: "PS migration is underestimated.", d: "Open projects, commitments, budgets and settlement history are hard to move to S/4HANA." },
 ];
 
 const services: [string, string][] = [

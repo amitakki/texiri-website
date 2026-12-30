@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
+import { ArticleHero, articleJsonLd, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -105,6 +105,7 @@ export default function RefxArticlePage() {
 
       <ArticleSummary points={summary} />
 
+      <ArticleParts>
       <Part id="drift" n="01" title="Go-live is when the drift starts" image={images.refxDrift} body={<>
           <p>On go-live day, your lease portfolio has been migrated, reconciled and signed off. Without ongoing effort, it will never be this clean again. From the next morning the business starts changing it: a store renews early, a landlord agrees a rent-free period, the consumer price index moves, a region is folded into another legal entity.</p>
           <p>In SAP RE-FX, each of those events touches the contract that the IFRS 16 or ASC 842 valuation is calculated from. When a change is captured late, partly or in the wrong way, the lease liability and the right-of-use asset are wrong too, and nobody sees it until period-end, or until the auditors do.</p>
@@ -168,6 +169,7 @@ export default function RefxArticlePage() {
         </>}>
         <ProofStats items={proof} />
       </Part>
+      </ArticleParts>
 
       <FAQAccordion id="faq-h" title="RE-FX lease data questions" faqs={faqs} />
       <ArticleSources sources={sources} />

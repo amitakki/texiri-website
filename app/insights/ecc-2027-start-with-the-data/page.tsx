@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Track } from "@/components/visuals";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
+import { ArticleHero, articleJsonLd, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -99,6 +99,7 @@ export default function EccArticlePage() {
 
       <ArticleSummary points={summary} />
 
+      <ArticleParts>
       <Part id="dates" n="01" title="What actually ends in 2027" image={images.eccSupport} body={<>
           <p>On 31 December 2027, SAP&apos;s mainstream maintenance ends for SAP ERP 6.0 (ECC) on its latest enhancement packages, along with the other SAP Business Suite 7 core applications. SAP PI/PO 7.5 reaches the end of mainstream maintenance on the same date, which matters if your interfaces run through it.</p>
           <p>Your system will not switch off on 1 January 2028. What changes is what you can count on. From 2028 to the end of 2030, SAP offers extended maintenance at a premium of two percentage points on the maintenance basis. Without it, or after it, systems move to customer-specific maintenance, which no longer brings new legal changes: a real risk for anything that has to follow changing tax and reporting rules.</p>
@@ -175,6 +176,7 @@ export default function EccArticlePage() {
         </>}>
         <ProofStats items={proof} />
       </Part>
+      </ArticleParts>
 
       <FAQAccordion id="faq-h" title="ECC 2027 questions" faqs={faqs} />
       <ArticleSources sources={sources} />

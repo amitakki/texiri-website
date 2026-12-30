@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PhotoSetFigure } from "@/components/PhotoSet";
 import { Button, Kicker, H2, SiteImage } from "@/components/ui";
 import { ShieldCheck, UserCheck, Wrench, LifeBuoy } from "lucide-react";
-import { Breadcrumbs, CTABand, NumberedGrid } from "@/components/sections";
+import { CTABand, Hero, NumberedGrid } from "@/components/sections";
 import { DeliveryNetwork } from "@/components/visuals";
 import { LeadershipSection } from "@/components/LeadershipSection";
 import { clientRegions, principles } from "@/lib/company";
@@ -31,17 +31,14 @@ export default async function AboutPage() {
   const showCsr = await csrLive();
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "About", href: "/about/" }]} />
-      <section aria-labelledby="hero-h" className="pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
-        <div className="hero-enter container-content">
-          <Kicker>About Texiri</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">An SAP specialist that builds its own tools.</h1>
-          <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
-            <p className="m-0 max-w-[52ch] text-lead text-muted">Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. We build our own tools and AI agents where manual work slows projects down.</p>
-            <div className="flex flex-wrap gap-3"><Button href="#leadership">Meet the leadership</Button><Button href="/careers/" variant="secondary">Work with us</Button></div>
-          </div>
-        </div>
-      </section>
+      <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "About", href: "/about/" }]}
+        kicker="About Texiri"
+        title="An SAP specialist that builds its own tools."
+        lead="Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. We build our own tools and AI agents where manual work slows projects down."
+        actions={<><Button href="#leadership">Meet the leadership</Button><Button href="/careers/" variant="outline-on-navy">Work with us</Button></>}
+      />
       <section aria-label="Texiri in numbers" className="border-y border-hairline">
         <dl className="container-content m-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
           {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse border-hairline py-6 pr-4 lg:border-r lg:last:border-r-0"><dt className="mt-1 text-sm text-muted">{k}</dt><dd data-count={/^\d{1,2}\+?$/.test(v) || undefined} className="m-0 text-[clamp(1.5rem,3vw,2rem)] font-extrabold leading-none">{v}</dd></div>)}

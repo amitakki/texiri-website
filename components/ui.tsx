@@ -61,6 +61,12 @@ export function H2({ id, children, className = "" }: { id: string; children: Rea
  * (shows a badge; tracked in docs/content-decisions.md). Swapping in the real photo is a change of `src`.
  * `ratio` takes Tailwind aspect classes and may be responsive, e.g. "aspect-[4/3] md:aspect-[21/9]".
  */
+const HYPHENATED = /(RE-FX|go-live)/i;
+
+/** Stops a headline from breaking at the hyphen in "RE-FX" or "go-live". */
+export const keepWhole = (text: ReactNode): ReactNode =>
+  typeof text !== "string" ? text : text.split(HYPHENATED).map((part, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{part}</span> : part));
+
 export function SiteImage({ src, alt, ratio = "aspect-video", placeholder, priority, sizes = "(min-width: 1024px) 50vw, 100vw", className = "", imgClassName = "" }:
   { src: string; alt: string; ratio?: string; placeholder?: boolean; priority?: boolean; sizes?: string; className?: string; imgClassName?: string }) {
   return (

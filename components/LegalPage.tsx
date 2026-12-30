@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Contents } from "./Contents";
 import { Breadcrumbs } from "./sections";
 import { Kicker } from "./ui";
 
@@ -19,19 +20,8 @@ export function LegalPage({ title, href, updated, intro, sections }: { title: st
           <div className="mt-6 max-w-[64ch] text-lead text-muted">{intro}</div>
         </div>
       </section>
-      <div className="container-content grid gap-x-12 gap-y-10 border-t-2 border-ink pb-section pt-10 lg:grid-cols-[17rem_minmax(0,1fr)]">
-        <nav aria-label="On this page" className="lg:sticky lg:top-24 lg:self-start">
-          <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">On this page</span>
-          <ol className="m-0 flex list-none flex-col p-0 text-[15px]">
-            {sections.map((s, i) => (
-              <li key={s.id}>
-                <a href={`#${s.id}`} className="flex min-h-10 items-baseline gap-2.5 py-1 no-underline">
-                  <span className="w-5 flex-none text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>{s.title}
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
+      <div className="container-content grid gap-x-12 gap-y-8 pb-section lg:grid-cols-[17rem_minmax(0,1fr)]">
+        <Contents items={sections} layout="side" className="lg:sticky lg:top-24 lg:self-start" />
         <div className="flex max-w-[70ch] flex-col gap-12">
           {sections.map((s, i) => (
             <section key={s.id} id={s.id} aria-labelledby={`${s.id}-h`} className="scroll-mt-24 border-t border-hairline pt-6 first:border-t-0 first:pt-0">

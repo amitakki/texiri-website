@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteImage } from "@/components/ui";
-import { Breadcrumbs, CTABand, Hero } from "@/components/sections";
+import { CTABand, Hero } from "@/components/sections";
 import { articles, formatDate } from "@/lib/insights";
 import { isLive, isReady } from "@/lib/pages";
 import { EXPERT_HREF } from "@/lib/site";
@@ -22,18 +22,17 @@ export default function InsightsPage() {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Insights", href: HREF }]} />
-      <Hero kicker="Insights" title="Latest thinking" lead="Notes on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP from the Texiri team." />
-      <section aria-label="All articles" className="container-content pb-section">
-        <ul className="m-0 grid list-none gap-x-6 gap-y-12 p-0 md:grid-cols-2 lg:grid-cols-3">
+      <Hero tone="navy" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: HREF }]} kicker="Insights" title="Latest thinking" lead="Notes on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP from the Texiri team." />
+      <section aria-label="All articles" className="container-content py-section">
+        <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">
           {live.map((a) => (
-            <li key={a.href}>
-              <Link href={a.href} className="flex h-full flex-col gap-3 no-underline">
+            <li key={a.href} className="grid">
+              <Link href={a.href} className="card lift flex flex-col gap-3 p-3 pb-6 no-underline hover:text-ink">
                 <SiteImage {...a.image} alt="" sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" />
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">{a.category}</span>
-                <h2 className="m-0 text-xl leading-tight">{a.title}</h2>
-                <p className="m-0 flex-1 text-[15px] text-muted">{a.excerpt}</p>
-                <span className="text-sm text-muted"><time dateTime={a.published}>{formatDate(a.published)}</time> · {a.readTime}</span>
+                <span className="mt-1 px-3 text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">{a.category}</span>
+                <h2 className="m-0 px-3 text-xl leading-tight">{a.title}</h2>
+                <p className="m-0 flex-1 px-3 text-[15px] text-muted">{a.excerpt}</p>
+                <span className="px-3 text-sm text-muted"><time dateTime={a.published}>{formatDate(a.published)}</time> · {a.readTime}</span>
               </Link>
             </li>
           ))}

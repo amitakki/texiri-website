@@ -2,7 +2,7 @@ import Link from "next/link";
 import { jsonLd as toJsonLd } from "@/lib/json-ld";
 import { ArrowRight, Building2, Check, Globe, Network, Plus, Quote, Wrench, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, H2, Kicker, SiteImage } from "./ui";
+import { Button, H2, keepWhole, Kicker, SiteImage } from "./ui";
 import type { SiteImageData } from "@/lib/images";
 import { credentials } from "@/lib/company";
 import { SITE_URL } from "@/lib/site";
@@ -12,8 +12,8 @@ const credentialIcons: Record<(typeof credentials)[number]["icon"], LucideIcon> 
 
 export const isUnconfirmed = (text: string) => /\[TO (CONFIRM|VERIFY)\]/.test(text);
 
-/** Use tone="navy" when the breadcrumbs sit on a navy background (e.g. the AI Services hero). */
-export function Breadcrumbs({ items, tone = "light" }: { items: { label: string; href: string }[]; tone?: "light" | "navy" }) {
+/** Use tone="navy" on a navy background, and tone="yellow" on the bright community and Shambhavi 108 heroes. */
+export function Breadcrumbs({ items, tone = "light" }: { items: { label: string; href: string }[]; tone?: "light" | "navy" | "yellow" }) {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -22,11 +22,11 @@ export function Breadcrumbs({ items, tone = "light" }: { items: { label: string;
   const navy = tone === "navy";
   return (
     <nav aria-label="Breadcrumb" className="container-content pt-4">
-      <ol className={`m-0 flex list-none flex-wrap gap-2 p-0 text-[13px] ${navy ? "text-on-navy-muted" : "text-muted"}`}>
+      <ol className={`m-0 flex list-none flex-wrap gap-2 p-0 text-[13px] ${navy ? "text-on-navy-muted" : tone === "yellow" ? "text-navy-900" : "text-muted"}`}>
         {items.map((it, i) => (
           <li key={it.href} className="flex gap-2">
             {i < items.length - 1
-              ? <><Link href={it.href} className={`-my-3 py-3 ${navy ? "hover:text-ai" : ""}`}>{it.label}</Link><span aria-hidden>/</span></>
+              ? <><Link href={it.href} className={`-my-3 py-3 ${navy ? "hover:text-ai" : tone === "yellow" ? "hover:text-navy-900 hover:underline" : ""}`}>{it.label}</Link><span aria-hidden>/</span></>
               : <span aria-current="page" className={`font-semibold ${navy ? "text-on-navy" : "text-ink"}`}>{it.label}</span>}
           </li>
         ))}
@@ -38,10 +38,10 @@ export function Breadcrumbs({ items, tone = "light" }: { items: { label: string;
 
 /**
  * Page hero. `tone="navy"` is the dark version on the service pages: pass the breadcrumbs so they sit on the navy too, and use
- * `outline-on-navy` for a second button. `asideWide` shows the right-hand side from lg up only.
+ * `outline-on-navy` for a second button. `asideWide` shows the right-hand side from lg up only, and `long` is for sentence-length titles.
  */
-export function Hero({ kicker, title, lead, actions, aside, asideWide, breadcrumbs, tone = "light", id = "hero-h" }:
-  { kicker: ReactNode; title: ReactNode; lead: string; actions?: ReactNode; aside?: ReactNode; asideWide?: boolean; breadcrumbs?: { label: string; href: string }[]; tone?: "light" | "navy"; id?: string }) {
+export function Hero({ kicker, title, lead, actions, aside, asideWide, breadcrumbs, long, tone = "light", id = "hero-h" }:
+  { kicker: ReactNode; title: ReactNode; lead: ReactNode; long?: boolean; actions?: ReactNode; aside?: ReactNode; asideWide?: boolean; breadcrumbs?: { label: string; href: string }[]; tone?: "light" | "navy"; id?: string }) {
   const navy = tone === "navy";
   return (
     <section aria-labelledby={id} className={navy ? "surface-dark hero-glow sap-glow glow-drift bg-navy-900 text-on-navy" : ""}>
@@ -49,7 +49,7 @@ export function Hero({ kicker, title, lead, actions, aside, asideWide, breadcrum
       <div className={`container-content grid gap-[clamp(2.5rem,5vw,5rem)] py-[clamp(2.5rem,6vw,5.5rem)] ${navy ? "items-center" : "items-end"} ${aside ? (navy ? "lg:grid-cols-[1.1fr_1fr]" : "lg:grid-cols-2") : ""}`}>
         <div className="hero-enter">
           <Kicker onNavy={navy}>{kicker}</Kicker>
-          <h1 id={id} className={`m-0 -ml-[0.04em] text-display ${aside ? "max-w-[16ch]" : "max-w-[22ch]"}`}>{title}</h1>
+          <h1 id={id} className={`m-0 -ml-[0.04em] ${long ? "max-w-[24ch] text-h2" : `text-display ${aside ? "max-w-[16ch]" : "max-w-[22ch]"}`}`}>{keepWhole(title)}</h1>
           <p className={`mt-6 max-w-[52ch] text-lead ${navy ? "text-on-navy-muted" : "text-muted"}`}>{lead}</p>
           {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         </div>
@@ -129,7 +129,7 @@ export function CaseStudyCard({ sector, title, metric, metricLabel, href, summar
       {photo && <SiteImage src={photo.src} alt="" ratio="aspect-[21/9] sm:aspect-[2/1]" sizes="(min-width: 1024px) 33vw, 100vw" className="-mx-3 -mt-3 mb-2" />}
       <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{sector}</span>
       <h3 className="m-0 text-[22px] leading-snug">{title}</h3>
-      <div className="flex flex-wrap items-baseline gap-2 rounded-control bg-field p-4">
+      <div className="flex flex-wrap items-baseline gap-2 py-1">
         <span data-count className="text-[clamp(2rem,8vw,2.5rem)] font-extrabold leading-none">{metric}</span>
         <span className="text-sm text-muted">{metricLabel}</span>
         {bars && <div className="w-full"><ResultBars {...bars} /></div>}

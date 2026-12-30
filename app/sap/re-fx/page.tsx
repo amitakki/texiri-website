@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Check } from "lucide-react";
+import { Check, CalendarClock, CodeXml, DatabaseZap, FileWarning } from "lucide-react";
 import { Button, H2, Kicker, Section } from "@/components/ui";
 import { CaseStudyCard, CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { relatedModules } from "@/components/diagrams";
@@ -20,10 +20,10 @@ export const metadata: Metadata = {
 const healthCheck = offer("refx-health-check");
 
 const problems = [
-  { t: "IFRS 16 / ASC 842 close takes too long.", d: "Lease valuations, postings and disclosures are rebuilt in spreadsheets every month." },
-  { t: "Contract data is wrong or incomplete.", d: "Conditions, indexation, renewal options and custom fields don't match the signed lease." },
-  { t: "Mass changes need a developer.", d: "Reorganisations, company-code moves and condition updates wait weeks for a program." },
-  { t: "ECC to S/4HANA puts RE-FX at risk.", d: "Contracts, conditions and valuation history are the hardest objects to move. Companies still on RE Classic have no path to S/4HANA until they move to RE-FX first." },
+  { icon: CalendarClock, t: "IFRS 16 / ASC 842 close takes too long.", d: "Lease valuations, postings and disclosures are rebuilt in spreadsheets every month." },
+  { icon: FileWarning, t: "Contract data is wrong or incomplete.", d: "Conditions, indexation, renewal options and custom fields don't match the signed lease." },
+  { icon: CodeXml, t: "Mass changes need a developer.", d: "Reorganisations, company-code moves and condition updates wait weeks for a program." },
+  { icon: DatabaseZap, t: "ECC to S/4HANA puts RE-FX at risk.", d: "Contracts, conditions and valuation history are the hardest objects to move. Companies still on RE Classic have no path to S/4HANA until they move to RE-FX first." },
 ];
 
 const services: [string, string][] = [

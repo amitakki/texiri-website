@@ -96,6 +96,8 @@
   /* --focus-ring is overridden by surface-dark / surface-bright so the ring keeps ≥3:1 contrast on every background */
   :focus-visible { outline: 2px solid var(--focus-ring, var(--color-accent-700)); outline-offset: 2px; }
   ::selection { background: var(--color-accent-200); }
+  /* The page behind an open photo or dialog does not scroll */
+  html:has(dialog:modal) { overflow: hidden; }
   summary { list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   /* Smooth hover and focus changes everywhere */
@@ -133,6 +135,11 @@
   border-radius: var(--radius-card);
 }
 /* Focus ring colour for focusable content on navy (orange ring) and on orange/blue fills (navy ring) */
+/* Community hero: the links draw themselves, then the people appear. Runs once. */
+@utility com-draw { stroke-dasharray: 1; animation: com-draw 0.7s ease-out both; }
+@utility com-pop { animation: com-pop 0.45s ease-out both; }
+@keyframes com-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes com-pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
 @utility surface-dark { --focus-ring: var(--color-accent); }
 @utility surface-bright { --focus-ring: var(--color-navy-900); }
 /* Large orange blocks use the logo's fade, left to right. Small fills (buttons, bars) stay solid accent. */

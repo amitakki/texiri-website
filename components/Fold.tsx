@@ -34,7 +34,7 @@ export function useFoldOnPhones(root: RefObject<HTMLElement | null>, keepFirst =
   });
 }
 
-const columns = { 2: "md:grid-cols-2", 5: "md:grid-cols-3 lg:grid-cols-5" } as const;
+const columns = { 2: "md:grid-cols-2", 4: "md:grid-cols-2 lg:grid-cols-4", 5: "md:grid-cols-3 lg:grid-cols-5" } as const;
 
 /** Titles with a line of text each: a grid of cards from md up, and on phones one card whose rows open and close. */
 export function FoldCards({ items, label, cols = 2, className = "" }: { items: { t: string; d: ReactNode }[]; label: string; cols?: keyof typeof columns; className?: string }) {

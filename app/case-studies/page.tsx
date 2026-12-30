@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Button } from "@/components/ui";
-import { Breadcrumbs, CTABand, Hero } from "@/components/sections";
+import { CTABand, Hero } from "@/components/sections";
 import { CaseFilter } from "@/components/CaseFilter";
 import { CASE_MODULES, caseHref, caseTagLine, listedCaseStudies } from "@/lib/case-studies";
 import { offer } from "@/lib/offers";
@@ -17,14 +17,15 @@ const cards = listedCaseStudies.map((c) => ({ slug: c.slug, href: caseHref(c), t
 export default function CaseStudiesPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies/" }]} />
       <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies/" }]}
         kicker="Case studies"
         title="RE-FX, PS and FICO, delivered."
         lead="Selected programmes where our consultants and tools moved and managed the hardest SAP data."
         actions={<Button href={EXPERT_HREF} arrow data-track="cta_click" data-vertical="sap">Talk to an SAP expert</Button>}
       />
-      <section aria-label="All case studies" className="pb-section">
+      <section aria-label="All case studies" className="pb-section pt-[clamp(2.5rem,5vw,4rem)]">
         <div className="container-content"><CaseFilter cases={cards} modules={CASE_MODULES} /></div>
       </section>
       <CTABand title="Planning something similar? Talk to the team that delivered it." note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: EXPERT_HREF }} secondary={offer("migration-assessment")} />

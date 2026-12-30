@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Check, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import { Button, Kicker, H2 } from "@/components/ui";
 import { PhotoSetGrid } from "@/components/PhotoSet";
 import { getPhotos } from "@/lib/photos/store";
 import { publishedRoles } from "@/lib/roles/ops";
 import { getRoles } from "@/lib/roles/store";
-import { Breadcrumbs } from "@/components/sections";
+import { Hero } from "@/components/sections";
+import { FoldCards } from "@/components/Fold";
 import { Track } from "@/components/visuals";
 import { RoleList } from "@/components/RoleList";
 import { shambhaviLogo } from "@/lib/images";
@@ -31,20 +32,17 @@ export default async function CareersPage() {
   const roles = publishedRoles(rolesDoc);
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }]} />
-      <section aria-labelledby="hero-h" className="pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
-        <div className="hero-enter container-content">
-          <Kicker>Careers</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">Become a RE-FX, PS, FICO or Data Migration specialist.</h1>
-          <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
-            <p className="m-0 max-w-[52ch] text-lead text-muted">Work on live client systems in Vijayapura or Navi Mumbai, learn from consultants with 22+ years in SAP, and build the tools and AI agents we use on every project.</p>
-            <div className="flex flex-wrap gap-3"><Button href="#roles">Open roles</Button><Button href="#academy" variant="secondary">Texiri Academy</Button></div>
-          </div>
-        </div>
-      </section>
+      <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }]}
+        kicker="Careers"
+        title="Become a RE-FX, PS, FICO or Data Migration specialist."
+        lead="Work on live client systems in Vijayapura or Navi Mumbai, learn from consultants with 22+ years in SAP, and build the tools and AI agents we use on every project."
+        actions={<><Button href="#roles">Open roles</Button><Button href="#academy" variant="outline-on-navy">Texiri Academy</Button></>}
+      />
 
       {/* Roles are managed on /admin/?tab=jobs. With none published, RoleList says so and offers the general application. */}
-      <section id="roles" aria-labelledby="roles-h" className="scroll-mt-20 border-t-2 border-ink pb-section pt-[clamp(3rem,6vw,5rem)]">
+      <section id="roles" aria-labelledby="roles-h" className="scroll-mt-20 pb-section pt-[clamp(3rem,6vw,5rem)]">
         <div className="container-content">
           <Kicker>Open roles</Kicker>
           <RoleList headingId="roles-h" roles={roles} teams={rolesDoc.teams} />
@@ -89,17 +87,10 @@ export default async function CareersPage() {
         </div>
       </section>
 
-      <section id="life" aria-labelledby="life-h" className="scroll-mt-20 border-t-2 border-rule py-section">
+      <section id="life" aria-labelledby="life-h" className="rule-section scroll-mt-20 bg-surface py-section">
         <div className="container-content">
           <Kicker>Life at Texiri</Kicker><H2 id="life-h" className="max-w-[18ch]">Why people join, and why they stay</H2>
-          <ul className="m-0 mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-x-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
-            {lifeAtTexiri.map((l) => (
-              <li key={l.t} className="grid grid-cols-[28px_1fr] gap-3 border-t-2 border-ink py-6">
-                <Check aria-hidden className="mt-0.5 size-5.5 text-accent-700" />
-                <div><h3 className="mb-1 mt-0 text-[19px]">{l.t}</h3><p className="m-0 text-[15px] text-muted">{l.d}</p></div>
-              </li>
-            ))}
-          </ul>
+          <FoldCards label="Why people join Texiri" cols={4} className="mt-[clamp(2.5rem,5vw,4rem)]" items={lifeAtTexiri} />
           <div className="mt-[clamp(2rem,4vw,3rem)]"><PhotoSetGrid sets={lifeSets} label="Photos from life at Texiri" /></div>
         </div>
       </section>

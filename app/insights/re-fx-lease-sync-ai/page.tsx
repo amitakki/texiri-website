@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSummary, DataTable, Figure, Part, type TableRow as Row } from "@/components/article";
+import { ArticleHero, articleJsonLd, ArticleParts, ArticleRelated, ArticleSummary, DataTable, Figure, Part, type TableRow as Row } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -81,6 +81,7 @@ export default function LeaseSyncArticlePage() {
 
       <ArticleSummary points={summary} />
 
+      <ArticleParts>
       <Part id="drift" n="01" title="What was signed, and what is in RE-FX" body={<>
           <p>Lease agreements run to hundreds of pages. Over the years they are amended, side letters are agreed, and what is in RE-FX drifts away from what was signed.</p>
           <p>The RE-FX contract is what your lease accounting is calculated from. When it no longer matches the signed lease, the numbers built on it are wrong too.{refxLive && <> We described where that drift comes from in <Link href={REFX_ARTICLE}>RE-FX after go-live: keeping lease data clean</Link>.</>}</p>
@@ -112,6 +113,7 @@ export default function LeaseSyncArticlePage() {
           <p>Then a 4–6 week pilot of one use case on your data, with a baseline KPI agreed before we build. For lease-to-RE-FX synchronisation, the KPI is contracts verified per day, and mismatches found and fixed.</p>
           <p>Lease-to-RE-FX synchronisation is available now. See <Link href="/ai/">AI for SAP</Link> for the other use cases.</p>
         </>} />
+      </ArticleParts>
 
       <FAQAccordion id="faq-h" title="Lease-to-RE-FX synchronisation questions" vertical="ai" faqs={faqs} />
       <ArticleRelated items={related} />

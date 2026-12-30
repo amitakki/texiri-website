@@ -35,10 +35,10 @@ export function RoleList({ headingId, roles, teams }: { headingId: string; roles
           </div>
         )}
       </div>
-      <ul className="m-0 mt-8 list-none border-t border-rule p-0" aria-live="polite">
+      <ul className="card m-0 mt-8 list-none p-0" aria-live="polite">
         {list.map((r) => (
-          <li key={r.id} className="border-b border-rule">
-            <details className="group">
+          <li key={r.id} className="border-b border-hairline last:border-b-0">
+            <details className="group px-5 md:px-7">
               <summary className="grid min-h-20 cursor-pointer items-center gap-x-6 gap-y-2 py-4 md:grid-cols-3">
                 <span className="text-xl font-extrabold">{r.title}</span>
                 <span className="text-[15px] text-muted">{name(r.teamId)} · {formatLocations(r.locations)}</span>

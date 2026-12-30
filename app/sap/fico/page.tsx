@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ClipboardCheck, Database, Hourglass, Scale } from "lucide-react";
 import { Button, Section } from "@/components/ui";
 import { CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { relatedModules } from "@/components/diagrams";
@@ -17,10 +18,10 @@ export const metadata: Metadata = {
 const assessment = offer("finance-migration-assessment");
 
 const problems = [
-  { t: "Lease and project postings don't reconcile to the ledger.", d: "RE-FX and PS integration is set up once and never checked." },
-  { t: "Asset accounting is a month-end bottleneck.", d: "AuC settlement, depreciation runs and lease right-of-use assets need manual fixes." },
-  { t: "Moving to S/4HANA Finance means a new data model.", d: "Universal Journal, new asset accounting and business partner all change how data must be migrated." },
-  { t: "Open items and balances must match to the cent at cutover.", d: "And auditors need to see the proof." },
+  { icon: Scale, t: "Lease and project postings don't reconcile to the ledger.", d: "RE-FX and PS integration is set up once and never checked." },
+  { icon: Hourglass, t: "Asset accounting is a month-end bottleneck.", d: "AuC settlement, depreciation runs and lease right-of-use assets need manual fixes." },
+  { icon: Database, t: "Moving to S/4HANA Finance means a new data model.", d: "Universal Journal, new asset accounting and business partner all change how data must be migrated." },
+  { icon: ClipboardCheck, t: "Open items and balances must match to the cent at cutover.", d: "And auditors need to see the proof." },
 ];
 
 const services: [string, string][] = [

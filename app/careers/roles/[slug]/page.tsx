@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Breadcrumbs } from "@/components/sections";
-import { H2, Kicker } from "@/components/ui";
+import { Hero } from "@/components/sections";
+import { Button, H2, Kicker } from "@/components/ui";
 import { JobApplicationForm } from "@/components/JobApplicationForm";
 import { CAREERS_EMAIL } from "@/lib/company";
 import { jsonLd } from "@/lib/json-ld";
@@ -80,25 +80,26 @@ export default async function RolePage({ params }: Props) {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }, { label: role.title, href: roleHref(role) }]} />
-      <section aria-labelledby="hero-h" className="pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
-        <div className="hero-enter container-content">
-          <Kicker>Open role</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[24ch] text-display">{role.title}</h1>
-          <p className="mb-0 mt-6 max-w-[60ch] text-lead text-muted">{role.summary}</p>
-          <dl className="m-0 mt-[clamp(2rem,4vw,3rem)] grid gap-x-8 border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
+      <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }, { label: role.title, href: roleHref(role) }]}
+        kicker="Open role"
+        title={role.title}
+        lead={role.summary}
+        actions={<Button href="#apply">Apply for this role</Button>}
+        aside={
+          <dl className="card-navy m-0 grid gap-x-8 px-6 py-3 sm:grid-cols-2">
             {facts.map(([k, v]) => (
-              <div key={k} className="border-b border-rule py-4">
-                <dt className="text-sm text-muted">{k}</dt>
+              <div key={k} className="border-b border-on-navy/15 py-4 last:border-b-0">
+                <dt className="text-sm text-on-navy-muted">{k}</dt>
                 <dd className="m-0 mt-1 font-bold">{v}</dd>
               </div>
             ))}
           </dl>
-          <a href="#apply" className="mt-8 inline-flex min-h-12 items-center rounded-control bg-accent px-5 font-extrabold text-ink no-underline hover:bg-accent-600 md:min-h-13">Apply for this role</a>
-        </div>
-      </section>
+        }
+      />
 
-      <section aria-labelledby="about-role-h" className="border-t-2 border-rule py-[clamp(3rem,6vw,5rem)]">
+      <section aria-labelledby="about-role-h" className="py-[clamp(3rem,6vw,5rem)]">
         <div className="container-content grid gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-[2fr_1fr]">
           <div className="max-w-[68ch]">
             <H2 id="about-role-h">About the role</H2>

@@ -1,6 +1,7 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { Diagram, Kicker } from "@/components/ui";
+import { Children, isValidElement, type ReactNode } from "react";
+import { Contents } from "@/components/Contents";
+import { RelatedLinks } from "@/components/practice";
+import { Diagram, keepWhole, Kicker } from "@/components/ui";
 import type { SiteImageData } from "@/lib/images";
 import { formatDate, type Article } from "@/lib/insights";
 
@@ -14,7 +15,7 @@ export function ArticleHero({ article, lead, byline, image }: { article: Article
       <div className="container-content grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
         <div className="hero-enter">
           <Kicker>{article.category}</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[18ch] text-display">{article.title}</h1>
+          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[18ch] text-display">{keepWhole(article.title)}</h1>
           <p className="mt-6 max-w-[52ch] text-lead text-muted">{lead}</p>
           <p className="mb-0 mt-6 text-sm text-muted">
             By {byline} · <time dateTime={article.published}>{formatDate(article.published)}</time> · {article.readTime}
@@ -44,15 +45,28 @@ export function Prose({ children }: { children: ReactNode }) {
   return <div className="flex max-w-[68ch] flex-col gap-5 text-[18px] leading-relaxed [&_a]:font-bold [&_a]:underline [&_p]:m-0">{children}</div>;
 }
 
+type PartProps = { id: string; n: string; title: string; body: ReactNode; image?: SiteImageData; children?: ReactNode };
+
+/** The numbered sections of an article, with an "On this page" list built from their titles. */
+export function ArticleParts({ children }: { children: ReactNode }) {
+  const parts = Children.toArray(children).filter((c) => isValidElement<PartProps>(c)).map((c) => c.props);
+  return (
+    <>
+      <div className="container-content pb-[clamp(3rem,6vw,5rem)]"><Contents layout="row" items={parts.map((p) => ({ id: `${p.id}-h`, title: p.title }))} /></div>
+      {children}
+    </>
+  );
+}
+
 /**
  * A numbered article section: the body text with its illustration (if any) beside it from `lg` (stacked below on smaller
  * screens), then any full-width content (`children`) such as a timeline, stat tiles or cards.
  */
-export function Part({ id, n, title, body, image, children }: { id: string; n: string; title: string; body: ReactNode; image?: SiteImageData; children?: ReactNode }) {
+export function Part({ id, n, title, body, image, children }: PartProps) {
   return (
     <section aria-labelledby={`${id}-h`} className="pb-[clamp(3rem,6vw,5rem)]">
       <div className="container-content">
-        <h2 id={`${id}-h`} className="mb-6 mt-0 border-t-2 border-ink pt-6 text-[clamp(1.625rem,3vw,2.25rem)] leading-tight">
+        <h2 id={`${id}-h`} className="mb-6 mt-0 scroll-mt-20 border-t border-rule pt-6 text-[clamp(1.625rem,3vw,2.25rem)] leading-tight">
           <span className="mr-3 text-accent-700">{n}</span>{title}
         </h2>
         {image ? (
@@ -155,7 +169,7 @@ export function ArticleSources({ sources }: { sources: { t: string; by: string; 
   return (
     <section aria-labelledby="src-h" className="pb-[clamp(3rem,6vw,5rem)]">
       <div className="container-content">
-        <h2 id="src-h" className="m-0 border-t-2 border-ink pt-6 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Sources</h2>
+        <h2 id="src-h" className="m-0 border-t border-rule pt-6 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Sources</h2>
         <ol className="mb-0 mt-4 grid gap-x-10 gap-y-2 pl-5 text-[15px] text-muted lg:grid-cols-3">
           {sources.map((s) => <li key={s.href}><a href={s.href} rel="noopener" className="font-bold text-ink underline">{s.t}</a>. {s.by}.</li>)}
         </ol>
@@ -165,16 +179,4 @@ export function ArticleSources({ sources }: { sources: { t: string; by: string; 
 }
 
 /** Related links; pass only live pages (see isLive in lib/pages.ts). Renders nothing when the list is empty. */
-export function ArticleRelated({ items }: { items: { label: string; href: string }[] }) {
-  if (items.length === 0) return null;
-  return (
-    <section aria-labelledby="related-h" className="border-t-2 border-ink">
-      <div className="container-content py-[clamp(2.5rem,5vw,4rem)]">
-        <h2 id="related-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Related</h2>
-        <ul className="mt-6 grid list-none gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((r) => <li key={r.href} className="border-t border-hairline py-4"><Link href={r.href} className="font-extrabold">{r.label} →</Link></li>)}
-        </ul>
-      </div>
-    </section>
-  );
-}
+export const ArticleRelated = RelatedLinks;

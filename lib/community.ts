@@ -3,11 +3,11 @@ import { z } from "zod";
 export const COMMUNITY_ROLES = ["Student", "Working professional", "Developer", "Educator", "Entrepreneur", "Other"] as const;
 
 export const EXPERIENCE_LEVELS = [
-  { value: "new", label: "Just discovered AI yesterday" },
-  { value: "tried", label: "I've chatted with ChatGPT" },
-  { value: "tinker", label: "I've built a thing or two" },
-  { value: "build", label: "I train models for fun" },
-  { value: "pro", label: "I explain AI to ChatGPT" },
+  { value: "new", label: "I'm new to AI" },
+  { value: "tried", label: "I use AI tools like ChatGPT" },
+  { value: "tinker", label: "I've built small AI projects" },
+  { value: "build", label: "I build or train AI models" },
+  { value: "pro", label: "I work with AI professionally" },
 ] as const;
 
 /** Community joins — essential fields only. Routed to the community list, never the sales CRM. */
