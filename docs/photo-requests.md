@@ -71,7 +71,7 @@ Photos are uploaded and chosen on a hidden page, **www.texiri.com/admin/** (on a
 | Life at Texiri (P1 team photos, P2 office life) | Careers | Six fixed slots (team at the Vijayapura office, festivals, birthdays and anniversaries, team outings, learning sessions, Navi Mumbai office), the first shown large. Each slot has one caption (you can edit it) and its photos are shown as a **carousel** (visitors swipe or use the arrows). **Add photos** to a slot; the first replaces its placeholder. **Replace** swaps one photo; **← Earlier** / **Later →** set the order (the first is shown first); **Remove** takes one out (removing the last brings the placeholder back) | 1–4 photos per slot |
 | Office building (P3) | About → Our story; Contact → Offices | The same as a Life at Texiri slot: a carousel with one caption underneath | 1–4 photos |
 | Shambhavi 108 learners (P4) | Shambhavi 108 page | The same: a carousel with one caption | 1–4 photos |
-| Leadership portraits (P5, P6) | About → Leadership; the founder also on the RE-FX page | **Replace photo**: one photo per person. The old one is deleted a day after you publish | 1 each |
+| Leadership portraits (P5, P6) | About → Leadership | **Replace photo**: one photo per person. The old one is deleted a day after you publish | 1 each |
 | CSR events (P7) | `/about/csr/` and the About page | **+ Add event**, fill in the title, date, place and summary, tick **Show on the site**, upload photos. **Make cover** picks the first photo. Delete the two example events once a real one is in | 3–9 photos per event; any number of events, newest first |
 
 ### Rules the page checks before you can publish

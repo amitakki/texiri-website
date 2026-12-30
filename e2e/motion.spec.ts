@@ -13,6 +13,30 @@ test.describe("with motion allowed", () => {
     await expect(heading).toHaveCSS("opacity", "1");
   });
 
+  test("the home hero carousel rotates until it is paused", async ({ page }) => {
+    await page.goto("/");
+    const carousel = page.getByRole("region", { name: "Our SAP services" });
+    await expect(carousel.getByRole("button", { name: "Show Project Systems" })).toHaveAttribute("aria-current", "true", { timeout: 13_000 });
+    await carousel.getByRole("button", { name: "Pause rotation" }).click();
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+    await page.waitForTimeout(10_000);
+    await expect(carousel.getByRole("button", { name: "Show Project Systems" })).toHaveAttribute("aria-current", "true");
+  });
+
+  test("the home hero pauses over its text, not over the bare photo", async ({ page, isMobile }) => {
+    test.skip(isMobile, "Hover needs a mouse, and on a phone the text covers the card.");
+    await page.goto("/");
+    const carousel = page.getByRole("region", { name: "Our SAP services" });
+    const first = carousel.getByRole("button", { name: "Show RE-FX & Lease Accounting" });
+    await carousel.getByRole("heading", { name: "RE-FX & Lease Accounting" }).hover();
+    await page.waitForTimeout(10_000);
+    await expect(first).toHaveAttribute("aria-current", "true");
+    const box = (await carousel.boundingBox())!;
+    await page.mouse.move(box.x + box.width - 40, box.y + 120);
+    await expect(first).not.toHaveAttribute("aria-current", "true", { timeout: 10_000 });
+  });
+
   test("the hero is never hidden waiting for JavaScript", async ({ page }) => {
     await page.goto("/");
     const h1 = page.locator("h1");

@@ -7,6 +7,7 @@ import { PhotoSetFigure } from "@/components/PhotoSet";
 import { Kicker } from "@/components/ui";
 import { Breadcrumbs, NumberedGrid } from "@/components/sections";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
+import { ContactHeading, ContactHeadline } from "@/components/ContactHeadline";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { DEMO_HREF, contact, offices } from "@/lib/site";
 
@@ -30,7 +31,7 @@ export default async function ContactPage() {
       <section aria-labelledby="hero-h" className="pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(2.5rem,6vw,5rem)]">
         <div className="hero-enter container-content">
           <Kicker>Contact</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">Tell us about your RE-FX, PS or FICO landscape.</h1>
+          <Suspense fallback={<ContactHeading />}><ContactHeadline /></Suspense>
           <p className="mt-6 max-w-[52ch] text-lead text-muted">A senior consultant reads every enquiry and replies personally. No sales sequence, no call centre.</p>
         </div>
       </section>

@@ -1,13 +1,13 @@
 import Link from "next/link";
 import { jsonLd as toJsonLd } from "@/lib/json-ld";
-import { Award, Building2, Check, Globe, Plus, Wrench, type LucideIcon } from "lucide-react";
+import { Building2, Check, Globe, Network, Plus, Wrench, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, H2, Kicker } from "./ui";
 import { credentials } from "@/lib/company";
 import { SITE_URL } from "@/lib/site";
 import { ResultBars } from "./visuals";
 
-const credentialIcons: Record<(typeof credentials)[number]["icon"], LucideIcon> = { experience: Award, countries: Globe, clients: Building2, tools: Wrench };
+const credentialIcons: Record<(typeof credentials)[number]["icon"], LucideIcon> = { projects: Network, countries: Globe, clients: Building2, tools: Wrench };
 
 export const isUnconfirmed = (text: string) => /\[TO (CONFIRM|VERIFY)\]/.test(text);
 

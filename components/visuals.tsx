@@ -46,8 +46,8 @@ export function Track({ items, rowFrom = "md", tone = "accent", onNavy, numbered
             <span aria-hidden className={`absolute left-0 top-1 size-[18px] ${r.node} ${nodeStyle}`} />
             {i < items.length - 1 && <span aria-hidden className={`absolute bottom-[-4px] left-[8px] top-6 border-l-2 ${r.line} ${lineTone}`} />}
             {numbered && <div className={`mb-1 text-sm font-extrabold ${numTone}`}>{String(i + 1).padStart(2, "0")}</div>}
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-              {Icon && <Icon aria-hidden className={`size-5 ${numTone}`} />}
+            <div className="flex items-start gap-2.5">
+              {Icon && <Icon aria-hidden className={`mt-[0.2em] size-5 shrink-0 ${numTone}`} />}
               <strong className="text-[clamp(1.125rem,2vw,1.5rem)] font-extrabold leading-tight">{it.label}</strong>
             </div>
             {it.badge && <span className={`mt-2 inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs font-bold ${onNavy ? "border-on-navy/40" : "border-ink/40"}`}><Repeat aria-hidden className="size-3.5" />{it.badge}</span>}

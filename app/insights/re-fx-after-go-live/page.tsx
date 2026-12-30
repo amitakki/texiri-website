@@ -71,7 +71,7 @@ const checks: Row[] = [
 ];
 
 const proof: [string, string][] = [
-  ["17,000+", "lease contracts in RE-FX solutions architected by our founder"],
+  ["100,000+", "lease contracts managed in RE-FX solutions designed by our team"],
   ["100%", "IFRS 16-compliant lease accounting for a leading US retailer"],
   ["Up to 75%", "lower cost for RE-FX data operations with 2Klicks"],
 ];
@@ -163,7 +163,7 @@ export default function RefxArticlePage() {
 
       <Part id="texiri" n="06" title="How Texiri helps" image={images.refxKlicks} body={<>
           <p>Our RE-FX &amp; lease accounting practice implements and supports SAP RE-FX and Cloud for Real Estate for property groups, retailers and other lease-heavy businesses: portfolios, lessee and lessor contracts, rent, indexation, renewals and options, service-charge settlement and sales-based rent, with IFRS 16 and ASC 842 lease accounting integrated with Finance and Asset Accounting.</p>
-          <p>Our founder has architected enterprise-scale RE-FX solutions managing more than 17,000 lease contracts. For a leading US retailer, we implemented RE-FX across leasing, contracts, valuations and accounting, with 100% IFRS 16-compliant lease accounting. <Link href="/case-studies/retail-usa/" data-track="case_study_view">Read the case study</Link>.</p>
+          <p>Our team has architected enterprise-scale RE-FX solutions managing more than 100,000 lease contracts. For a leading US retailer, we implemented RE-FX across leasing, contracts, valuations and accounting, with 100% IFRS 16-compliant lease accounting. <Link href="/case-studies/retail-usa/" data-track="case_study_view">Read the case study</Link>.</p>
           <p>After go-live, our <Link href="/sap/support/">RE-FX support team</Link> runs the routine with your team, and <Link href="/2klicks/">2Klicks</Link> handles the bulk work: business entities, buildings, properties, rental objects, contracts and contract offers, with conditions and their values, custom fields and cross-company-code transfers, from one Excel template. Every row is validated before anything is posted, changes are recorded in standard SAP change documents, and the data stays in your SAP system.</p>
         </>}>
         <ProofStats items={proof} />

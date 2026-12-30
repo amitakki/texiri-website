@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, DatabaseZap, FileSearch, Landmark, Building2, Network, ScanSearch, Scale, type LucideIcon } from "lucide-react";
 import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
-import { CaseStudyCard, CredibilityStrip, CTABand, TestimonialCard } from "@/components/sections";
-import { ModulePanel } from "@/components/diagrams";
+import { CaseStudyCard, CTABand, TestimonialCard } from "@/components/sections";
+import { HeroCarousel } from "@/components/HeroCarousel";
 import { KlicksFlow, Track } from "@/components/visuals";
 import { caseBySlug, caseHref, caseTagLine } from "@/lib/case-studies";
 import { testimonials } from "@/lib/company";
+import { heroServices } from "@/lib/hero-services";
 import { articles, INSIGHT_CATEGORIES } from "@/lib/insights";
 import { offer } from "@/lib/offers";
 import { isLive } from "@/lib/pages";
-import { DEMO_HREF } from "@/lib/site";
+import { DEMO_HREF, EXPERT_HREF } from "@/lib/site";
 
 // Founder brief (Dec 2026): within five seconds, a RE-FX, PS or FICO owner knows Texiri is the specialist for their
 // module and their migration.
@@ -35,7 +36,7 @@ const migrationSteps = [
 ];
 
 const aiTiles: { t: string; d: string; icon: LucideIcon }[] = [
-  { t: "Lease documents in sync with RE-FX", d: "Compare lease documents with RE-FX on terms, payments and partners, and flag every mismatch, with no manual checking.", icon: FileSearch },
+  { t: "Lease documents in sync with RE-FX", d: "Compare lease documents with RE-FX on terms, payments and partners, and flag every mismatch, without line-by-line manual checking.", icon: FileSearch },
   { t: "Migration validation", d: "Catch mapping and data errors before mock loads.", icon: ScanSearch },
 ];
 
@@ -45,23 +46,11 @@ const insights = articles.filter((a) => isLive(a.href) && (INSIGHT_CATEGORIES as
 export default function HomePage() {
   return (
     <>
-      <section aria-labelledby="hero-h" className="py-[clamp(3rem,7vw,6.5rem)]">
-        <div className="container-content grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[1.3fr_1fr]">
-          <div className="hero-enter">
-            <Kicker>SAP RE-FX · Project Systems · FICO</Kicker>
-            <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[16ch] text-display">The SAP RE-FX, PS and FICO specialists.</h1>
-            <p className="mt-6 max-w-[54ch] text-lead text-muted">We implement, migrate and support the three modules where SAP data is hardest to get right: real estate and leases, capital projects, and finance. Our own tools move that data in days, not months.</p>
-            {/* "Talk to an SAP expert" stays the primary button (content decision D20). */}
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href="/contact/" arrow data-track="cta_click" data-vertical="sap">Talk to an SAP expert</Button>
-              <Button href={assessment.href} variant="secondary" data-track="cta_click">{assessment.label}</Button>
-            </div>
-          </div>
-          <div className="hero-enter-late"><ModulePanel caption="Our SAP expertise" /></div>
-        </div>
+      {/* The carousel is the whole hero: each card's title is its headline. The page's own h1 stays for search engines and screen readers. */}
+      <section aria-labelledby="hero-h" >
+        <h1 id="hero-h" className="sr-only">The SAP RE-FX, PS and FICO specialists.</h1>
+        <HeroCarousel services={heroServices} label="Our SAP services" />
       </section>
-
-      <CredibilityStrip />
 
       <Section labelledBy="mod-h">
         <Kicker>SAP expertise</Kicker>
@@ -84,7 +73,7 @@ export default function HomePage() {
         <div className="grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
           <div>
             <Kicker onNavy>Migration</Kicker>
-            <H2 id="mig-h" className="max-w-[18ch] text-on-navy">ECC support ends in 2027. Your data has to move first.</H2>
+            <H2 id="mig-h" className="max-w-[18ch] text-on-navy">ECC mainstream maintenance ends in 2027. Your data has to move first.</H2>
           </div>
           <div>
             <p className="m-0 max-w-[52ch] text-lg text-on-navy-muted">Data is the most common reason S/4HANA programmes slip. Our migration team works in Syniti ADM / ADMM and SAP BusinessObjects Data Services every day, across every module: business partners, materials, finance, procurement, assets, projects and leases.</p>
@@ -98,12 +87,11 @@ export default function HomePage() {
       <Section labelledBy="ip-h">
         <div className="grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
           <div>
-            <Kicker>Our own IP</Kicker>
-            <H2 id="ip-h" className="max-w-[16ch]">Built by us, for these modules.</H2>
+            <Kicker>2Klicks</Kicker>
+            <H2 id="ip-h" className="max-w-[16ch]">Our own tool for SAP mass data.</H2>
           </div>
           <div>
-            <h3 className="m-0 text-2xl">2Klicks</h3>
-            <p className="mb-0 mt-3 max-w-[52ch] text-lg text-muted">Create, update and migrate RE-FX, PS and FI/CO data from Excel templates. Runs inside ECC and S/4HANA. No programs to develop. Up to 10× faster, up to 75% lower cost.</p>
+            <p className="m-0 max-w-[52ch] text-lg text-muted">Create, update and migrate RE-FX, PS and FI/CO data from Excel templates. Runs inside ECC and S/4HANA. No programs to develop. Up to 10× faster, up to 75% lower cost.</p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button href={DEMO_HREF} arrow data-track="2klicks_demo_click">Request a demo</Button>
               <Button href="/2klicks/" variant="secondary">See 2Klicks in action</Button>
@@ -163,9 +151,9 @@ export default function HomePage() {
       )}
 
       <CTABand
-        title="Moving your SAP data to S/4HANA?"
+        title="Talk to a RE-FX, PS or FICO specialist."
         note="Get a free migration assessment with our Senior Migration Architect. You'll leave with an object list, the risks we see and a realistic timeline."
-        primary={{ label: "Talk to an SAP expert", href: "/contact/" }}
+        primary={{ label: "Talk to an SAP expert", href: EXPERT_HREF }}
         secondary={assessment}
       />
     </>

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Check, CircleCheck, Cloud, EyeOff, FileSearch, FileText, ListChecks, ScrollText, TriangleAlert, UserCheck, type LucideIcon } from "lucide-react";
-import { Button, H2, Kicker, Section } from "@/components/ui";
+import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
 import { Breadcrumbs, CTABand } from "@/components/sections";
+import { images } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 /*
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 const serviceJsonLd = { "@context": "https://schema.org", "@type": "Service", name: "AI for SAP", serviceType: "AI agents for SAP RE-FX", provider: { "@type": "Organization", name: "Texiri Solutions" }, areaServed: ["US", "EU", "AE", "AU", "SG"] };
 
 const workshop = offer("ai-workshop");
-const assessment = offer("migration-assessment");
+const expert = { label: "Talk to an AI expert", href: "/contact/?type=ai" };
 
 const AiKicker = ({ children, light }: { children: ReactNode; light?: boolean }) => <Kicker vertical="ai" onNavy={!light}>{children}</Kicker>;
 const Label = ({ children, className = "" }: { children: ReactNode; className?: string }) => <span className={`block text-xs font-semibold uppercase tracking-[0.08em] ${className}`}>{children}</span>;
@@ -62,12 +63,14 @@ function LeaseSyncTrace() {
 // ── Use cases (content decision D8: both Available) ──────────────────────────────────────────────────
 const useCases = [
   {
+    image: images.aiLeaseSync,
     name: "Lease-to-RE-FX synchronisation", module: "RE-FX", status: "Available",
     problem: "Lease agreements run to hundreds of pages, and over the years what is in RE-FX drifts away from what was signed.",
     does: "Reads lease documents and amendments, compares terms, payments, partners and options with RE-FX, flags mismatches and prepares corrections.",
     kpi: "Contracts verified per day; mismatches found and fixed",
   },
   {
+    image: images.aiSupport,
     name: "SAP support assistant", module: "RE-FX", status: "Available",
     problem: "RE-FX users' questions wait for a consultant to answer them.",
     does: "Answers user questions from your own process docs and past tickets.",
@@ -78,7 +81,7 @@ const useCases = [
 // ── How we engage (two options) ──────────────────────────────────────────────────────────────────────
 const routes = [
   { when: "1 day", t: "AI-for-SAP workshop", d: "We review your RE-FX, PS and FICO processes and data.", get: ["A ranked list of AI use cases", "The data each one needs", "A proposed pilot"], cta: workshop, track: "ai_workshop_click" },
-  { when: "4–6 weeks", t: "Pilot", d: "One use case on your data.", get: ["A working pilot on your SAP data", "A baseline KPI agreed before we build"], cta: { label: "Talk to an AI expert", href: "/contact/?type=ai" }, track: "ai_pilot_click" },
+  { when: "4–6 weeks", t: "Pilot", d: "One use case on your data.", get: ["A working pilot on your SAP data", "A baseline KPI agreed before we build"], cta: expert, track: "ai_pilot_click" },
 ];
 
 // ── Governance ───────────────────────────────────────────────────────────────────────────────────────
@@ -101,7 +104,7 @@ export default function AiForSapPage() {
             <p className="mb-0 mt-6 max-w-[54ch] text-lead text-on-navy-muted">We build AI agents and assistants for the SAP work we know best, starting with RE-FX: keeping lease documents and RE-FX in sync, and answering RE-FX users&apos; questions. Built on your SAP data, reviewed by our consultants.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href={workshop.href} variant="ai" arrow data-track="ai_workshop_click">{workshop.label}</Button>
-              <Button href={assessment.href} variant="outline-on-navy" data-track="cta_click">{assessment.label}</Button>
+              <Button href={expert.href} variant="outline-on-navy" data-track="cta_click" data-vertical="ai">{expert.label}</Button>
             </div>
           </div>
           <LeaseSyncTrace />
@@ -121,6 +124,7 @@ export default function AiForSapPage() {
         <ul className="m-0 mt-[clamp(2.5rem,5vw,3.5rem)] grid list-none gap-4 p-0 lg:grid-cols-2">
           {useCases.map((u) => (
             <li key={u.name} className="flex flex-col border-t-4 border-ai bg-navy-800 p-[clamp(1.25rem,3vw,2rem)]">
+              <SiteImage {...u.image} className="mb-5 w-full sm:w-3/4" />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Label className="text-ai">{u.module}</Label>
                 <span className="inline-flex items-center gap-1.5 bg-ai px-2.5 py-1 text-xs font-extrabold text-navy-900"><Check aria-hidden className="size-3.5" />{u.status}</span>
@@ -159,16 +163,24 @@ export default function AiForSapPage() {
 
       <Section id="governance" labelledBy="gov-h" tone="surface" className="scroll-mt-18 border-b border-hairline">
         <div className="grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
-          <div><AiKicker light>Your data, your control</AiKicker><H2 id="gov-h" className="max-w-[16ch]">Governance</H2></div>
+          <div>
+            <AiKicker light>Your data, your control</AiKicker>
+            <H2 id="gov-h" className="max-w-[16ch]">Governance</H2>
+            <p className="m-0 mt-6 max-w-[46ch] text-lead text-muted">An agent that reads your leases and prepares changes to SAP needs limits you can check. These four apply to the AI we build.</p>
+            <p className="m-0 mt-4 max-w-[52ch] text-muted">In lease synchronisation, the agent reads the documents, compares them with RE-FX, flags mismatches and prepares the corrections. A person approves them before anything is posted, and the log shows how each answer was reached.</p>
+          </div>
+          <div>
           <ul className="m-0 grid list-none gap-x-6 p-0 sm:grid-cols-2">
             {governance.map(([Icon, t]) => (
               <li key={t} className="grid grid-cols-[28px_1fr] gap-3 border-t-2 border-ink py-5 text-[17px] font-bold"><Icon aria-hidden className="mt-0.5 size-5.5 text-ai-ink" />{t}</li>
             ))}
           </ul>
+          <SiteImage {...images.aiGovernance} ratio="aspect-[2/1]" className="mt-4" />
+          </div>
         </div>
       </Section>
 
-      <CTABand vertical="ai" onNavy title="Start with one day on your RE-FX, PS and FICO processes." note="An AI lead reads every enquiry and replies personally." primary={workshop} secondary={assessment} />
+      <CTABand vertical="ai" onNavy title="Start with one day on your RE-FX, PS and FICO processes." note="An AI lead reads every enquiry and replies personally." primary={workshop} secondary={expert} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
     </>
   );

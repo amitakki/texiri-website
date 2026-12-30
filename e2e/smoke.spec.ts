@@ -147,14 +147,14 @@ test("unknown URLs get a branded 404 with ways forward", async ({ page }) => {
   await expect(page.getByRole("link", { name: /^RE-FX & Lease Accounting →/ })).toBeVisible();
 });
 
-test("2Klicks sits under Migration; AI Community sits under Company", async ({ page, isMobile }) => {
+test("2Klicks sits under SAP Data Migration; AI Community sits under Company", async ({ page, isMobile }) => {
   test.skip(isMobile, "desktop navigation only");
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Primary" }).first();
   await expect(nav.getByRole("link", { name: "2Klicks", exact: true })).toHaveCount(0);
   await expect(nav.getByRole("link", { name: "AI for SAP" })).toBeVisible();
-  await page.getByRole("button", { name: "Migration" }).click();
-  await expect(page.getByRole("region", { name: "Migration", exact: true }).getByRole("link", { name: /2Klicks/ })).toBeVisible();
+  await page.getByRole("button", { name: "SAP Data Migration", exact: true }).click();
+  await expect(page.getByRole("region", { name: "SAP Data Migration", exact: true }).getByRole("link", { name: /2Klicks/ })).toBeVisible();
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Company" }).click();
   await expect(page.getByRole("region", { name: "Company", exact: true }).getByRole("link", { name: /AI Community/ })).toBeVisible();
@@ -184,7 +184,26 @@ test("home page is not described as founder-led or patented, and links the three
   await expect(main).not.toContainText(/founder-led/i);
   await expect(main).not.toContainText(/patent/i);
   await expect(main).not.toContainText(/5 continents|five continents|Fortune 500|round-the-clock/i);
-  for (const href of ["/sap/re-fx/", "/sap/project-systems/", "/sap/fico/"]) await expect(main.locator(`a[href="${href}"]`).first()).toBeVisible();
+  for (const href of ["/sap/re-fx/", "/sap/project-systems/", "/sap/fico/"]) await expect(main.locator(`a[href="${href}"]:visible`).first()).toBeVisible();
+});
+
+test("home hero has a card with stats for each service", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "Our SAP services" });
+  await expect(carousel.locator('[aria-roledescription="slide"]')).toHaveCount(4);
+  await carousel.getByRole("button", { name: "Show SAP Data Migration Expertise" }).click();
+  const card = carousel.getByRole("group", { name: /^4 of 4/ });
+  await expect(card).not.toHaveAttribute("inert");
+  await expect(carousel.locator('[aria-roledescription="slide"][inert]')).toHaveCount(3);
+  await expect(card.getByRole("heading", { name: "SAP Data Migration Expertise" })).toBeVisible();
+  await expect(card).toContainText("SAP BODS | Syniti ADM | Syniti ADMM | SAP Migration Cockpit");
+});
+
+test("the founder is mentioned only in About leadership", async ({ page }) => {
+  for (const path of ["/", "/sap/re-fx/", "/insights/re-fx-after-go-live/"]) {
+    await page.goto(path);
+    await expect(page.locator("main")).not.toContainText(/founder|Muttu|17,000/i);
+  }
 });
 
 test("About lists the founder and the CRO", async ({ page }) => {
@@ -240,4 +259,19 @@ test("2Klicks module tabs work from the keyboard", async ({ page }) => {
   await expect(second).toBeFocused();
   await expect(second).toHaveAttribute("aria-selected", "true");
   await expect(page.getByRole("tabpanel")).toBeVisible();
+});
+
+test("the contact headline matches the button that opened it", async ({ page }) => {
+  const cases = [
+    ["/contact/", "Tell us about your RE-FX, PS or FICO landscape."],
+    ["/contact/?type=migration&offer=migration-assessment", "Tell us about your migration to S/4HANA."],
+    ["/contact/?type=refx&offer=refx-health-check", "Tell us about the RE-FX system you want checked."],
+    ["/contact/?type=ai", "Tell us which SAP work you want AI to help with."],
+    ["/contact/?topic=expert", "Talk to an SAP expert."],
+    ["/contact/?topic=partner", "Partner with us on a community initiative."],
+  ];
+  for (const [path, headline] of cases) {
+    await page.goto(path);
+    await expect(page.locator("h1")).toHaveText(headline);
+  }
 });

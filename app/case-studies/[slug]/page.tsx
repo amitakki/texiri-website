@@ -7,6 +7,7 @@ import { Breadcrumbs, CTABand, TestimonialCard } from "@/components/sections";
 import { ProofStats } from "@/components/article";
 import { caseBySlug, caseHref, caseStudies, caseTagLine, listedCaseStudies } from "@/lib/case-studies";
 import { testimonials } from "@/lib/company";
+import { EXPERT_HREF } from "@/lib/site";
 
 // Only the case studies in lib/case-studies.ts exist; anything else is a real 404.
 export const dynamicParams = false;
@@ -117,7 +118,7 @@ export default async function CaseStudyPage({ params }: Props) {
       )}
 
       {/* "Talk to an SAP expert" stays the primary button (content decision D20); the module offer sits beside it. */}
-      <CTABand title={c.cta.title} note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: "/contact/" }} secondary={c.cta.offer} />
+      <CTABand title={c.cta.title} note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: EXPERT_HREF }} secondary={c.cta.offer} />
     </>
   );
 }

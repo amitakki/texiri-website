@@ -1,16 +1,14 @@
 import Link from "next/link";
-import { ArrowRight, Check, Linkedin, TriangleAlert } from "lucide-react";
+import { ArrowRight, Check, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, H2, Kicker, Section, SiteImage } from "./ui";
+import { Button, H2, Kicker, Section } from "./ui";
 import { CaseStudyCard } from "./sections";
 import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
-import type { Leader } from "@/lib/company";
-import { getPhotos } from "@/lib/photos/store";
 
 /*
  * Building blocks shared by the practice pages (RE-FX, Project Systems, FICO, Support, Migration), written to the
  * founder's specialist-repositioning brief (Dec 2026): who it's for, the problems we solve, what we do, the featured
- * offer, case studies and the practice lead.
+ * offer and case studies.
  */
 
 /** "Who it's for": one line naming the buyer. */
@@ -123,28 +121,6 @@ export function CaseCards({ cases, id = "case-h", title = "Delivered" }: { cases
       </div>
       <div className={`mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 ${cases.length > 1 ? "lg:grid-cols-2" : "max-w-2xl"}`}>
         {cases.map((c) => <CaseStudyCard key={c.slug} sector={caseTagLine(c)} title={c.cardTitle} metric={c.metric} metricLabel={c.metricLabel} href={caseHref(c)} />)}
-      </div>
-    </Section>
-  );
-}
-
-/** Practice lead: photo, name, title, a two-line bio and LinkedIn. */
-export async function PracticeLead({ leader, bio }: { leader: Leader; bio: string }) {
-  const photos = await getPhotos();
-  return (
-    <Section labelledBy="lead-h" tone="surface" ruled>
-      <div className="grid items-center gap-x-[clamp(2rem,4vw,4rem)] gap-y-6 sm:grid-cols-[minmax(0,200px)_minmax(0,1fr)]">
-        <div className="w-full max-w-[200px]"><SiteImage {...photos[leader.image]} ratio="aspect-[4/5]" sizes="200px" /></div>
-        <div className="flex flex-col items-start gap-3">
-          <Kicker>Practice lead</Kicker>
-          <h2 id="lead-h" className="m-0 text-[clamp(1.75rem,3.4vw,2.5rem)] leading-[1.05]">{leader.name}</h2>
-          <span className="text-[15px] font-semibold text-muted">{leader.role}</span>
-          <p className="m-0 max-w-[60ch] text-[17px] leading-relaxed">{bio}</p>
-          <div className="flex flex-wrap gap-x-6">
-            {leader.linkedin && <a href={leader.linkedin} target="_blank" rel="noopener" data-track="outbound_linkedin_leader" className="flex min-h-11 items-center gap-2 font-extrabold no-underline"><Linkedin aria-hidden className="size-4.5" />LinkedIn<span className="sr-only">: {leader.name} (opens in a new tab)</span></a>}
-            <Link href="/about/#leadership" className="flex min-h-11 items-center gap-2 font-extrabold no-underline">Full bio<span className="sr-only">: {leader.name}</span> →</Link>
-          </div>
-        </div>
       </div>
     </Section>
   );

@@ -5,6 +5,7 @@ import { SiteImage } from "@/components/ui";
 import { Breadcrumbs, CTABand, Hero } from "@/components/sections";
 import { articles, formatDate } from "@/lib/insights";
 import { isLive, isReady } from "@/lib/pages";
+import { EXPERT_HREF } from "@/lib/site";
 
 const HREF = "/insights/";
 
@@ -41,7 +42,7 @@ export default function InsightsPage() {
       <CTABand
         title="Tell us what you're working on."
         note="A senior consultant reads every enquiry and replies personally."
-        primary={{ label: "Talk to an SAP expert", href: "/contact/" }}
+        primary={{ label: "Talk to an SAP expert", href: EXPERT_HREF }}
         secondary={{ label: "See AI for SAP", href: "/ai/" }}
       />
     </>

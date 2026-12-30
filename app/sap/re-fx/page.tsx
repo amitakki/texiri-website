@@ -3,10 +3,9 @@ import { Check } from "lucide-react";
 import { Button, H2, Kicker, Section } from "@/components/ui";
 import { Breadcrumbs, CaseStudyCard, CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { ModulePanel } from "@/components/diagrams";
-import { Callout, CaseCards, FeaturedOffer, PracticeLead, ProblemCards, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { Callout, CaseCards, FeaturedOffer, ProblemCards, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
 import { HashForward } from "@/components/HashForward";
 import { caseBySlug, caseHref, caseTagLine } from "@/lib/case-studies";
-import { founder } from "@/lib/company";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): the flagship practice page. Copy follows the brief section by section.
@@ -61,7 +60,7 @@ export default function ReFxPage() {
       <Hero
         kicker="SAP RE-FX · RE Classic to RE-FX · C4RE · IFRS 16 · ASC 842"
         title="SAP RE-FX, done by people who build RE-FX tools."
-        lead="Implementation, S/4HANA migration and support for real estate portfolios and lease accounting. Our founder has architected RE-FX solutions for many clients across real estate, retail, telecom and manufacturing, with portfolios of up to 17,000+ leases, and our 2Klicks tool runs inside RE-FX at clients in the US, Europe and Australia."
+        lead="Implementation, S/4HANA migration and support for real estate portfolios and lease accounting. We have architected RE-FX solutions for clients across real estate, retail, telecom and manufacturing, managing 100,000+ lease contracts, and our 2Klicks tool runs inside RE-FX at clients in the US, Europe and Australia."
         aside={<ModulePanel active="re-fx" />}
         actions={<><Button href={healthCheck.href} arrow data-track="cta_click">{healthCheck.label}</Button><Button href="/2klicks/" variant="secondary">See 2Klicks for RE-FX</Button></>}
       />
@@ -109,8 +108,6 @@ export default function ReFxPage() {
       />
 
       <CaseCards cases={cases} title="RE-FX case studies" />
-
-      <PracticeLead leader={founder} bio="Muttu began his career at SAP Labs India and has 22+ years in SAP. He has architected RE-FX solutions managing more than 17,000 lease contracts, and leads the design of 2Klicks." />
 
       <FAQAccordion id="faq-h" title="RE-FX questions" faqs={faqs} />
       <CTABand title="Running RE-FX on ECC? Let's look at your contracts before the 2027 deadline does." note="A senior SAP consultant reads every enquiry and replies personally." primary={healthCheck} />

@@ -4,6 +4,7 @@ import { Breadcrumbs, CTABand, Hero } from "@/components/sections";
 import { CaseFilter } from "@/components/CaseFilter";
 import { CASE_MODULES, caseHref, caseTagLine, listedCaseStudies } from "@/lib/case-studies";
 import { offer } from "@/lib/offers";
+import { EXPERT_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Case Studies: SAP RE-FX, PS, FICO and Data Migration",
@@ -21,12 +22,12 @@ export default function CaseStudiesPage() {
         kicker="Case studies"
         title="RE-FX, PS and FICO, delivered."
         lead="Selected programmes where our consultants and tools moved and managed the hardest SAP data."
-        actions={<Button href="/contact/" arrow data-track="cta_click" data-vertical="sap">Talk to an SAP expert</Button>}
+        actions={<Button href={EXPERT_HREF} arrow data-track="cta_click" data-vertical="sap">Talk to an SAP expert</Button>}
       />
       <section aria-label="All case studies" className="pb-section">
         <div className="container-content"><CaseFilter cases={cards} modules={CASE_MODULES} /></div>
       </section>
-      <CTABand title="Planning something similar? Talk to the team that delivered it." note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: "/contact/" }} secondary={offer("migration-assessment")} />
+      <CTABand title="Planning something similar? Talk to the team that delivered it." note="A senior SAP consultant reads every enquiry and replies personally." primary={{ label: "Talk to an SAP expert", href: EXPERT_HREF }} secondary={offer("migration-assessment")} />
     </>
   );
 }
