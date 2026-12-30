@@ -57,8 +57,9 @@ components/
   ui.tsx                  Button, Kicker, Placeholder, PilotLabel, Section, H2, SiteImage
   sections.tsx            Breadcrumbs, Hero, CredibilityStrip, NumberedGrid, CheckList, TestimonialCard,
                           CaseStudyCard, FAQAccordion, CTABand, StickyMobileCTA
+  HeroCarousel.tsx        home hero: a rotating full-width card per service, with stats from lib/hero-services.ts
   diagrams.tsx            ModulePanel: the three modules with the migration strip (semantic HTML, no raster)
-  practice.tsx            module-page blocks: WhoFor, ProblemCards, ServiceTable, FeaturedOffer, Callout, CaseCards, PracticeLead
+  practice.tsx            module-page blocks: WhoFor, ProblemCards, ServiceTable, FeaturedOffer, Callout, CaseCards
   Tabs.tsx, CaseFilter.tsx, HashForward.tsx   2Klicks module tabs, case-study filter, old #anchor forwarding (client)
   article.tsx, visuals.tsx   Insights article blocks; timelines, 2Klicks flow, delivery map, result bars
   SiteHeader.tsx          mega-menu + mobile drawer (client)

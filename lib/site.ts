@@ -9,6 +9,9 @@ export const METADATA_BASE = process.env.NEXT_PUBLIC_SITE_ENV === "production" |
 /** Demo requests live in the form on the 2Klicks page. Link here directly, not via the /2klicks/demo/ redirect. */
 export const DEMO_HREF = "/2klicks/#demo";
 
+/** "Talk to an SAP expert" buttons. The topic gives the contact page its matching headline (lib/offers.ts). */
+export const EXPERT_HREF = "/contact/?topic=expert";
+
 export const contact = {
   phone: "+91 7975305499",
   phoneDisplay: "+91 79753 05499",
@@ -52,7 +55,7 @@ export const primaryNav: NavItem[] = [
     },
   },
   {
-    label: "Migration", href: "/migration/", vertical: "sap", match: ["/migration/", "/2klicks/"],
+    label: "SAP Data Migration", href: "/migration/", vertical: "sap", match: ["/migration/", "/2klicks/"],
     menu: {
       links: [
         { label: "SAP data migration", href: "/migration/", description: "Every module, with Syniti ADM / ADMM and SAP BODS." },
@@ -67,7 +70,7 @@ export const primaryNav: NavItem[] = [
     label: "Company", href: "/about/", match: ["/about/", "/careers/", "/ai-community/"],
     menu: {
       links: [
-        { label: "About", href: "/about/", description: "An SAP specialist, founded by an SAP engineer." },
+        { label: "About", href: "/about/", description: "An SAP specialist that builds its own tools." },
         { label: "Careers", href: "/careers/", description: "Become a RE-FX, PS, FICO or data migration specialist." },
         { label: "AI Community", href: "/ai-community/", description: "Sessions, workshops and projects for anyone curious about AI." },
       ],
@@ -76,7 +79,7 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const verticalCta: Record<Vertical, { label: string; short: string; href: string; className: string }> = {
-  sap: { label: "Talk to an SAP expert", short: "Talk to us", href: "/contact/", className: "bg-accent hover:bg-accent-600" },
+  sap: { label: "Talk to an SAP expert", short: "Talk to us", href: EXPERT_HREF, className: "bg-accent hover:bg-accent-600" },
   ai: { label: "Talk to an AI expert", short: "Talk to us", href: "/contact/?type=ai", className: "bg-ai hover:bg-ai-600" },
   community: { label: "Join the community", short: "Join", href: "/ai-community/join/", className: "rounded-pill bg-com hover:bg-com-600" },
 };

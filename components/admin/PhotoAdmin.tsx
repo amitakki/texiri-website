@@ -273,7 +273,7 @@ function SetEditor({ set, name, section, apply, edit, handleFiles, readOnly, bus
 function PortraitSection({ draft, edit, handleFiles, readOnly, busy }: SectionProps) {
   const people: [PortraitKey, string][] = [["founder", "Muttu Sarashetti (Founder and CEO)"], ["santosh", "Santosh S Angadi (CRO)"]];
   return (
-    <Panel id="portraits" title="Leadership portraits" intro={<>Shown on About → Leadership (and the founder also on the RE-FX page). <strong>One photo per person</strong>: uploading a new one replaces the current one, and the old photo is deleted a day after you publish. Portrait format (4:5), head and shoulders.</>}>
+    <Panel id="portraits" title="Leadership portraits" intro={<>Shown on About → Leadership. <strong>One photo per person</strong>: uploading a new one replaces the current one, and the old photo is deleted a day after you publish. Portrait format (4:5), head and shoulders.</>}>
       <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {people.map(([key, name]) => (
           <PhotoCard key={key} photo={draft[key]} label={name} section="portrait" onChange={edit(draft[key].id)} badges={<Badge>{name.split(" (")[0]}</Badge>}

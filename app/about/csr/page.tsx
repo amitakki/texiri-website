@@ -33,7 +33,7 @@ export default async function CsrPage() {
         kicker="CSR at Texiri"
         title="Giving back where we live and work."
         lead="Our corporate social responsibility activities and events: what we did, who we did it with, and photos from each one."
-        actions={<><Button href="#events" arrow>See our CSR events</Button><Button href="/contact/" variant="secondary">Partner with us</Button></>}
+        actions={<><Button href="#events" arrow>See our CSR events</Button><Button href="/contact/?topic=partner" variant="secondary">Partner with us</Button></>}
         aside={cover && <SiteImage {...cover} ratio="aspect-[4/3]" priority />}
       />
 
@@ -59,7 +59,7 @@ export default async function CsrPage() {
         </div>
       </section>
 
-      <CTABand title="Working on a community initiative? Let's talk." note="Tell us about the cause and how we could help." primary={{ label: "Contact us", href: "/contact/" }} secondary={{ label: "Life at Texiri", href: "/careers/#life" }} />
+      <CTABand title="Working on a community initiative? Let's talk." note="Tell us about the cause and how we could help." primary={{ label: "Contact us", href: "/contact/?topic=partner" }} secondary={{ label: "Life at Texiri", href: "/careers/#life" }} />
     </>
   );
 }

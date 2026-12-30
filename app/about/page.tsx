@@ -16,7 +16,7 @@ import { csrDisplayPhotos } from "@/lib/photos/schema";
 
 export const metadata: Metadata = {
   title: "About Us: SAP RE-FX, PS and FICO Specialists",
-  description: "Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. Founded in 2021 by an ex-SAP Labs engineer with 22+ years in SAP, with delivery centres in Vijayapura and Navi Mumbai and our own 2Klicks tool.",
+  description: "Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. Founded in 2021, with delivery centres in Vijayapura and Navi Mumbai and our own 2Klicks tool.",
   alternates: { canonical: "/about/" },
 };
 
@@ -35,7 +35,7 @@ export default async function AboutPage() {
       <section aria-labelledby="hero-h" className="pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
         <div className="hero-enter container-content">
           <Kicker>About Texiri</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">An SAP specialist, founded by an SAP engineer.</h1>
+          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">An SAP specialist that builds its own tools.</h1>
           <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <p className="m-0 max-w-[52ch] text-lead text-muted">Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. We build our own tools and AI agents where manual work slows projects down.</p>
             <div className="flex flex-wrap gap-3"><Button href="#leadership">Meet the leadership</Button><Button href="/careers/" variant="secondary">Work with us</Button></div>
@@ -52,7 +52,7 @@ export default async function AboutPage() {
         <div className="container-content grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-2">
           <div className="flex flex-col gap-8"><div><Kicker>Our story</Kicker><H2 id="story-h" className="max-w-[14ch]">Built from Vijayapura for SAP teams worldwide.</H2></div><PhotoSetFigure set={photos.office} ratio="aspect-[4/3]" /></div>
           <div className="flex max-w-[60ch] flex-col gap-4 text-[17px] leading-relaxed">
-            <p className="m-0">Texiri began with one observation from 22+ years of SAP projects: the hardest weeks are rarely configuration. They are the data, especially leases, projects and finance balances.</p>
+            <p className="m-0">Texiri began with one observation from years of SAP projects: the hardest weeks are rarely configuration. They are the data, especially leases, projects and finance balances.</p>
             <p className="m-0">So we built 2Klicks to load and change that data from Excel. Around these tools we built a team that goes deep on three modules, and a migration practice that moves data for every SAP module with Syniti and SAP Data Services.</p>
             <p className="m-0">We deliver from Vijayapura, Karnataka and Navi Mumbai to clients in the USA, Europe, Australia, the Middle East and Singapore.</p>
           </div>

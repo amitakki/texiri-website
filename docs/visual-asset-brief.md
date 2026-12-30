@@ -33,3 +33,14 @@ The site uses on-brand placeholder illustrations (marked "PLACEHOLDER IMAGE") wh
 **Also wanted, not an image**
 - A high-resolution founder portrait (tracker L1). The current one is 343×444 px; aim for at least 1200×1500.
 - Client logos, only where the client has agreed in writing (tracker P6, X5).
+
+## Home hero photos (Dec 2026)
+
+Stock photos behind the hero cards, in `public/images/hero/`. All come from the WordPress Photo Directory, which publishes under CC0 (free for commercial use, no credit needed).
+
+| File | Source |
+| --- | --- |
+| `re-fx.webp` | https://wordpress.org/photos/photo/8936905b0c/ |
+| `project-systems.webp` | https://wordpress.org/photos/photo/661682727a/ |
+| `fico-coins.webp` | https://wordpress.org/photos/photo/14463f8aa9/ |
+| `data-migration-lights.webp` | https://wordpress.org/photos/photo/545693d18c/ |

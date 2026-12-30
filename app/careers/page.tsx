@@ -18,7 +18,7 @@ const card = "lift group relative isolate flex flex-col items-start gap-5 overfl
 const pill = "rounded-pill inline-flex items-center gap-2 bg-white px-3.5 py-1.5 text-[13px] font-bold";
 const heading = "m-0 text-[clamp(1.625rem,3vw,2.25rem)] leading-[1.08]";
 const body = "m-0 max-w-[48ch] text-[17px] text-navy-900/80";
-const cta = "rounded-pill mt-auto inline-flex min-h-13 items-center gap-2.5 bg-navy-900 px-6 font-extrabold text-on-navy group-hover:bg-navy-700";
+const cta = "rounded-pill mt-auto inline-flex min-h-13 items-center gap-2.5 bg-navy-900 px-6 py-2.5 font-extrabold text-on-navy group-hover:bg-navy-700";
 
 export const metadata: Metadata = {
   title: "Careers: SAP RE-FX, PS, FICO and Data Migration Jobs",
@@ -74,7 +74,7 @@ export default async function CareersPage() {
             <span className={`${pill} text-accent-700`}><span aria-hidden className="size-2 rounded-full bg-accent" />Career restart programme</span>
             <h2 className={heading}>Took a career break? Restart in software.</h2>
             <p className={body}>Structured SAP training from Texiri, mostly online, and a path to a job when you finish.</p>
-            <span className={cta}>Register for Shambhavi 108<ArrowRight aria-hidden className="size-4.5" /></span>
+            <span className={cta}>Register for Shambhavi 108<ArrowRight aria-hidden className="size-4.5 flex-none" /></span>
           </Link>
           {/* Styled like the community's own pages (/ai-community/), so it reads as a separate brand. */}
           <Link href="/ai-community/" data-track="cta_click" data-vertical="community" className={`${card} bg-com`}>

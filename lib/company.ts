@@ -1,12 +1,25 @@
 // Company, leadership and careers content. Move to the CMS once Sanity/Payload is chosen.
 
-/** `icon` is a key into the icon map in components/sections.tsx. The home proof bar (founder brief, Dec 2026). */
-export const credentials: { t: string; d?: string; icon: "experience" | "countries" | "clients" | "tools" }[] = [
-  { t: "17,000+ lease contracts", d: "In RE-FX solutions architected by our founder.", icon: "clients" },
-  { t: "Ex-SAP Labs founder", d: "22+ years in SAP.", icon: "experience" },
+/** `icon` is a key into the icon map in components/sections.tsx. The About page's proof bar (founder brief, Dec 2026). */
+export const credentials: { t: string; d?: string; icon: "projects" | "countries" | "clients" | "tools" }[] = [
+  { t: "100,000+ contracts", d: "Lease contracts managed in RE-FX solutions designed by our team.", icon: "clients" },
+  { t: "20,000+ WBS elements", d: "Project Systems data migrated, with zero data loss at cutover.", icon: "projects" },
   // Content decision X10: speed is an "up to" figure.
   { t: "Up to 10× faster", d: "RE-FX, PS and FI/CO data loads with 2Klicks.", icon: "tools" },
   { t: "Clients in the USA, Europe, Australia, the Middle East and Singapore", icon: "countries" },
+];
+
+/**
+ * Figures on the SAP data migration page. A figure flagged `placeholder` is a made-up sample: the page shows a SAMPLE badge on it
+ * until the real number is supplied (then delete the flag). The WBS figure is real, from the Australian utility case study.
+ * The 50M+ and 15+ samples match the migration card on the home hero (lib/hero-services.ts): change them together.
+ */
+export const migrationStats: { value: string; label: string; placeholder?: boolean }[] = [
+  { value: "20,000+", label: "WBS elements migrated for an Australian utility, with zero data loss at cutover" },
+  { value: "15+", label: "migration projects delivered", placeholder: true },
+  { value: "50M+", label: "records migrated", placeholder: true },
+  { value: "120 TB", label: "of data migrated", placeholder: true },
+  { value: "99.9%", label: "of records reconciled before cutover", placeholder: true },
 ];
 
 /** Where clients are (content decision D5). Used by the proof bar, About and the delivery map. */
@@ -43,7 +56,7 @@ export const leaders: Leader[] = [
     role: "Founder & CEO, RE-FX Practice Lead",
     image: "founder",
     bio: [
-      "Muttu has architected enterprise-scale SAP RE-FX solutions managing more than 17,000 lease contracts. He began his career at SAP Labs India and has more than 22 years of global SAP consulting and digital transformation experience across India, the USA, Europe, Australia and Singapore.",
+      "Muttu has architected enterprise-scale SAP RE-FX solutions managing more than 100,000 lease contracts. He began his career at SAP Labs India and has more than 22 years of global SAP consulting and digital transformation experience across India, the USA, Europe, Australia and Singapore.",
       "He has led global SAP transformation programmes. His expertise spans SAP RE-FX, IFRS 16, S/4HANA, lease accounting, ERP integration, custom SAP development, data migration and enterprise solution architecture.",
       "He founded Texiri in 2021 and leads the design of the 2Klicks tools. He is also a co-founder of 10 Gravity Partners and an advocate for sustainable development.",
     ],
@@ -62,8 +75,6 @@ export const leaders: Leader[] = [
     linkedin: "https://www.linkedin.com/in/santosh-s-angadi/",
   },
 ];
-
-export const founder = leaders[0];
 
 /** Content decision H2. The default inbox for job applications (the JOBS_NOTIFY_TO setting). The mailbox must exist before launch. */
 export const CAREERS_EMAIL = "careers@texiri.com";
