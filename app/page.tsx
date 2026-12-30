@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, ClipboardCheck, DatabaseZap, FileSearch, Landmark, Building2, Network, ScanSearch, Scale, type LucideIcon } from "lucide-react";
+import { ArrowRight, ClipboardCheck, DatabaseZap, Landmark, Building2, Network, Scale, type LucideIcon } from "lucide-react";
 import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
+import { DaysLeft } from "@/components/DaysLeft";
 import { CaseStudyCard, CTABand, TestimonialCard } from "@/components/sections";
 import { HeroCarousel } from "@/components/HeroCarousel";
 import { KlicksFlow, Track } from "@/components/visuals";
 import { caseBySlug, caseHref, caseTagLine } from "@/lib/case-studies";
 import { testimonials } from "@/lib/company";
+import { images } from "@/lib/images";
 import { heroServices } from "@/lib/hero-services";
 import { articles, INSIGHT_CATEGORIES } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -35,9 +37,9 @@ const migrationSteps = [
   { label: "Reconcile", icon: Scale, note: "Signed reconciliation every mock cycle." },
 ];
 
-const aiTiles: { t: string; d: string; icon: LucideIcon }[] = [
-  { t: "Lease documents in sync with RE-FX", d: "Compare lease documents with RE-FX on terms, payments and partners, and flag every mismatch, without line-by-line manual checking.", icon: FileSearch },
-  { t: "Migration validation", d: "Catch mapping and data errors before mock loads.", icon: ScanSearch },
+const aiTiles: { t: string; d: string; image: { src: string; alt: string } }[] = [
+  { t: "Lease documents in sync with RE-FX", d: "Compare lease documents with RE-FX on terms, payments and partners, and flag every mismatch, without line-by-line manual checking.", image: images.aiLeaseSync },
+  { t: "Migration validation", d: "Catch mapping and data errors before mock loads.", image: images.aiMigrationCheck },
 ];
 
 const cases = ["retail-usa", "utility-australia", "telecom-refx-2klicks"].map((s) => caseBySlug(s)!);
@@ -53,23 +55,24 @@ export default function HomePage() {
       </section>
 
       <Section labelledBy="mod-h">
-        <Kicker>SAP expertise</Kicker>
-        <H2 id="mod-h" className="max-w-[18ch]">Three modules. Deep, not wide.</H2>
-        <p className="mt-6 max-w-[60ch] text-lg text-muted">Most SAP partners cover everything. We go deep on the three modules where business rules, contracts and money meet, and where migrations most often slip.</p>
-        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-4 md:grid-cols-3">
-          {modules.map((m, i) => (
-            <Link key={m.href} href={m.href} className={`lift flex flex-col gap-3 border-t-4 bg-surface p-6 no-underline hover:bg-surface-strong hover:text-ink ${i === 0 ? "border-accent" : "border-ink"}`}>
-              <span className="flex items-center justify-between"><span className="text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span><m.icon aria-hidden className="size-6 text-accent-700" /></span>
+        <div className="grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
+          <div><Kicker>SAP expertise</Kicker><H2 id="mod-h" className="max-w-[18ch]">Three modules. Deep, not wide.</H2></div>
+          <p className="m-0 max-w-[60ch] text-lg text-muted">Most SAP partners cover everything. We go deep on the three modules where business rules, contracts and money meet, and where migrations most often slip.</p>
+        </div>
+        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 md:grid-cols-3">
+          {modules.map((m) => (
+            <Link key={m.href} href={m.href} className={"card lift flex flex-col gap-3 p-6 no-underline hover:text-ink"}>
+              <span className="mb-2 grid size-12 place-items-center rounded-control bg-accent-100"><m.icon aria-hidden className="size-6 text-accent-700" /></span>
               <h3 className="m-0 text-[22px]">{m.t}</h3>
               <p className="m-0 flex-1 text-[15px] text-muted">{m.d}</p>
-              <span className="text-[15px] font-extrabold">{m.link} →</span>
+              <span className="mt-1 flex items-center gap-2 text-[15px] font-extrabold">{m.link}<ArrowRight aria-hidden className="size-4.5 text-accent-700" /></span>
             </Link>
           ))}
         </div>
         <p className="mb-0 mt-6 text-[15px] text-muted">We also support the modules these connect to, such as PM and MM, when your programme needs it.</p>
       </Section>
 
-      <Section labelledBy="mig-h" tone="navy">
+      <Section labelledBy="mig-h" tone="navy" className="hero-glow sap-glow">
         <div className="grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
           <div>
             <Kicker onNavy>Migration</Kicker>
@@ -77,7 +80,10 @@ export default function HomePage() {
           </div>
           <div>
             <p className="m-0 max-w-[52ch] text-lg text-on-navy-muted">Data is the most common reason S/4HANA programmes slip. Our migration team works in Syniti ADM / ADMM and SAP BusinessObjects Data Services every day, across every module: business partners, materials, finance, procurement, assets, projects and leases.</p>
-            <span className="mt-5 inline-block border border-on-navy/40 px-3 py-1.5 text-[13px] font-bold">SAP ECC 6.0 mainstream maintenance ends 31 December 2027.</span>
+            <p className="card-navy mb-0 mt-6 inline-flex flex-wrap items-center gap-x-4 gap-y-1 px-5 py-4">
+              <strong className="text-3xl font-extrabold leading-none text-accent"><DaysLeft date="2027-12-31" fallback="31 Dec 2027" /></strong>
+              <span className="max-w-[34ch] text-balance text-[15px] font-semibold leading-snug">SAP ECC 6.0 mainstream maintenance ends 31 December 2027.</span>
+            </p>
           </div>
         </div>
         <div className="mt-[clamp(2.5rem,5vw,4rem)]"><Track label="Our migration approach: assess, move, reconcile" onNavy numbered items={migrationSteps} /></div>
@@ -109,12 +115,12 @@ export default function HomePage() {
             <p className="mt-6 max-w-[44ch] text-lg text-muted">We don&apos;t sell general AI. We apply it to the work our clients already pay us for.</p>
             <Link href="/ai/" data-track="cta_click" data-vertical="ai" className="mt-4 inline-flex min-h-11 items-center gap-2 font-extrabold no-underline">See AI for SAP<ArrowRight aria-hidden className="size-4.5" /></Link>
           </div>
-          <ul className="m-0 grid list-none gap-4 p-0 md:grid-cols-2">
+          <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2">
             {aiTiles.map((t) => (
-              <li key={t.t} className="surface-dark ai-grid flex flex-col gap-3 border-t-4 border-ai bg-navy-900 p-6 text-on-navy">
-                <t.icon aria-hidden className="size-7 text-ai" />
-                <h3 className="m-0 text-xl text-on-navy">{t.t}</h3>
-                <p className="m-0 text-[15px] text-on-navy-muted">{t.d}</p>
+              <li key={t.t} className="surface-dark flex flex-col gap-3 rounded-card bg-navy-900 p-4 pb-6 text-on-navy shadow-card">
+                <SiteImage {...t.image} sizes="(min-width: 1024px) 30vw, 100vw" className="mb-2" />
+                <h3 className="m-0 px-2 text-xl text-on-navy">{t.t}</h3>
+                <p className="m-0 px-2 text-[15px] text-on-navy-muted">{t.d}</p>
               </li>
             ))}
           </ul>
@@ -140,10 +146,10 @@ export default function HomePage() {
           </div>
           <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 md:grid-cols-3">
             {insights.map((a) => (
-              <Link key={a.href} href={a.href} className="flex flex-col gap-3 no-underline">
+              <Link key={a.href} href={a.href} className="card lift flex flex-col gap-3 p-3 pb-6 no-underline hover:text-ink">
                 <SiteImage {...a.image} alt="" sizes="(min-width: 768px) 33vw, 100vw" />
-                <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">{a.category}</span>
-                <h3 className="m-0 text-xl leading-tight">{a.title}</h3>
+                <span className="mt-1 px-3 text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">{a.category}</span>
+                <h3 className="m-0 px-3 text-xl leading-tight">{a.title}</h3>
               </Link>
             ))}
           </div>

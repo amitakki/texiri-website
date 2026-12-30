@@ -14,6 +14,20 @@ const sample = (x, y, fill = C.onNavyMuted) => text(x, y, "Sample data", fill, 4
 const navyBg = () => grad([[0, C.navy], [1, C.navy7]], "d");
 const out = {};
 
+// ── Home tile: a mapped record checked before the mock load ──
+const field = (y, name, value, ok) => text(100, y, name, C.muted, 40, 700) + text(100, y + 52, value, ok ? C.ink : "#9a4f00", 46, 800) + (ok ? tick(420, y + 14, 26, C.green) : warn(420, y + 14, 26));
+out["ai-use-migration-check"] = svg(1200, 675, navyBg(), g(
+  shadow(rr(60, 70, 420, 480, 16, C.white)),
+  field(140, "Company code", "1000", true), rect(80, 236, 380, 2, C.line),
+  field(290, "Cost centre", "CC-210", true), rect(80, 378, 380, 142, C.accent1), rect(80, 378, 10, 142, C.accent),
+  field(432, "Tax code", "Missing", false),
+  arrow(496, 310, 556, C.ai), spark(640, 310, 74), arrow(724, 310, 784, C.ai),
+  shadow(rr(800, 170, 340, 280, 16, C.white)),
+  text(840, 240, "Mock load", C.ink, 46, 800), bars(840, 280, [250, 210]),
+  text(840, 410, "1 to fix first", "#9a4f00", 42, 800),
+  text(60, 620, "Checked before loading", C.ai, 44, 800), sample(1140, 620),
+));
+
 // ── Use case: lease document checked against RE-FX ──
 out["ai-use-lease-sync"] = svg(1200, 675, navyBg(), g(
   shadow(rr(60, 90, 380, 440, 16, C.white)),

@@ -137,7 +137,7 @@ export default function EccArticlePage() {
         </>}>
         <ul aria-label="Where the data effort lands on each migration route" className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 lg:grid-cols-3">
           {routes.map((r) => (
-            <li key={r.t} className="flex flex-col gap-3 border-t-4 border-ink bg-surface p-6">
+            <li key={r.t} className="flex flex-col gap-3 card p-6">
               <h3 className="m-0 text-[22px]">{r.t}</h3>
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">{r.s}</span>
               <p className="m-0 text-[16px] text-muted">{r.d}</p>
@@ -156,7 +156,7 @@ export default function EccArticlePage() {
           <Figure caption="An example data-readiness scorecard (sample, not client data). An assessment produces one row per object, each with an owner and agreed sign-off rules.">
             <DataTable caption="Data readiness by object" head={["Object", "Finding", "Status"]} rows={scorecard} />
           </Figure>
-          <aside aria-label="Why the order matters" className="border-t-4 border-accent bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+          <aside aria-label="Why the order matters" className="card p-[clamp(1.25rem,3vw,2rem)]">
             <p className="m-0 text-xl font-semibold leading-[1.45]">The first four steps don&apos;t depend on the route you pick. The fifth gives you a realistic timeline for each route, which is exactly the evidence the route decision needs.</p>
           </aside>
         </div>

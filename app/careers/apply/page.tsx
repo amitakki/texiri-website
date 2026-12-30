@@ -22,7 +22,7 @@ export default function GeneralApplicationPage() {
           <p className="mb-0 mt-6 max-w-[60ch] text-lead text-muted">We&apos;re always glad to hear from RE-FX, PS, FICO and data migration specialists, ABAP developers and AI engineers. Tell us about yourself and we&apos;ll get in touch when a role opens that fits. You can also <Link href="/careers/#roles" className="font-bold text-ink">browse the open roles</Link>.</p>
         </div>
       </section>
-      <section id="apply" aria-labelledby="apply-h" className="scroll-mt-20 border-t-2 border-ink bg-surface py-section">
+      <section id="apply" aria-labelledby="apply-h" className="scroll-mt-20 border-t border-hairline bg-surface py-section">
         <div className="mx-auto max-w-[880px] px-[clamp(1.25rem,4vw,3rem)]">
           <Kicker>General application</Kicker>
           <H2 id="apply-h">Tell us about yourself</H2>

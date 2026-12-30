@@ -79,15 +79,15 @@ export default function MigrationPage() {
             </div>
           </div>
           <div className="hero-enter-late flex flex-col gap-6">
-            <div className="border-t-4 border-ink bg-surface p-8">
+            <div className="card p-8">
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">The business challenge</span>
               <p className="mb-0 mt-3 text-xl font-semibold leading-[1.45]">Data is one of the most common reasons S/4HANA timelines slip. Programmes are built late, mock loads fail on custom fields, and reconciliation drags into cutover.</p>
             </div>
-            <div className="border-2 border-ink p-6">
+            <div className="card p-6">
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How we move your data</span>
               <ol className="m-0 mt-4 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
                 {flow.map(({ t, d, icon: Icon }) => (
-                  <li key={t} className="flex flex-col gap-1.5 border-t-4 border-accent bg-surface p-3">
+                  <li key={t} className="flex flex-col gap-1.5 rounded-control bg-surface p-3">
                     <Icon aria-hidden className="size-6 text-accent-700" />
                     <strong className="text-[17px]">{t}</strong>
                     <span className="text-sm text-muted">{d}</span>
@@ -125,7 +125,7 @@ export default function MigrationPage() {
         <H2 id="plat-h" className="max-w-[20ch]">The migration platforms</H2>
         <ul className="m-0 mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-4 p-0 lg:grid-cols-2">
           {platforms.map((p) => (
-            <li key={p.t} className="flex flex-col gap-3 border-t-4 border-accent bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+            <li key={p.t} className="flex flex-col gap-3 card p-[clamp(1.25rem,3vw,2rem)]">
               <h3 className="m-0 text-[clamp(1.375rem,2.4vw,1.75rem)]">{p.t}</h3>
               <p className="m-0 text-[17px] text-muted">{p.d}</p>
             </li>
@@ -206,7 +206,7 @@ export default function MigrationPage() {
             <h2 id="proof-h" className="mb-4 mt-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Proof</h2>
             <TestimonialCard {...testimonials.utility} />
           </div>
-          <Link href="/case-studies/utility-australia/" className="flex flex-col gap-3 border-t-4 border-ink bg-surface p-8 no-underline" data-track="case_study_view">
+          <Link href="/case-studies/utility-australia/" className="flex flex-col gap-3 card p-8 no-underline" data-track="case_study_view">
             <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Case study · PS · FICO · Migration · Utilities · Australia</span>
             <h3 className="m-0 text-2xl">Project Systems and Finance data migrated to S/4HANA for a top Australian utility</h3>
             <p className="m-0 text-muted">20,000+ WBS elements migrated with SAP BODS and Syniti ADM, zero data loss at cutover, and operations running throughout.</p>

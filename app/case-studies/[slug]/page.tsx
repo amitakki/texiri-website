@@ -43,7 +43,7 @@ export default async function CaseStudyPage({ params }: Props) {
           <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[26ch] text-[clamp(2rem,4.4vw,3.5rem)] font-extrabold leading-[1.06] tracking-[-0.018em]">{c.headline}</h1>
           <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <p className="m-0 max-w-[52ch] text-lead text-muted">{c.summary}</p>
-            <div className="flex flex-wrap items-baseline gap-3 bg-surface p-5">
+            <div className="flex flex-wrap items-baseline gap-3 rounded-card bg-surface p-5">
               <span className="text-[48px] font-extrabold leading-none">{c.metric}</span>
               <span className="text-[15px] text-muted">{c.metricLabel}</span>
             </div>
@@ -53,7 +53,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
       <section aria-labelledby="snap-h" className="pb-[clamp(2.5rem,5vw,4rem)]">
         <div className="container-content">
-          <div className="border-t-4 border-ink bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+          <div className="card p-[clamp(1.25rem,3vw,2rem)]">
             <h2 id="snap-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Snapshot</h2>
             <dl className="m-0 mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {c.snapshot.map(([k, v]) => <div key={k} className="border-t border-rule py-3"><dt className="text-xs font-semibold uppercase tracking-[0.08em] text-muted">{k}</dt><dd className="m-0 mt-1 font-bold">{v}</dd></div>)}
@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: Props) {
         </div>
         {c.challengeAreas && (
           <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
-            {c.challengeAreas.map((a) => <li key={a.t} className="border-t-4 border-accent bg-surface p-5"><h3 className="m-0 text-[19px]">{a.t}</h3><p className="m-0 mt-2 text-[15px] text-muted">{a.d}</p></li>)}
+            {c.challengeAreas.map((a) => <li key={a.t} className="card p-5"><h3 className="m-0 text-[19px]">{a.t}</h3><p className="m-0 mt-2 text-[15px] text-muted">{a.d}</p></li>)}
           </ul>
         )}
       </Section>

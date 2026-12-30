@@ -120,7 +120,7 @@ export default function RefxArticlePage() {
         </>}>
         <ul aria-label="Where lease data drifts after go-live" className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
           {driftPoints.map((p, i) => (
-            <li key={p.t} className={`flex flex-col gap-3 border-t-4 p-6 ${i === 2 ? "border-accent bg-accent-100" : "border-ink bg-surface"}`}>
+            <li key={p.t} className={`flex flex-col gap-3 p-6 ${i === 2 ? "rounded-card border border-accent bg-accent-100" : "card"}`}>
               <span className="text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="m-0 text-[22px]">{p.t}</h3>
               <p className="m-0 flex-1 text-[16px] text-muted">{p.d}</p>
@@ -149,7 +149,7 @@ export default function RefxArticlePage() {
           <Figure caption="Six exception checks to run before every close, each with an owner. Most can be built from standard RE-FX reports or a simple query.">
             <DataTable caption="Monthly exception checks" head={["Check", "What it catches", "Owner"]} rows={checks} />
           </Figure>
-          <aside aria-label="Why 90 days" className="border-t-4 border-accent bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+          <aside aria-label="Why 90 days" className="card p-[clamp(1.25rem,3vw,2rem)]">
             <p className="m-0 text-xl font-semibold leading-[1.45]">Ninety days is our default look-ahead for option dates: long enough to get a decision from the business before notice is due. If your longest notice period is longer, use that.</p>
           </aside>
         </div>

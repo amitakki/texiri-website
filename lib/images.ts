@@ -21,6 +21,7 @@ export const images = {
   // AI for SAP page (scripts/illustrations-ai-page.mjs). Records and questions in them are sample data.
   aiLeaseSync: { src: art("ai-use-lease-sync"), alt: "Illustration with sample data: AI compares a lease with its RE-FX contract and flags two different end dates." },
   aiSupport: { src: art("ai-use-support"), alt: "Illustration with sample data: a user asks how to renew a lease and the assistant answers from process docs and past tickets." },
+  aiMigrationCheck: { src: art("ai-use-migration-check"), alt: "Illustration with sample data: AI checks a mapped record before the load, passes the company code and cost centre, and flags a missing tax code." },
   aiGovernance: { src: art("ai-governance"), alt: "Illustration: inside your environment the AI proposes, a person approves, then it is posted to SAP, and every answer is logged." },
   // Illustrations inside the ECC 2027 article (scripts/illustrations-ecc-article.mjs). Numbers in them are sample data.
   eccHero: { src: art("ecc-article-hero"), alt: "Illustration: business partner records from SAP ECC 6.0 checked against rules agreed with data owners. A duplicate and a record with no city are flagged before clean data moves into S/4HANA, with 31 December 2027 marked on a calendar." },

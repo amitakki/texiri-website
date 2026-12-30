@@ -16,7 +16,7 @@ const variants: Record<Variant, string> = {
 export function Button({ variant = "primary", arrow, className = "", children, ...props }:
   ComponentProps<typeof Link> & { variant?: Variant; arrow?: boolean }) {
   return (
-    <Link {...props} className={`inline-flex min-h-12 items-center justify-start gap-2.5 px-5 py-2.5 text-base font-extrabold no-underline md:min-h-13 ${variants[variant]} ${className}`}>
+    <Link {...props} className={`inline-flex min-h-12 items-center justify-start gap-2.5 rounded-control px-5 py-2.5 text-base font-extrabold no-underline md:min-h-13 ${variants[variant]} ${className}`}>
       {children}
       {arrow && <ArrowRight aria-hidden className="size-4.5 flex-none" />}
     </Link>
@@ -31,12 +31,12 @@ export function Kicker({ children, onNavy, vertical = "sap" }: { children: React
 
 /** Proof placeholder — every unverified claim carries one until Texiri confirms it. */
 export function Placeholder({ children = "TO VERIFY" }: { children?: ReactNode }) {
-  return <span className="inline-flex border border-dashed border-accent-700 bg-accent-100 px-2 py-0.5 text-[11px] font-bold tracking-[0.06em] text-accent-800">{children}</span>;
+  return <span className="inline-flex rounded-chip border border-dashed border-accent-700 bg-accent-100 px-2 py-0.5 text-[11px] font-bold tracking-[0.06em] text-accent-800">{children}</span>;
 }
 
 export function PilotLabel() {
   return (
-    <span className="inline-flex items-center gap-1.5 bg-navy-900 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-on-navy">
+    <span className="inline-flex items-center gap-1.5 rounded-chip bg-navy-900 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.06em] text-on-navy">
       <span className="size-2 bg-accent" aria-hidden /> Pilot · in development
     </span>
   );
@@ -64,7 +64,7 @@ export function H2({ id, children, className = "" }: { id: string; children: Rea
 export function SiteImage({ src, alt, ratio = "aspect-video", placeholder, priority, sizes = "(min-width: 1024px) 50vw, 100vw", className = "", imgClassName = "" }:
   { src: string; alt: string; ratio?: string; placeholder?: boolean; priority?: boolean; sizes?: string; className?: string; imgClassName?: string }) {
   return (
-    <div className={`img-zoom @container relative overflow-hidden bg-surface ${ratio} ${className}`}>
+    <div className={`img-zoom @container relative overflow-hidden rounded-card bg-surface ${ratio} ${className}`}>
       <Image src={src} alt={alt} fill sizes={sizes} priority={priority} unoptimized={src.endsWith(".svg")} className={`object-cover ${imgClassName}`} />
       {/* Shorter badge on small tiles so it never wraps over the picture */}
       {placeholder && <span className="absolute bottom-2 left-2 whitespace-nowrap @sm:bottom-3 @sm:left-3"><Placeholder><span className="@max-[14rem]:hidden">PLACEHOLDER IMAGE</span><span className="hidden @max-[14rem]:inline">PLACEHOLDER</span></Placeholder></span>}

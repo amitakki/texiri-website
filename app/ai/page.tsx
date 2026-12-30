@@ -35,10 +35,10 @@ const checks: { field: string; lease: string; refx: string; source: string; ok: 
 
 function LeaseSyncTrace() {
   return (
-    <figure aria-labelledby="sync-cap" className="hero-enter-late m-0 border-2 border-ai/50 bg-navy-800/85 shadow-[0_0_90px_-30px_var(--color-ai)]">
-      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ai/25 px-5 py-4">
+    <figure aria-labelledby="sync-cap" className="hero-enter-late m-0 rounded-card border border-ai/50 bg-navy-800/85 shadow-[0_0_90px_-30px_var(--color-ai)]">
+      <figcaption className="flex flex-wrap items-center justify-between gap-3 border-b border-ai/25 px-5 py-4">
         <span id="sync-cap"><Label className="text-on-navy-muted">Lease document vs RE-FX</Label><strong className="text-lg">One contract, checked</strong></span>
-        <span className="border border-on-navy/40 px-2.5 py-1 text-xs font-bold text-on-navy-muted">Illustrative</span>
+        <span className="rounded-chip border border-on-navy/40 px-2.5 py-1 text-xs font-bold text-on-navy-muted">Illustrative</span>
       </figcaption>
       <ul className="m-0 list-none px-5 py-2">
         {checks.map((c) => (
@@ -55,7 +55,7 @@ function LeaseSyncTrace() {
           </li>
         ))}
       </ul>
-      <div className="mx-5 mb-5 flex items-center gap-3 bg-ai px-4 py-3 font-extrabold text-navy-900"><FileText aria-hidden className="size-5" />2 mismatches flagged, corrections ready for 2Klicks</div>
+      <div className="mx-5 mb-5 flex items-center gap-3 rounded-control bg-ai px-4 py-3 font-extrabold text-navy-900"><FileText aria-hidden className="size-5" />2 mismatches flagged, corrections ready for 2Klicks</div>
     </figure>
   );
 }
@@ -95,7 +95,7 @@ const governance: [LucideIcon, string][] = [
 export default function AiForSapPage() {
   return (
     <>
-      <section aria-labelledby="hero-h" className="surface-dark ai-hero-bg bg-navy-900 text-on-navy">
+      <section aria-labelledby="hero-h" className="surface-dark hero-glow bg-navy-900 text-on-navy">
         <Breadcrumbs tone="navy" items={[{ label: "Home", href: "/" }, { label: "AI for SAP", href: "/ai/" }]} />
         <div className="container-content grid items-center gap-[clamp(2.5rem,5vw,5rem)] pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-[1.05fr_1fr]">
           <div className="hero-enter">
@@ -123,11 +123,11 @@ export default function AiForSapPage() {
         <H2 id="uc-h" className="text-on-navy">Use cases</H2>
         <ul className="m-0 mt-[clamp(2.5rem,5vw,3.5rem)] grid list-none gap-4 p-0 lg:grid-cols-2">
           {useCases.map((u) => (
-            <li key={u.name} className="flex flex-col border-t-4 border-ai bg-navy-800 p-[clamp(1.25rem,3vw,2rem)]">
+            <li key={u.name} className="flex flex-col card-navy p-[clamp(1.25rem,3vw,2rem)]">
               <SiteImage {...u.image} className="mb-5 w-full sm:w-3/4" />
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <Label className="text-ai">{u.module}</Label>
-                <span className="inline-flex items-center gap-1.5 bg-ai px-2.5 py-1 text-xs font-extrabold text-navy-900"><Check aria-hidden className="size-3.5" />{u.status}</span>
+                <span className="inline-flex items-center gap-1.5 rounded-chip bg-ai px-2.5 py-1 text-xs font-extrabold text-navy-900"><Check aria-hidden className="size-3.5" />{u.status}</span>
               </div>
               <h3 className="m-0 mt-3 text-[clamp(1.375rem,2.4vw,1.75rem)] text-on-navy">{u.name}</h3>
               <p className="m-0 mt-3 text-[15px] text-on-navy-muted">{u.problem}</p>
@@ -144,8 +144,8 @@ export default function AiForSapPage() {
         <AiKicker light>Workshop, then pilot</AiKicker>
         <H2 id="eng-h">How we engage</H2>
         {/* One split panel, not two cards, as on the previous AI page. */}
-        <div className="relative mt-[clamp(2.5rem,5vw,3.5rem)] grid border-2 border-ink bg-surface lg:grid-cols-2">
-          <span aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden size-12 -translate-x-1/2 -translate-y-1/2 place-items-center border-2 border-ink bg-ground font-extrabold lg:grid">then</span>
+        <div className="relative mt-[clamp(2.5rem,5vw,3.5rem)] card grid lg:grid-cols-2">
+          <span aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-hairline bg-ground shadow-card font-extrabold lg:grid">then</span>
           {routes.map((r, i) => (
             <article key={r.t} aria-labelledby={`${r.track}-h`} className={`flex flex-col p-[clamp(1.5rem,3.5vw,2.75rem)] ${i ? "border-t-2 border-ink lg:border-l-2 lg:border-t-0" : ""}`}>
               <Label className="text-ai-ink">{r.when}</Label>
@@ -180,7 +180,7 @@ export default function AiForSapPage() {
         </div>
       </Section>
 
-      <CTABand vertical="ai" onNavy title="Start with one day on your RE-FX, PS and FICO processes." note="An AI lead reads every enquiry and replies personally." primary={workshop} secondary={expert} />
+      <CTABand vertical="ai" title="Start with one day on your RE-FX, PS and FICO processes." note="An AI lead reads every enquiry and replies personally." primary={workshop} secondary={expert} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }} />
     </>
   );

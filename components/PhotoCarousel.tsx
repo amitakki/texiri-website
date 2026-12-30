@@ -33,7 +33,7 @@ export function PhotoCarousel({ photos, label, ratio, sizes, className = "" }: P
     el.scrollTo({ left: next * el.clientWidth, behavior: smooth ? "smooth" : "auto" });
     setIndex(next);
   };
-  const arrow = "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center border-2 border-ink bg-ground/90 text-ink hover:bg-ground disabled:hidden";
+  const arrow = "absolute top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full border border-hairline bg-ground/90 shadow-card text-ink hover:bg-ground disabled:hidden";
 
   return (
     <div role="region" aria-roledescription="carousel" aria-label={label} className={`relative ${className}`}>
@@ -60,7 +60,7 @@ export function PhotoCarousel({ photos, label, ratio, sizes, className = "" }: P
       <button type="button" className={`${arrow} right-2`} onClick={() => go(index + 1)} disabled={index === n - 1} aria-label={`Next photo: ${label}`}>
         <ChevronRight aria-hidden className="size-5" />
       </button>
-      <span aria-hidden className="absolute right-2 top-2 bg-navy-900 px-2 py-0.5 text-xs font-bold text-on-navy">{index + 1} / {n}</span>
+      <span aria-hidden className="absolute right-3 top-3 rounded-chip bg-navy-900 px-2 py-0.5 text-xs font-bold text-on-navy">{index + 1} / {n}</span>
       <span aria-live="polite" className="sr-only">Photo {index + 1} of {n}</span>
     </div>
   );

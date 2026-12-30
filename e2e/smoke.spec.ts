@@ -119,7 +119,7 @@ test("mobile menu opens with focus inside and closes on Escape", async ({ page, 
 test("AI for SAP breadcrumbs are readable on the navy hero", async ({ page }) => {
   await page.goto("/ai/");
   const current = page.getByRole("navigation", { name: "Breadcrumb" }).locator('[aria-current="page"]');
-  await expect(current).toHaveCSS("color", "rgb(245, 244, 241)");
+  await expect(current).toHaveCSS("color", "rgb(248, 250, 252)");
 });
 
 test("enquiry form shows errors and keeps what was typed", async ({ page }) => {
@@ -197,6 +197,24 @@ test("home hero has a card with stats for each service", async ({ page }) => {
   await expect(carousel.locator('[aria-roledescription="slide"][inert]')).toHaveCount(3);
   await expect(card.getByRole("heading", { name: "SAP Data Migration Expertise" })).toBeVisible();
   await expect(card).toContainText("SAP BODS | Syniti ADM | Syniti ADMM | SAP Migration Cockpit");
+});
+
+test("each home hero card has a panel marked as illustrative, shown on wide screens only", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const slides = page.getByRole("region", { name: "Our SAP services" }).locator('[aria-roledescription="slide"]');
+  await expect(slides).toHaveCount(4);
+  for (const slide of await slides.all()) await expect(slide.locator("figcaption")).toContainText("Illustrative");
+  await expect(slides.first().locator("figure")).toBeVisible({ visible: !isMobile });
+});
+
+test("the home page counts down to the end of ECC mainstream maintenance", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-12-01T12:00:00Z"));
+  await page.goto("/");
+  await expect(page.getByText("30 days left")).toBeVisible();
+  await page.clock.setFixedTime(new Date("2028-01-02T12:00:00Z"));
+  await page.reload();
+  await expect(page.getByText("31 Dec 2027", { exact: true })).toBeVisible();
+  await expect(page.getByText(/days? left/)).toHaveCount(0);
 });
 
 test("the founder is mentioned only in About leadership", async ({ page }) => {

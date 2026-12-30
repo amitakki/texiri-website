@@ -10,7 +10,7 @@ import { LOCATIONS, type LocationId } from "@/lib/roles/schema";
 import { Honeypot } from "./Honeypot";
 import { Turnstile } from "./Turnstile";
 
-const input = "min-h-12 w-full border border-rule bg-surface px-3 text-base text-ink hover:border-ink/45 focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
+const input = "min-h-12 w-full rounded-control border border-ink/50 bg-ground px-3 text-base text-ink hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
 const err = "mt-1 block min-h-[18px] text-[13px] font-semibold text-accent-800";
 const label = "mb-1.5 block text-sm font-semibold";
 const hint = "mt-1 block text-[13px] text-muted";
@@ -28,13 +28,13 @@ export function JobApplicationForm({ role }: { role: { id: string; title: string
 
   if (state?.ok) {
     return (
-      <div role="status" className="mt-8 flex flex-col gap-4 border-t-4 border-accent bg-ground p-8">
+      <div role="status" className="mt-8 flex flex-col gap-4 card p-8">
         <span className="grid size-14 place-items-center rounded-full bg-accent"><Check aria-hidden className="size-7" /></span>
         <h3 className="m-0 text-3xl">Thank you, {state.firstName}.</h3>
         <p className="m-0 max-w-[56ch] text-muted">
           Your application{state.role ? <> for <strong className="text-ink">{state.role}</strong></> : null} and CV are with our team. {state.ackSent ? <>We&apos;ve sent a confirmation to {state.email}. </> : null}We&apos;ll get back to you if your profile matches what we&apos;re looking for.
         </p>
-        <Link href="/careers/#roles" className="inline-flex min-h-12 items-center self-start bg-accent px-5 font-extrabold text-ink no-underline hover:bg-accent-600">See all open roles</Link>
+        <Link href="/careers/#roles" className="inline-flex min-h-12 items-center rounded-control self-start bg-accent px-5 font-extrabold text-ink no-underline hover:bg-accent-600">See all open roles</Link>
       </div>
     );
   }
@@ -72,7 +72,7 @@ export function JobApplicationForm({ role }: { role: { id: string; title: string
         <legend className="mb-2 p-0 text-sm font-semibold">Where can you work from? *</legend>
         <div className="flex flex-wrap gap-2">
           {places.map((l, i) => (
-            <label key={l.id} className="flex min-h-12 cursor-pointer items-center gap-2.5 border-2 border-hairline bg-surface px-4 text-[15px] font-semibold has-[:checked]:border-ink">
+            <label key={l.id} className="flex min-h-12 cursor-pointer items-center gap-2.5 rounded-control border border-ink/50 bg-ground px-4 text-[15px] font-semibold has-[:checked]:border-ink">
               <input id={i === 0 ? "job-workLocations" : undefined} type="checkbox" name="workLocations" value={l.id} defaultChecked={places.length === 1} className="m-0 size-4.5 accent-accent-700" />{l.label}
             </label>
           ))}
@@ -91,7 +91,7 @@ export function JobApplicationForm({ role }: { role: { id: string; title: string
 
       <div className="sm:col-span-2">
         <label htmlFor="job-cv" className={label}>Your CV *</label>
-        <input {...a("cv", true)} type="file" accept={CV_ACCEPT} className="block w-full border border-dashed border-rule bg-surface p-3 text-[15px] file:mr-4 file:min-h-11 file:cursor-pointer file:border-2 file:border-ink file:bg-ground file:px-4 file:font-bold" />
+        <input {...a("cv", true)} type="file" accept={CV_ACCEPT} className="block w-full rounded-control border border-dashed border-ink/50 bg-ground p-3 text-[15px] file:mr-4 file:min-h-11 file:cursor-pointer file:rounded-control file:border file:border-ink file:bg-ground file:px-4 file:font-bold" />
         <span id="job-cv-hint" className={hint}>PDF or Word (.pdf, .doc, .docx), up to 4 MB.</span>
         <span id="job-cv-error" className={err}>{errors.cv}</span>
       </div>
@@ -107,7 +107,7 @@ export function JobApplicationForm({ role }: { role: { id: string; title: string
       <Turnstile resetKey={state} className="sm:col-span-2" />
       {state && !state.ok && state.message && <p role="alert" className="m-0 font-semibold text-accent-800 sm:col-span-2">{state.message}</p>}
       <div className="sm:col-span-2">
-        <button type="submit" disabled={pending} className="inline-flex min-h-13 items-center gap-2.5 bg-accent px-5 font-extrabold text-ink hover:bg-accent-600 disabled:opacity-45">
+        <button type="submit" disabled={pending} className="inline-flex min-h-13 items-center rounded-control gap-2.5 bg-accent px-5 font-extrabold text-ink hover:bg-accent-600 disabled:opacity-45">
           {pending ? "Sending…" : "Send application"}<ArrowRight aria-hidden className="size-4.5" />
         </button>
       </div>

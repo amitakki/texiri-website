@@ -70,7 +70,7 @@ export default function TwoKlicksPage() {
         <div className="container-content">
           <div className="hero-enter grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <div>
-              <div className="mb-6 flex items-center gap-2.5"><span className="bg-navy-900 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-on-navy">2Klicks by Texiri</span><span className="text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">SAP RE-FX · PS · FI/CO</span></div>
+              <div className="mb-6 flex items-center gap-2.5"><span className="rounded-chip bg-navy-900 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-on-navy">2Klicks by Texiri</span><span className="text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">SAP RE-FX · PS · FI/CO</span></div>
               <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[16ch] text-display">RE-FX, PS and FI/CO mass data, in two clicks.</h1>
             </div>
             <div>
@@ -95,7 +95,7 @@ export default function TwoKlicksPage() {
         <NumberedGrid onNavy items={klicksSteps.map((st) => ({ title: st.t, body: st.d, icon: st.icon }))} />
         <div className="mt-[clamp(2rem,4vw,3rem)] grid gap-6 border-t border-on-navy/20 pt-6 md:grid-cols-2">
           <div><span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">Compatible with</span><p className="m-0 mt-1.5 text-xl font-extrabold">SAP ECC &amp; S/4HANA</p></div>
-          <div><span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">Use it for</span><ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">{uses.map((u) => <li key={u} className="border border-on-navy/40 px-3 py-1.5 text-[15px] font-bold">{u}</li>)}</ul></div>
+          <div><span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">Use it for</span><ul className="m-0 mt-2 flex list-none flex-wrap gap-2 p-0">{uses.map((u) => <li key={u} className="rounded-chip border border-on-navy/40 px-3 py-1.5 text-[15px] font-bold">{u}</li>)}</ul></div>
         </div>
       </Section>
 
@@ -195,7 +195,7 @@ export default function TwoKlicksPage() {
             <p className="mb-0 mt-6 text-lg text-on-navy-muted">Clients in the US, Europe and Australia.</p>
           </div>
           <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3">
-            {industries.map((i) => <li key={i} className="border-t-2 border-accent bg-navy-800 p-4 text-[17px] font-bold max-[22.5rem]:px-3 max-[22.5rem]:text-[15px]">{i}</li>)}
+            {industries.map((i) => <li key={i} className="card-navy p-4 text-[17px] font-bold max-[22.5rem]:px-3 max-[22.5rem]:text-[15px]">{i}</li>)}
           </ul>
         </div>
       </Section>
@@ -220,7 +220,7 @@ export default function TwoKlicksPage() {
             <H2 id="demo-h" className="max-w-[14ch]">See 2Klicks on your own objects</H2>
             <p className="mt-6 max-w-[42ch] text-[17px] text-muted">A live session with a 2Klicks specialist. Bring your object list and we&apos;ll walk through a load end to end.</p>
           </div>
-          <div className="border-t-4 border-accent bg-ground p-[clamp(1.25rem,3vw,2.5rem)]"><EnquiryForm defaultType="2Klicks demo" headingId="demo-h" /></div>
+          <div className="card p-[clamp(1.25rem,3vw,2.5rem)]"><EnquiryForm defaultType="2Klicks demo" headingId="demo-h" /></div>
         </div>
       </Section>
 

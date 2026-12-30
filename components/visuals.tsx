@@ -24,7 +24,7 @@ const trackRow = {
 } as const;
 
 /**
- * A timeline / process track: square nodes joined by a line, vertical on phones and horizontal from `rowFrom`.
+ * A timeline / process track: round nodes joined by a line, vertical on phones and horizontal from `rowFrom`.
  * Used for the ECC maintenance dates, the migration approach, the AI engagement model and the hiring steps.
  */
 export function Track({ items, rowFrom = "md", tone = "accent", onNavy, numbered, label }:
@@ -43,14 +43,14 @@ export function Track({ items, rowFrom = "md", tone = "accent", onNavy, numbered
         const lineTone = it.dashed ? `border-dashed ${muted}` : edge;
         return (
           <li key={it.label} className={`relative pb-9 pl-10 last:pb-0 ${r.li}`}>
-            <span aria-hidden className={`absolute left-0 top-1 size-[18px] ${r.node} ${nodeStyle}`} />
+            <span aria-hidden className={`absolute left-0 top-1 size-[18px] rounded-full ${r.node} ${nodeStyle}`} />
             {i < items.length - 1 && <span aria-hidden className={`absolute bottom-[-4px] left-[8px] top-6 border-l-2 ${r.line} ${lineTone}`} />}
             {numbered && <div className={`mb-1 text-sm font-extrabold ${numTone}`}>{String(i + 1).padStart(2, "0")}</div>}
             <div className="flex items-start gap-2.5">
               {Icon && <Icon aria-hidden className={`mt-[0.2em] size-5 shrink-0 ${numTone}`} />}
               <strong className="text-[clamp(1.125rem,2vw,1.5rem)] font-extrabold leading-tight">{it.label}</strong>
             </div>
-            {it.badge && <span className={`mt-2 inline-flex items-center gap-1.5 border px-2 py-0.5 text-xs font-bold ${onNavy ? "border-on-navy/40" : "border-ink/40"}`}><Repeat aria-hidden className="size-3.5" />{it.badge}</span>}
+            {it.badge && <span className={`mt-2 inline-flex items-center gap-1.5 rounded-chip border px-2 py-0.5 text-xs font-bold ${onNavy ? "border-on-navy/40" : "border-ink/40"}`}><Repeat aria-hidden className="size-3.5" />{it.badge}</span>}
             {it.note && <div className={`mt-2 text-[15px] ${onNavy ? "text-on-navy-muted" : "text-muted"}`}>{it.note}</div>}
           </li>
         );
@@ -61,7 +61,7 @@ export function Track({ items, rowFrom = "md", tone = "accent", onNavy, numbered
 
 /** ECC and PI/PO maintenance dates as a track. Sits on a navy section. */
 export function EccTimeline() {
-  const tag = "border border-on-navy/40 px-2 py-0.5 text-xs font-bold";
+  const tag = "rounded-chip border border-on-navy/40 px-2 py-0.5 text-xs font-bold";
   return (
     <Track
       label="SAP ECC and PI/PO maintenance timeline"
@@ -105,16 +105,16 @@ export function KlicksTimeline() {
 export function KlicksFlow({ onNavy }: { onNavy?: boolean }) {
   const steps = klicksSteps;
   return (
-    <ol aria-label="How 2Klicks works" className="m-0 grid list-none gap-3 p-0 sm:grid-cols-3">
+    <ol aria-label="How 2Klicks works" className="m-0 grid list-none gap-4 p-0 sm:grid-cols-3 sm:gap-6">
       {steps.map((s, i) => (
-        <li key={s.t} className={`relative flex flex-col gap-3 border-t-2 p-4 pb-5 ${onNavy ? "border-accent bg-navy-800" : "border-ink bg-surface"}`}>
+        <li key={s.t} className={`relative flex flex-col gap-3 p-5 ${onNavy ? "card-navy" : "card"}`}>
           <div className="flex items-center justify-between">
-            <span className="grid size-11 place-items-center bg-accent text-navy-900"><s.icon aria-hidden className="size-5.5" /></span>
+            <span className="grid size-11 place-items-center rounded-control bg-accent text-navy-900"><s.icon aria-hidden className="size-5.5" /></span>
             <span className={`text-sm font-extrabold ${onNavy ? "text-accent" : "text-accent-700"}`}>STEP {i + 1}</span>
           </div>
           <strong className="text-lg">{s.t}</strong>
           <span className={`text-[15px] ${onNavy ? "text-on-navy-muted" : "text-muted"}`}>{s.d}</span>
-          {i < steps.length - 1 && <ArrowRight aria-hidden className="absolute -right-[11px] top-1/2 z-10 hidden size-5 -translate-y-1/2 bg-accent p-0.5 text-navy-900 sm:block" />}
+          {i < steps.length - 1 && <ArrowRight aria-hidden className="absolute -right-[27px] top-1/2 z-10 hidden size-7 -translate-y-1/2 rounded-full bg-accent p-1.5 text-navy-900 sm:block" />}
         </li>
       ))}
     </ol>
@@ -126,8 +126,8 @@ export function DeliveryNetwork({ offices, countries }: { offices: { name: strin
   return (
     <figure aria-label={`Delivered from ${offices.map((o) => o.name).join(" and ")} to clients in ${countries.join(", ")}`} className="m-0 grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_56px_minmax(0,1.4fr)]">
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
-        {offices.map((o, i) => (
-          <li key={o.name} className={`flex items-center gap-3 border-t-4 bg-ground p-4 ${i === 0 ? "border-accent" : "border-ink"}`}>
+        {offices.map((o) => (
+          <li key={o.name} className="card flex items-center gap-3 p-4">
             <MapPin aria-hidden className="size-6 flex-none text-accent-700" />
             <span><strong className="block text-lg">{o.name}</strong><span className="text-sm text-muted">{o.label}</span></span>
           </li>
@@ -137,7 +137,7 @@ export function DeliveryNetwork({ offices, countries }: { offices: { name: strin
       <div>
         <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Clients in</span>
         <ul className="m-0 mt-3 flex list-none flex-wrap gap-2 p-0">
-          {countries.map((c) => <li key={c} className="flex items-center gap-2 border-2 border-ink bg-ground px-3.5 py-2 text-[15px] font-bold"><Globe aria-hidden className="size-4 text-accent-700" />{c}</li>)}
+          {countries.map((c) => <li key={c} className="flex items-center gap-2 rounded-pill border border-ink/30 bg-ground px-3.5 py-2 text-[15px] font-bold"><Globe aria-hidden className="size-4 text-accent-700" />{c}</li>)}
         </ul>
       </div>
     </figure>
@@ -151,7 +151,7 @@ export function ResultBars({ before, after, unit }: { before: number; after: num
   return (
     <div role="img" aria-label={`Before: ${before} ${unit}. After: ${after} ${unit}.`} className="mt-3 flex flex-col gap-1.5 text-xs font-bold">
       {rows.map(([l, v, c]) => (
-        <div key={l} className="grid grid-cols-[48px_1fr_auto] items-center gap-2"><span>{l}</span><span className="h-3 bg-ink/10"><span className={`block h-3 ${c}`} style={{ width: `${(v / max) * 100}%` }} /></span><span>{v} {unit}</span></div>
+        <div key={l} className="grid grid-cols-[48px_1fr_auto] items-center gap-2"><span>{l}</span><span className="h-3 rounded-full bg-ink/10"><span className={`block h-3 rounded-full ${c}`} style={{ width: `${(v / max) * 100}%` }} /></span><span>{v} {unit}</span></div>
       ))}
     </div>
   );

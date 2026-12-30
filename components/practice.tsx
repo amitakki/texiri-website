@@ -14,7 +14,7 @@ import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
 /** "Who it's for": one line naming the buyer. */
 export function WhoFor({ children }: { children: ReactNode }) {
   return (
-    <section aria-labelledby="who-h" className="border-y-2 border-rule">
+    <section aria-labelledby="who-h" className="border-y border-hairline">
       <div className="container-content grid gap-x-8 gap-y-2 py-[clamp(1.75rem,3.5vw,2.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:items-baseline">
         <h2 id="who-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Who it&apos;s for</h2>
         <p className="m-0 max-w-[64ch] text-lg font-semibold leading-[1.45]">{children}</p>
@@ -31,8 +31,8 @@ export function ProblemCards({ items, kicker }: { items: { t: string; d: string 
       <H2 id="prob-h" className="max-w-[22ch]">The problems we solve</H2>
       <ul className="m-0 mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
         {items.map((p) => (
-          <li key={p.t} className="flex flex-col gap-3 border-t-4 border-accent bg-surface p-6">
-            <TriangleAlert aria-hidden className="size-6 text-accent-700" />
+          <li key={p.t} className="card flex flex-col gap-3 p-6">
+            <span className="grid size-11 place-items-center rounded-control bg-accent-100"><TriangleAlert aria-hidden className="size-6 text-accent-700" /></span>
             <h3 className="m-0 text-[19px] leading-snug">{p.t}</h3>
             <p className="m-0 text-[15px] text-muted">{p.d}</p>
           </li>
@@ -74,7 +74,7 @@ export function ServiceTable({ rows, title = "What we do", kicker, lead, id = "d
 export function FeaturedOffer({ id = "offer", title, facts = [], get, cta, note }:
   { id?: string; title: string; facts?: [string, string][]; get: string[]; cta: { label: string; href: string }; note?: string }) {
   return (
-    <Section id={id} labelledBy={`${id}-h`} tone="navy" className="scroll-mt-20">
+    <Section id={id} labelledBy={`${id}-h`} tone="navy" className="hero-glow sap-glow scroll-mt-20">
       <div className="grid gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
         <div>
           <Kicker onNavy>Featured offer</Kicker>
@@ -87,7 +87,7 @@ export function FeaturedOffer({ id = "offer", title, facts = [], get, cta, note 
           {note && <p className="mb-0 mt-6 max-w-[44ch] text-on-navy-muted">{note}</p>}
           <div className="mt-8"><Button href={cta.href} arrow data-track="cta_click">{cta.label}</Button></div>
         </div>
-        <div className="border-t-4 border-accent bg-navy-800 p-[clamp(1.25rem,3vw,2rem)]">
+        <div className="card-navy p-[clamp(1.25rem,3vw,2rem)]">
           <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">You get</span>
           <ul className="m-0 mt-3 flex list-none flex-col p-0">
             {get.map((g) => <li key={g} className="grid grid-cols-[26px_1fr] gap-2 border-t border-on-navy/20 py-3 text-[17px] font-semibold first:border-t-0"><Check aria-hidden className="mt-0.5 size-5 text-accent" />{g}</li>)}

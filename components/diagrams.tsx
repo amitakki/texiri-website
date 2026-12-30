@@ -19,7 +19,7 @@ export const sapModules: { id: ModuleId; t: string; chips: string[]; href: strin
  */
 export function ModulePanel({ active, caption = "Three modules, one specialist" }: { active?: ModuleId; caption?: string }) {
   return (
-    <figure aria-labelledby="mod-panel-cap" className="m-0 bg-navy-900 p-[clamp(1.25rem,3vw,2.25rem)] text-on-navy">
+    <figure aria-labelledby="mod-panel-cap" className="hero-glow sap-glow m-0 rounded-card bg-navy-900 p-[clamp(1.25rem,3vw,2.25rem)] text-on-navy">
       <figcaption id="mod-panel-cap" className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-on-navy-muted">{caption}</figcaption>
       <ul className="hero-stagger m-0 flex list-none flex-col gap-2 p-0">
         {sapModules.map((m) => {
@@ -29,13 +29,13 @@ export function ModulePanel({ active, caption = "Three modules, one specialist" 
               <span className="min-w-0">
                 <strong className="block text-lg leading-snug">{m.t}</strong>
                 <span className="mt-2 flex flex-wrap gap-1.5 text-[13px]">
-                  {m.chips.map((c) => <span key={c} className={`border px-2.5 py-1 ${on ? "border-navy-900/40" : "border-on-navy/35"}`}>{c}</span>)}
+                  {m.chips.map((c) => <span key={c} className={`rounded-chip border px-2.5 py-1 ${on ? "border-navy-900/40" : "border-on-navy/35"}`}>{c}</span>)}
                 </span>
               </span>
               <ArrowRight aria-hidden className={`size-5 flex-none ${on ? "text-navy-900" : "text-accent"}`} />
             </>
           );
-          const cls = `flex items-center justify-between gap-4 border-t-4 p-4 no-underline ${on ? "border-navy-900 bg-accent text-navy-900 hover:text-navy-900" : "border-accent bg-navy-800 text-on-navy hover:text-accent"}`;
+          const cls = `flex items-center justify-between gap-4 rounded-control border p-4 no-underline ${on ? "border-accent bg-accent text-navy-900 hover:text-navy-900" : "border-on-navy/15 bg-navy-800 text-on-navy hover:text-accent"}`;
           return (
             <li key={m.id}>
               {/* A page that is not ready yet is shown as plain text, not a link. */}
@@ -44,7 +44,7 @@ export function ModulePanel({ active, caption = "Three modules, one specialist" 
           );
         })}
       </ul>
-      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 border-2 border-on-navy p-4">
+      <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-control border border-on-navy/60 p-4">
         <strong className="text-[15px]">Migration built in</strong>
         <span className="text-[13px] text-on-navy-muted">Syniti ADM · SAP BODS · 2Klicks</span>
       </div>

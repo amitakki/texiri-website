@@ -50,7 +50,7 @@ export default async function ContactPage() {
             <Suspense fallback={<EnquiryForm headingId="form-h" />}><ContactEnquiryForm headingId="form-h" /></Suspense>
           </div>
           <aside aria-label="Contact details" className="flex flex-col gap-8 py-[clamp(2rem,4vw,3.5rem)]">
-            <div className="surface-dark flex flex-col gap-3 border-t-4 border-accent bg-navy-900 p-6 text-on-navy max-lg:hidden">
+            <div className="surface-dark flex flex-col gap-3 rounded-card bg-navy-900 p-6 text-on-navy max-lg:hidden">
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent">Direct</span>
               <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="flex min-h-11 items-center gap-2.5 text-[22px] font-extrabold text-on-navy no-underline hover:text-accent"><Phone aria-hidden className="size-5" />{contact.phoneDisplay}</a>
               <a href={`mailto:${contact.email}`} className="flex min-h-11 items-center gap-2.5 text-[22px] font-extrabold text-on-navy no-underline hover:text-accent"><Mail aria-hidden className="size-5" />{contact.email}</a>
@@ -80,7 +80,7 @@ export default async function ContactPage() {
           </aside>
         </div>
       </section>
-      <section aria-labelledby="next-h" className="border-t-2 border-rule bg-surface py-[clamp(3.5rem,7vw,6rem)]">
+      <section aria-labelledby="next-h" className="border-t border-hairline bg-surface py-[clamp(3.5rem,7vw,6rem)]">
         <div className="container-content"><h2 id="next-h" className="m-0 text-[clamp(1.625rem,3vw,2.25rem)]">What happens after you send it</h2><NumberedGrid items={next} cols={3} /></div>
       </section>
     </>

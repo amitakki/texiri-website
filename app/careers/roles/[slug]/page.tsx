@@ -94,7 +94,7 @@ export default async function RolePage({ params }: Props) {
               </div>
             ))}
           </dl>
-          <a href="#apply" className="mt-8 inline-flex min-h-12 items-center bg-accent px-5 font-extrabold text-ink no-underline hover:bg-accent-600 md:min-h-13">Apply for this role</a>
+          <a href="#apply" className="mt-8 inline-flex min-h-12 items-center rounded-control bg-accent px-5 font-extrabold text-ink no-underline hover:bg-accent-600 md:min-h-13">Apply for this role</a>
         </div>
       </section>
 
@@ -108,14 +108,14 @@ export default async function RolePage({ params }: Props) {
                 : <ul key={i} className="m-0 flex flex-col gap-2 pl-6">{b.items.map((item, j) => <li key={j}>{item}</li>)}</ul>)}
             </div>
           </div>
-          <aside aria-labelledby="skills-h" className="self-start border-t-4 border-accent bg-surface p-6">
+          <aside aria-labelledby="skills-h" className="self-start card p-6">
             <h3 id="skills-h" className="m-0 text-xl">Skills</h3>
             <p className="mb-0 mt-3 text-muted">{role.skills}</p>
           </aside>
         </div>
       </section>
 
-      <section id="apply" aria-labelledby="apply-h" className="scroll-mt-20 border-t-2 border-ink bg-surface py-section">
+      <section id="apply" aria-labelledby="apply-h" className="scroll-mt-20 border-t border-hairline bg-surface py-section">
         <div className="mx-auto max-w-[880px] px-[clamp(1.25rem,4vw,3rem)]">
           <Kicker>Apply</Kicker>
           <H2 id="apply-h">Apply for {role.title}</H2>

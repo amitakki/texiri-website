@@ -4,9 +4,10 @@
 @theme {
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 
-  --color-ground: #f5f4f1;
-  --color-surface: #ebe9e4;
-  --color-surface-strong: #d7d3d3;
+  --color-ground: #ffffff;
+  --color-surface: #f3f5f9; /* tinted sections */
+  --color-surface-strong: #e4e9f1;
+  --color-card: #ffffff;
   --color-ink: #0f1a2e;
   --color-muted: #4a5670;
   --color-rule: color-mix(in srgb, #0f1a2e 38%, transparent);
@@ -15,7 +16,7 @@
   --color-navy-900: #0f1a2e;
   --color-navy-800: #18263f;
   --color-navy-700: #243553;
-  --color-on-navy: #f5f4f1;
+  --color-on-navy: #f8fafc;
   --color-on-navy-muted: #aeb8c8;
 
   --color-accent-100: #fef1e0;
@@ -36,7 +37,7 @@
   --color-ai-ink: #1546a0;
   --color-ai-tint: #e3f4fb;
 
-  /* TEXIRI AI Community — the one rounded variant */
+  /* TEXIRI AI Community: warmer colours and rounder corners than the rest of the site */
   --color-com-bg: #fff8ec;
   --color-com-surface: #ffffff;
   --color-com: #ffc20e;
@@ -50,14 +51,20 @@
   --color-com-blue-tint-strong: #cfdcf5;
   --color-com-orange-tint: #fde3c4;
 
-  /* Modernist: no rounded corners. Clearing every default radius means only these community tokens exist
-     (rounded-com, rounded-com-sm, rounded-tile, rounded-chip, rounded-pill); rounded-full still works. */
+  /* Clearing every default radius means only these tokens exist; rounded-full still works.
+     Everywhere: rounded-card (cards, panels, images), rounded-control (buttons, fields, small boxes), rounded-chip (tags),
+     rounded-pill (filters). Community pages only: rounded-com, rounded-com-sm, rounded-tile. */
   --radius-*: initial;
+  --radius-card: 16px;
+  --radius-control: 10px;
   --radius-com: 18px;
   --radius-com-sm: 10px;
   --radius-tile: 12px;
   --radius-chip: 6px;
   --radius-pill: 999px;
+
+  --shadow-card: 0 1px 2px rgb(15 26 46 / 0.05), 0 8px 24px -12px rgb(15 26 46 / 0.14);
+  --shadow-card-hover: 0 2px 4px rgb(15 26 46 / 0.06), 0 20px 40px -16px rgb(15 26 46 / 0.26);
 
   /* Max was 5rem in the design system; cut to 4rem (Nov 2026) so hero headlines fit 2–3 lines. Content decision X11. */
   --text-display: clamp(2.25rem, 5vw, 4rem);
@@ -73,7 +80,7 @@
   --text-kicker: 0.8125rem;
   --text-kicker--letter-spacing: 0.1em;
 
-  --spacing-section: clamp(4rem, 9vw, 8rem);
+  --spacing-section: clamp(4rem, 8vw, 7rem);
   --spacing-edge: clamp(1.25rem, 4vw, 3rem);
   --container-content: 80rem;
 }
@@ -102,7 +109,20 @@
   margin-inline: auto;
   padding-inline: var(--spacing-edge);
 }
-@utility rule-section { border-top: 2px solid var(--color-rule); }
+@utility rule-section { border-top: 1px solid var(--color-hairline); }
+/* The standard light card. Add `lift` when the whole card is a link. */
+@utility card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+/* A panel on a navy section */
+@utility card-navy {
+  background-color: var(--color-navy-800);
+  border: 1px solid color-mix(in srgb, var(--color-on-navy) 16%, transparent);
+  border-radius: var(--radius-card);
+}
 /* Focus ring colour for focusable content on navy (orange ring) and on orange/blue fills (navy ring) */
 @utility surface-dark { --focus-ring: var(--color-accent); }
 @utility surface-bright { --focus-ring: var(--color-navy-900); }
@@ -112,17 +132,16 @@
   background-image: radial-gradient(color-mix(in srgb, var(--color-ai) 28%, transparent) 1px, transparent 1.5px);
   background-size: 22px 22px;
 }
-/* AI Services dark look: soft AI-blue light from the top right, and the dot grid on top of it for heroes. */
-@utility ai-glow {
-  background-image: radial-gradient(ellipse 55% 60% at 90% 0%, color-mix(in srgb, var(--color-ai) 20%, transparent), transparent 70%);
-}
-@utility ai-hero-bg {
+/* Dark hero look: soft light from the top right and bottom left, with a dot grid on top. AI blue unless --glow and
+   --glow-2 say otherwise; `sap-glow` sets them for the orange SAP pages. */
+@utility hero-glow {
   background-image:
-    radial-gradient(ellipse 50% 65% at 88% 15%, color-mix(in srgb, var(--color-ai) 26%, transparent), transparent 70%),
-    radial-gradient(ellipse 40% 45% at 0% 100%, color-mix(in srgb, var(--color-ai) 12%, transparent), transparent 70%),
-    radial-gradient(color-mix(in srgb, var(--color-ai) 24%, transparent) 1px, transparent 1.5px);
+    radial-gradient(ellipse 50% 65% at 88% 15%, color-mix(in srgb, var(--glow, var(--color-ai)) var(--glow-strength, 26%), transparent), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 0% 100%, color-mix(in srgb, var(--glow-2, var(--color-ai)) 12%, transparent), transparent 70%),
+    radial-gradient(color-mix(in srgb, var(--glow-2, var(--color-ai)) 20%, transparent) 1px, transparent 1.5px);
   background-size: 100% 100%, 100% 100%, 22px 22px;
 }
+@utility sap-glow { --glow: var(--color-accent); --glow-2: var(--color-ai); --glow-strength: 22%; }
 
 /* ── Motion ────────────────────────────────────────────────────────────────────────────
    Everything here is switched off by the prefers-reduced-motion rule in @layer base.
@@ -132,12 +151,11 @@
    lift / img-zoom hover feedback on cards and images */
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-/* Home hero carousel. Cards other than the current one are invisible, so without animation they simply swap. */
+/* Home hero carousel. Cards other than the current one are invisible, so without animation they simply swap. The glow
+   behind the cards cross-fades, but the old card's content is gone before the new card's appears, so they never overlap. */
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
-/* Fades later than the new card fades in, so the page behind never shows through. */
-@keyframes hero-fade-out { from, 60% { visibility: visible; opacity: 1; } to { visibility: visible; opacity: 0; } }
-/* The photo moves while its card shows: odd cards drift in, even cards drift out. Scale stays large enough to hide the edges. */
-@keyframes hero-pan { from { transform: scale(1.02); } to { transform: scale(1.18) translate(-3%, -2%); } }
+@keyframes hero-fade-out { from { visibility: visible; opacity: 1; } to { visibility: visible; opacity: 0; } }
+@keyframes hero-content-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes ai-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ai) 55%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
 
 @layer components {
@@ -154,10 +172,10 @@
   .hero-stagger > :nth-child(3) { animation-delay: 0.74s; }
   .hero-stagger > :nth-child(n + 4) { animation-delay: 0.86s; }
 
-  .hero-fade-in { animation: hero-fade-in 0.5s ease-in-out both; }
-  .hero-fade-out { animation: hero-fade-out 0.5s ease-in-out; }
-  .hero-pan-in { animation: hero-pan 8.5s ease-out both; }
-  .hero-pan-out { animation: hero-pan 8.5s ease-out reverse both; }
+  .hero-fade-in { animation: hero-fade-in 0.7s ease-in-out both; }
+  .hero-fade-out { animation: hero-fade-out 0.7s ease-in-out; }
+  .hero-content-out { animation: hero-fade-out 0.2s ease-out; }
+  .hero-content-in { animation: hero-content-in 0.45s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
   .reveal-armed { opacity: 0; transform: translateY(28px); }
   .reveal-armed.reveal-in {
@@ -172,6 +190,7 @@
 
   .lift { transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.35s; }
   .lift:hover, a:hover > .lift { transform: translateY(-4px); }
+  .card.lift:hover { box-shadow: var(--shadow-card-hover); }
   .img-zoom img { transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.7s; }
   a:hover .img-zoom img { transform: scale(1.04); }
 

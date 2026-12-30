@@ -56,7 +56,7 @@ export default function SupportPage() {
         <H2 id="del-h">Delivery model</H2>
         <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 md:grid-cols-2">
           {delivery.map((d) => (
-            <li key={d.t} className="flex gap-4 border-t-4 border-accent bg-ground p-6">
+            <li key={d.t} className="flex gap-4 card p-6">
               <d.icon aria-hidden className="mt-0.5 size-6 flex-none text-accent-700" />
               <div><h3 className="m-0 text-[19px]">{d.t}</h3><p className="m-0 mt-1.5 text-[15px] text-muted">{d.d}</p></div>
             </li>

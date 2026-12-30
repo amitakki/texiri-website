@@ -156,8 +156,11 @@ See [.env.example](.env.example) and the table in [docs/launch-checklist.md](doc
 | `CRM_PROVIDER` | `hubspot` or `zoho` (step 7) |
 
 ## Design and content rules carried into code
-- Radius 0 everywhere (`--radius-*: initial`). Only the community pages use the `rounded-com`, `rounded-com-sm`, `rounded-tile`, `rounded-chip` and `rounded-pill` tokens.
-- 2px section rules; labels flush left, including buttons.
+- White pages, cool-grey `surface` sections, navy for emphasis. Default radii are cleared, so use the tokens: `rounded-card` (cards, panels, images), `rounded-control` (buttons, fields, small boxes), `rounded-chip` (tags) and `rounded-pill` (filters). `rounded-com`, `rounded-com-sm` and `rounded-tile` are for the community pages.
+- Cards use the `card` utility, or `card-navy` on navy. Add `lift` only when the whole card is a link.
+- Dark heroes, offers and the closing banner use `hero-glow`, plus `sap-glow` for the orange version. Without it the glow is AI blue.
+- Mock SAP panels (`components/HeroPanel.tsx`) show invented records only and are always labelled "Illustrative".
+- Section borders are 1px hairlines. Labels are flush left, including on buttons.
 - Orange (`accent`) is a fill only. Small accent text uses `accent-700`, and button labels on orange are navy.
 - Focus rings keep 3:1 contrast: put `surface-dark` on navy sections and `surface-bright` on orange or blue fills. `<Section tone="navy">`, the footer and `CTABand` already do. Components that can sit on navy take a prop (`Breadcrumbs tone="navy"`, `NumberedGrid onNavy`).
 - Every unverified claim uses `<Placeholder>`. Track each one in `docs/content-decisions.md` and run `npm run placeholders` before launch.

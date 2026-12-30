@@ -24,7 +24,7 @@ test.describe("with motion allowed", () => {
     await expect(carousel.getByRole("button", { name: "Show Project Systems" })).toHaveAttribute("aria-current", "true");
   });
 
-  test("the home hero pauses over its text, not over the bare photo", async ({ page, isMobile }) => {
+  test("the home hero pauses over its text, not over the bare background", async ({ page, isMobile }) => {
     test.skip(isMobile, "Hover needs a mouse, and on a phone the text covers the card.");
     await page.goto("/");
     const carousel = page.getByRole("region", { name: "Our SAP services" });
@@ -35,6 +35,24 @@ test.describe("with motion allowed", () => {
     const box = (await carousel.boundingBox())!;
     await page.mouse.move(box.x + box.width - 40, box.y + 120);
     await expect(first).not.toHaveAttribute("aria-current", "true", { timeout: 10_000 });
+  });
+
+  test("two hero cards never show their text at the same time", async ({ page }) => {
+    await page.goto("/");
+    const overlap = await page.evaluate(async () => {
+      const slides = [...document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]')];
+      const shown = (el: HTMLElement) => { const s = getComputedStyle(el); return s.visibility === "visible" ? Number(s.opacity) : 0; };
+      document.querySelector<HTMLElement>('[aria-label="Show Project Systems"]')!.click();
+      const samples: number[][] = [];
+      const end = performance.now() + 1200;
+      while (performance.now() < end) {
+        await new Promise(requestAnimationFrame);
+        samples.push(slides.map(shown).filter((o) => o > 0.05));
+      }
+      return { most: Math.max(...samples.map((s) => s.length)), last: samples.at(-1) };
+    });
+    expect(overlap.most).toBe(1);
+    expect(overlap.last).toEqual([1]);
   });
 
   test("the hero is never hidden waiting for JavaScript", async ({ page }) => {

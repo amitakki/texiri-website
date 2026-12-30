@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { jsonLd as toJsonLd } from "@/lib/json-ld";
-import { Building2, Check, Globe, Network, Plus, Wrench, type LucideIcon } from "lucide-react";
+import { ArrowRight, Building2, Check, Globe, Network, Plus, Quote, Wrench, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { Button, H2, Kicker } from "./ui";
 import { credentials } from "@/lib/company";
@@ -54,7 +54,7 @@ export function Hero({ kicker, title, lead, actions, aside, id = "hero-h" }:
 
 export function CredibilityStrip() {
   return (
-    <section aria-label="Credentials" className="border-y-2 border-rule">
+    <section aria-label="Credentials" className="border-y border-hairline">
       <div className="container-content grid grid-cols-2 lg:grid-cols-4">
         {credentials.map(({ t, d, icon }) => {
           const Icon = credentialIcons[icon];
@@ -105,28 +105,29 @@ export function CheckList({ items }: { items: { t: string; d: string }[] }) {
 
 export function TestimonialCard({ quote, who }: { quote: string; who: string }) {
   return (
-    <figure className="m-0 flex flex-col gap-4 border-t-2 border-ink pt-6">
+    <figure className="card m-0 flex flex-col gap-4 p-[clamp(1.5rem,3vw,2.25rem)]">
+      <Quote aria-hidden className="size-8 text-accent" />
       <blockquote className="m-0 flex-1 text-xl font-semibold leading-[1.45]">“{quote}”</blockquote>
       <figcaption className="text-sm font-semibold uppercase tracking-[0.06em] text-muted">{who}</figcaption>
     </figure>
   );
 }
 
-/** `bars` adds a before/after chart once real values exist. */
+/** The whole card is clickable: the link's ::after covers it. `bars` adds a before/after chart once real values exist. */
 export function CaseStudyCard({ sector, title, metric, metricLabel, href, summary, bars }:
   { sector: string; title: string; metric: string; metricLabel: string; href: string; summary?: string; bars?: { before: number; after: number; unit: string } }) {
   return (
-    <article className="flex flex-col gap-3 border-t-2 border-ink pt-4">
+    <article className="card lift relative flex flex-col gap-3 p-6">
       <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{sector}</span>
-      <h3 className="m-0 text-[22px]">{title}</h3>
-      <div className="flex flex-wrap items-baseline gap-2 bg-surface p-4">
-        <span className="text-[40px] font-extrabold leading-none">{metric}</span>
+      <h3 className="m-0 text-[22px] leading-snug">{title}</h3>
+      <div className="flex flex-wrap items-baseline gap-2 rounded-control bg-surface p-4">
+        <span className="text-[clamp(2rem,8vw,2.5rem)] font-extrabold leading-none">{metric}</span>
         <span className="text-sm text-muted">{metricLabel}</span>
         {bars && <div className="w-full"><ResultBars {...bars} /></div>}
       </div>
       {summary && <p className="m-0 text-[15px] text-muted">{summary}</p>}
-      <Link href={href} className="flex min-h-11 items-center gap-2 font-extrabold no-underline">
-        Read the case study<span className="sr-only">: {title}</span>
+      <Link href={href} className="mt-auto flex min-h-11 items-center gap-2 font-extrabold no-underline after:absolute after:inset-0 after:rounded-card">
+        <span>Read the case study<span className="sr-only">: {title}</span></span><ArrowRight aria-hidden className="size-4.5 flex-none" />
       </Link>
     </article>
   );
@@ -142,7 +143,7 @@ export function FAQAccordion({ id, title, faqs, vertical = "sap" }: { id: string
           <Kicker vertical={vertical}>FAQs</Kicker>
           <H2 id={id} className="max-w-[12ch]">{title}</H2>
         </div>
-        <div className="min-w-0 flex-[2_1_480px] border-t-2 border-ink">
+        <div className="min-w-0 flex-[2_1_480px] border-t border-rule">
           {faqs.map((f) => (
             <details key={f.q} className="group border-b border-rule">
               <summary className="flex min-h-16 items-center justify-between gap-4 py-3 text-lg font-extrabold">
@@ -158,20 +159,21 @@ export function FAQAccordion({ id, title, faqs, vertical = "sap" }: { id: string
   );
 }
 
-/** `onNavy` (AI Services) puts the band on navy with an AI-blue glow and AI-blue primary button. */
-export function CTABand({ id = "contact", title, note, primary, secondary, vertical = "sap", onNavy }:
-  { id?: string; title: ReactNode; note: string; primary: { label: string; href: string }; secondary?: { label: string; href: string }; vertical?: "sap" | "ai"; onNavy?: boolean }) {
+/** Closing call to action: a dark panel with an orange glow, or an AI-blue one when `vertical` is "ai". */
+export function CTABand({ id = "contact", title, note, primary, secondary, vertical = "sap" }:
+  { id?: string; title: ReactNode; note: string; primary: { label: string; href: string }; secondary?: { label: string; href: string }; vertical?: "sap" | "ai" }) {
   return (
-    <section id={id} aria-labelledby={`${id}-h`} className={`border-t-4 py-[clamp(3.5rem,7vw,5.5rem)] ${vertical === "ai" ? "border-ai" : "border-accent"} ${onNavy ? "surface-dark ai-glow bg-navy-800 text-on-navy" : "bg-surface"}`}>
+    <section id={id} aria-labelledby={`${id}-h`} className="py-[clamp(3rem,6vw,5rem)]">
       <div className="container-content">
-        <h2 id={`${id}-h`} className="m-0 max-w-[32ch] text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.012em]">{title}</h2>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Button href={primary.href} variant={onNavy ? "ai" : "navy"} arrow data-track="cta_click">{primary.label}</Button>
-          {secondary && <Button href={secondary.href} variant={onNavy ? "outline-on-navy" : "secondary"} data-track="cta_click">{secondary.label}</Button>}
+        <div className={`surface-dark hero-glow rounded-card bg-navy-900 p-[clamp(1.5rem,5vw,4rem)] text-on-navy ${vertical === "ai" ? "" : "sap-glow"}`}>
+          <h2 id={`${id}-h`} className="m-0 max-w-[32ch] text-[clamp(1.75rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.012em]">{title}</h2>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button href={primary.href} variant={vertical === "ai" ? "ai" : "primary"} arrow data-track="cta_click">{primary.label}</Button>
+            {secondary && <Button href={secondary.href} variant="outline-on-navy" data-track="cta_click">{secondary.label}</Button>}
+          </div>
+          <p className="mb-0 mt-6 text-base text-on-navy-muted">{note}</p>
         </div>
-        <p className={`mb-0 mt-6 text-base ${onNavy ? "text-on-navy-muted" : "text-muted"}`}>{note}</p>
       </div>
     </section>
   );
 }
-

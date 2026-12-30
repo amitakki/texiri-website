@@ -36,7 +36,7 @@ The site uses on-brand placeholder illustrations (marked "PLACEHOLDER IMAGE") wh
 
 ## Home hero photos (Dec 2026)
 
-Stock photos behind the hero cards, in `public/images/hero/`. All come from the WordPress Photo Directory, which publishes under CC0 (free for commercial use, no credit needed).
+**No longer shown** since the redesign (tracker R40); kept until the founder approves it, then delete them with this section. Stock photos behind the hero cards, in `public/images/hero/`. All come from the WordPress Photo Directory, which publishes under CC0 (free for commercial use, no credit needed).
 
 | File | Source |
 | --- | --- |

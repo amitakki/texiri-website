@@ -83,7 +83,7 @@ export function ArticleSummary({ points }: { points: string[] }) {
         <h2 id="short-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">In short</h2>
         <ol className="m-0 mt-4 grid list-none gap-3 p-0 md:grid-cols-3">
           {points.map((s, i) => (
-            <li key={s} className="border-t-4 border-accent bg-surface p-[clamp(1.25rem,2.5vw,1.75rem)] text-[17px]">
+            <li key={s} className="card p-[clamp(1.25rem,2.5vw,1.75rem)] text-[17px]">
               <span className="mb-2 block text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>{s}
             </li>
           ))}
@@ -101,7 +101,7 @@ export type TableRow = [ReactNode, ReactNode, ReactNode];
  */
 export function DataTable({ caption, head, rows }: { caption: string; head: [string, string, string]; rows: TableRow[] }) {
   return (
-    <div className="overflow-x-auto border-t-4 border-ink bg-surface p-[clamp(1rem,3vw,1.75rem)]">
+    <div className="overflow-x-auto card p-[clamp(1rem,3vw,1.75rem)]">
       <table role="table" className="w-full border-collapse text-[15px] leading-normal">
         <caption className="mb-4 text-left text-lg font-extrabold">{caption}</caption>
         <thead role="rowgroup" className="max-md:sr-only">
@@ -128,7 +128,7 @@ export function SourcedStats({ stats }: { stats: { n: string; l: string; s: stri
   return (
     <dl className="mb-0 mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-3">
       {stats.map((s) => (
-        <div key={s.l} className="flex flex-col border-t-4 border-ink bg-surface p-5">
+        <div key={s.l} className="flex flex-col card p-5">
           <dt className="sr-only">{s.l}</dt>
           <dd className="m-0 flex flex-1 flex-col">
             <span className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{s.n}</span>
@@ -145,7 +145,7 @@ export function SourcedStats({ stats }: { stats: { n: string; l: string; s: stri
 export function ProofStats({ items }: { items: [string, string][] }) {
   return (
     <dl className="mb-0 mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-3">
-      {items.map(([n, l]) => <div key={n} className="border-t-4 border-accent bg-surface p-5"><dt className="sr-only">{l}</dt><dd className="m-0"><span className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{n}</span><span className="mt-2 block text-[15px] text-muted">{l}</span></dd></div>)}
+      {items.map(([n, l]) => <div key={n} className="card p-5"><dt className="sr-only">{l}</dt><dd className="m-0"><span className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{n}</span><span className="mt-2 block text-[15px] text-muted">{l}</span></dd></div>)}
     </dl>
   );
 }

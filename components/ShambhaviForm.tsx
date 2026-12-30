@@ -13,7 +13,7 @@ import { Turnstile } from "./Turnstile";
 const KEY = "texiri-s108-draft";
 const DRAFT_TTL_MS = 30 * 24 * 60 * 60 * 1000; // drafts on shared devices shouldn't linger
 const LAST = S108_STEPS.length - 1;
-const input = "min-h-12 w-full border border-rule bg-surface px-3 text-base text-ink hover:border-ink/45 focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
+const input = "min-h-12 w-full rounded-control border border-ink/50 bg-ground px-3 text-base text-ink hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
 const err = "mt-1 block min-h-[18px] text-[13px] font-semibold text-accent-800";
 
 /** Required fields get an asterisk; optional ones say so. */
@@ -54,11 +54,11 @@ export function ShambhaviForm() {
 
   if (state?.ok) {
     return (
-      <div role="status" className="mt-8 flex flex-col gap-4 border-t-4 border-accent bg-ground p-8">
+      <div role="status" className="mt-8 flex flex-col gap-4 card p-8">
         <Check aria-hidden className="size-10 text-accent-700" />
         <h3 className="m-0 text-[28px]">Thank you, {state.firstName}. Your application is in.</h3>
         <p className="m-0 max-w-[56ch] text-muted">Our team will review your details and get back to you soon.{state.ackSent && " We've emailed you a confirmation."}</p>
-        <Link href="/careers/" className="inline-flex min-h-11 items-center self-start border-2 border-ink px-4 font-extrabold no-underline">Back to Careers</Link>
+        <Link href="/careers/" className="inline-flex min-h-11 items-center self-start rounded-control border-2 border-ink px-4 font-extrabold no-underline">Back to Careers</Link>
       </div>
     );
   }
@@ -99,7 +99,7 @@ export function ShambhaviForm() {
           </li>
         ))}
       </ol>
-      <form onSubmit={onSubmit} noValidate aria-labelledby="step-h" className="mt-6 border-t-4 border-accent bg-ground p-[clamp(1.25rem,3vw,2.5rem)]">
+      <form onSubmit={onSubmit} noValidate aria-labelledby="step-h" className="mt-6 card p-[clamp(1.25rem,3vw,2.5rem)]">
         <Honeypot />
         {/* All answers travel with the final submit */}
         {Object.entries(v).map(([k, val]) => cur.fields.some((f) => f.id === k) ? null : <input key={k} type="hidden" name={k} value={val === true ? "on" : String(val)} />)}
@@ -117,9 +117,9 @@ export function ShambhaviForm() {
                 ) : f.kind === "choice" ? (
                   <fieldset role="radiogroup" className="m-0 border-0 p-0" aria-invalid={invalid} aria-describedby={`${id}-err`}>
                     <legend className="mb-1.5 p-0 text-sm font-semibold">{f.label}<Mark optional={"optional" in f} /></legend>
-                    <div className="flex flex-wrap">
+                    <div className="flex flex-wrap gap-2">
                       {f.opts.map((o, i) => (
-                        <label key={o} className={`-ml-0.5 flex min-h-12 min-w-14 cursor-pointer items-center border-2 border-ink px-4 font-bold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-700 ${v[f.id] === o ? "bg-ink text-ground" : "bg-ground"}`}>
+                        <label key={o} className={`flex min-h-12 min-w-14 cursor-pointer items-center rounded-control border border-ink/50 px-4 font-bold has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent-700 ${v[f.id] === o ? "bg-ink text-ground" : "bg-ground"}`}>
                           <input id={i === 0 ? id : undefined} type="radio" name={f.id} value={o} checked={v[f.id] === o} onChange={() => set(f.id, o)} className="sr-only" />{o}
                         </label>
                       ))}
@@ -142,8 +142,8 @@ export function ShambhaviForm() {
         {step === LAST && <Turnstile resetKey={state} className="mt-4" />}
         {state && !state.ok && state.message && <p role="alert" className="mb-0 mt-4 font-semibold text-accent-800">{state.message}</p>}
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-hairline pt-6">
-          {step > 0 && <button type="button" onClick={() => { setErrors({}); goTo(step - 1); }} className="inline-flex min-h-13 items-center border-2 border-ink px-5 font-extrabold hover:bg-ink/5">Back</button>}
-          <button type="submit" disabled={pending} className="inline-flex min-h-13 items-center gap-2.5 bg-accent px-5 font-extrabold text-ink hover:bg-accent-600 disabled:opacity-45">
+          {step > 0 && <button type="button" onClick={() => { setErrors({}); goTo(step - 1); }} className="inline-flex min-h-13 items-center rounded-control border-2 border-ink px-5 font-extrabold hover:bg-ink/5">Back</button>}
+          <button type="submit" disabled={pending} className="inline-flex min-h-13 items-center rounded-control gap-2.5 bg-accent px-5 font-extrabold text-ink hover:bg-accent-600 disabled:opacity-45">
             {step === LAST ? (pending ? "Submitting…" : "Submit application") : "Continue"}<ArrowRight aria-hidden className="size-4.5" />
           </button>
           <span className="text-[13px] text-muted">Step {step + 1} of {S108_STEPS.length}</span>

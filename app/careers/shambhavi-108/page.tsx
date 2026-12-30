@@ -29,7 +29,7 @@ export default async function Shambhavi108Page() {
           <PhotoSetFigure set={(await getPhotos()).learners} ratio="aspect-[8/5]" />
         </div>
       </section>
-      <section id="register" aria-labelledby="reg-h" className="scroll-mt-20 border-t-2 border-ink bg-surface py-section">
+      <section id="register" aria-labelledby="reg-h" className="scroll-mt-20 border-t border-hairline bg-surface py-section">
         <div className="mx-auto max-w-[880px] px-[clamp(1.25rem,4vw,3rem)]">
           <Kicker>Register</Kicker>
           <H2 id="reg-h">Tell us about yourself</H2>

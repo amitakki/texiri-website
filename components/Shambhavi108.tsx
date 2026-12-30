@@ -21,7 +21,7 @@ export function Shambhavi108() {
           {shambhavi108.blocks.map(([t, d]) => <div key={t} className="border-t-2 border-navy-900 pt-4"><h2 className="mb-2 mt-0 text-[22px] text-navy-900">{t}</h2><p className="m-0">{d}</p></div>)}
         </div>
         <div className="mt-[clamp(2.5rem,5vw,4rem)] flex flex-wrap gap-3">
-          <Link href="/careers/shambhavi-108/#register" className="inline-flex min-h-13 items-center gap-2.5 bg-navy-900 px-5 py-2.5 font-extrabold text-on-navy no-underline hover:bg-navy-700">Register for Shambhavi 108<ArrowRight aria-hidden className="size-4.5 flex-none" /></Link>
+          <Link href="/careers/shambhavi-108/#register" className="inline-flex min-h-13 items-center rounded-control gap-2.5 bg-navy-900 px-5 py-2.5 font-extrabold text-on-navy no-underline hover:bg-navy-700">Register for Shambhavi 108<ArrowRight aria-hidden className="size-4.5 flex-none" /></Link>
         </div>
       </div>
     </section>
