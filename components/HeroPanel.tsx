@@ -79,7 +79,7 @@ function Body({ panel }: { panel: HeroPanelData }) {
 export function HeroPanel({ id, panel }: { id: string; panel: HeroPanelData }) {
   const cap = `hero-panel-${id}`;
   return (
-    <figure aria-labelledby={cap} className="m-0 rounded-card border border-on-navy/18 bg-navy-800/85 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
+    <figure aria-labelledby={cap} className="m-0 rounded-card border border-on-navy/18 bg-navy-800/93 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.7)]">
       <figcaption className="flex items-center justify-between gap-4 border-b border-on-navy/15 px-5 py-4">
         <span id={cap}><span className={`block ${label}`}>{panel.caption}</span><strong className="text-lg">{panel.title}</strong></span>
         <span className="rounded-chip border border-on-navy/40 px-2.5 py-1 text-xs font-bold text-on-navy-muted">Illustrative</span>

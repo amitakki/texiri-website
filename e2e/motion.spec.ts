@@ -13,8 +13,9 @@ test.describe("with motion allowed", () => {
     await expect(heading).toHaveCSS("opacity", "1");
   });
 
+  // The carousel tests do not wait for the photos: preparing them on a fresh build can take longer than a card is shown.
   test("the home hero carousel rotates until it is paused", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     const carousel = page.getByRole("region", { name: "Our SAP services" });
     await expect(carousel.getByRole("button", { name: "Show Project Systems" })).toHaveAttribute("aria-current", "true", { timeout: 13_000 });
     await carousel.getByRole("button", { name: "Pause rotation" }).click();
@@ -26,7 +27,7 @@ test.describe("with motion allowed", () => {
 
   test("the home hero pauses over its text, not over the bare background", async ({ page, isMobile }) => {
     test.skip(isMobile, "Hover needs a mouse, and on a phone the text covers the card.");
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     const carousel = page.getByRole("region", { name: "Our SAP services" });
     const first = carousel.getByRole("button", { name: "Show RE-FX & Lease Accounting" });
     await carousel.getByRole("heading", { name: "RE-FX & Lease Accounting" }).hover();
@@ -38,7 +39,7 @@ test.describe("with motion allowed", () => {
   });
 
   test("two hero cards never show their text at the same time", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/", { waitUntil: "domcontentloaded" });
     const overlap = await page.evaluate(async () => {
       const slides = [...document.querySelectorAll<HTMLElement>('[aria-roledescription="slide"]')];
       const shown = (el: HTMLElement) => { const s = getComputedStyle(el); return s.visibility === "visible" ? Number(s.opacity) : 0; };

@@ -68,3 +68,30 @@ test("Shambhavi 108 explains the programme and leads to its form", async ({ page
   await expect(page.getByRole("heading", { name: "Tell us about yourself" })).toBeInViewport();
   await expect(page.getByRole("heading", { name: "About you", exact: true })).toBeVisible();
 });
+
+test.describe("home hero photos", () => {
+  test.use({ reducedMotion: "no-preference" });
+
+  test("move slowly on wide screens until paused, and stand still on phones", async ({ page, isMobile }) => {
+    await page.goto("/");
+    const carousel = page.getByRole("region", { name: "Our SAP services" });
+    const photo = carousel.locator("img[src*='re-fx']").first();
+    await expect(photo).toHaveCSS("animation-name", isMobile ? "none" : "hero-zoom");
+    await expect(carousel.locator("img[src*='hero']")).toHaveCount(4);
+    if (isMobile) return;
+    await expect(photo).toHaveCSS("animation-play-state", "running");
+    await carousel.getByRole("button", { name: "Pause rotation" }).click();
+    await expect(photo).toHaveCSS("animation-play-state", "paused");
+  });
+});
+
+test("service pages show the same figures as their home hero card", async ({ page }) => {
+  for (const [path, name, stats] of [
+    ["/sap/re-fx/", "SAP RE-FX in numbers", ["100,000+", "10,000+", "12+"]],
+    ["/sap/project-systems/", "SAP Project Systems in numbers", ["20,000+", "5,000+", "8+"]],
+    ["/sap/fico/", "SAP FICO in numbers", ["100%", "2M+", "10+"]],
+  ] as const) {
+    await page.goto(path);
+    await expect(page.getByRole("region", { name }).locator("dd")).toHaveText([...stats]);
+  }
+});

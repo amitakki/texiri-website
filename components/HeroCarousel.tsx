@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Check, Pause, Play } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Button, Placeholder } from "@/components/ui";
@@ -10,7 +11,8 @@ const ROTATE_MS = 8000;
 
 /**
  * The home hero: one edge-to-edge navy card per service, with its title as the headline and, from lg up, an SAP-style panel
- * beside it. Every eight seconds the next card takes over: the glow cross-fades, and the old text goes before the new text
+ * beside it. Behind each card is a dimmed photo that slowly zooms from lg up (hero-photo) and stands still while paused.
+ * Every eight seconds the next card takes over: the photos cross-fade, and the old text goes before the new text
  * appears (hero-fade-* and hero-content-* in globals.css). Rotation waits while the mouse is on a card's text, panel, stats
  * or the controls, or keyboard focus is in the hero; it stops for good with the pause button or once the visitor picks a card
  * (dot or swipe), and never starts under reduced motion.
@@ -26,6 +28,15 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  // Only the first photo loads with the page; the others follow once it is done, well before their turn.
+  const [allPhotos, setAllPhotos] = useState(false);
+  useEffect(() => {
+    const load = () => setAllPhotos(true);
+    if (document.readyState === "complete") return load();
+    window.addEventListener("load", load);
+    return () => window.removeEventListener("load", load);
   }, []);
 
   const rotating = playing && !hovered && !focused;
@@ -69,13 +80,19 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
           const active = i === index;
           return (
             <div key={s.id} className={`relative col-start-1 row-start-1 ${active ? "z-10" : "invisible"}`}>
-              <div aria-hidden className={`hero-glow glow-drift absolute inset-0 ${i % 2 ? "" : "sap-glow"} ${active && prev !== null ? "hero-fade-in" : ""} ${i === prev ? "hero-fade-out" : ""}`} />
+              <div aria-hidden className={`absolute inset-0 overflow-hidden bg-navy-900 ${active && prev !== null ? "hero-fade-in" : ""} ${i === prev ? "hero-fade-out" : ""}`}>
+                {(i === 0 || allPhotos) && (
+                  <Image src={s.photo} alt="" fill priority={i === 0} sizes="100vw" className={`object-cover ${active || i === prev ? "hero-photo" : ""}`} style={{ objectPosition: s.photoFocus, animationPlayState: playing ? "running" : "paused" }} />
+                )}
+                <div className="hero-tint absolute inset-0" />
+                <div className={`hero-glow absolute inset-0 opacity-40 ${i % 2 ? "" : "sap-glow"}`} />
+              </div>
               <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${s.title}`} inert={!active}
                 className={`surface-dark container-content relative flex h-full flex-col justify-between gap-8 pb-20 pt-[clamp(1.75rem,3.5vw,3.5rem)] text-on-navy lg:min-h-[clamp(29rem,calc(100svh-8.5rem),50rem)] ${active && prev !== null ? "hero-content-in" : ""} ${i === prev ? "hero-content-out" : ""}`}>
                 <div className="grid items-start gap-[clamp(2rem,5vw,5rem)] lg:grid-cols-[1.1fr_1fr]">
                 <div className="max-w-[46rem]" {...hoverPause}>
                   <h2 className="m-0 -ml-[0.04em] max-w-[20ch] text-display">{s.title}</h2>
-                  <p className="mb-0 mt-5 text-lead text-on-navy-muted">{s.text}</p>
+                  <p className="mb-0 mt-5 text-lead text-on-navy">{s.text}</p>
                   <p className="mb-0 mt-3 text-[15px] font-bold leading-relaxed">
                     {s.pointers.map((p, k) => <Fragment key={p}><span className="whitespace-nowrap">{p}{k < s.pointers.length - 1 && <span className="text-accent"> |</span>}</span>{" "}</Fragment>)}
                   </p>

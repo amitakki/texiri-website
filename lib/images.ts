@@ -54,7 +54,7 @@ export const shambhaviLogo = { src: "/images/logos/shambhavi-108.webp", width: 1
 const photo = (name: string, alt: string): SiteImageData => ({ src: `/images/${name}.webp`, alt });
 export const photos = {
   offices: photo("hero/re-fx", "Glass office towers against a blue sky"),
-  construction: photo("hero/project-systems", "Tower cranes over a building under construction"),
+  windFarm: photo("photos/wind-farm", "Three wind turbines in an open field under a blue sky"),
   coins: photo("hero/fico-coins", "Coins spread across a table"),
   serverRoom: photo("photos/server-room", "Rows of server racks in a data centre"),
   mall: photo("photos/shopping-mall", "Inside a shopping mall, with lit shop windows"),

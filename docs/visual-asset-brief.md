@@ -41,9 +41,11 @@ Photos of the kind of place or equipment a page is about, used on the service pa
 | File in `public/images/` | Used on | Source |
 | --- | --- | --- |
 | `hero/re-fx.webp` | RE-FX | https://wordpress.org/photos/photo/8936905b0c/ |
-| `hero/project-systems.webp` | Project Systems | https://wordpress.org/photos/photo/661682727a/ |
+| `hero/project-site.webp` | Project Systems (home hero) | https://wordpress.org/photos/photo/49369f4fb0/ |
+| `photos/wind-farm.webp` | Project Systems page, "Who it's for" | https://wordpress.org/photos/photo/4466af957e/ |
+| `hero/project-systems.webp` | Not used now; kept | https://wordpress.org/photos/photo/661682727a/ |
 | `hero/fico-coins.webp` | FICO | https://wordpress.org/photos/photo/14463f8aa9/ |
-| `hero/data-migration-lights.webp` | Not used since the redesign (R40); kept | https://wordpress.org/photos/photo/545693d18c/ |
+| `hero/data-migration-lights.webp` | SAP data migration | https://wordpress.org/photos/photo/545693d18c/ |
 | `photos/server-room.webp` | Migration | https://www.rawpixel.com/image/5906639/photo-image-light-desktop-wallpapers-public-domain |
 | `photos/headphones.webp` | Support | https://wordpress.org/photos/photo/4656879089/ |
 | `photos/laptop-keyboard.webp` | 2Klicks | https://wordpress.org/photos/photo/8726926e4b/ |

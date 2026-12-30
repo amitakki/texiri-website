@@ -169,6 +169,7 @@
 @keyframes drop { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
 /* Home hero carousel. Cards other than the current one are invisible, so without animation they simply swap. The glow
    behind the cards cross-fades, but the old card's content is gone before the new card's appears, so they never overlap. */
+@keyframes hero-zoom { from { transform: scale(1); } to { transform: scale(1.14) translate(-1.5%, 1.5%); } }
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-fade-out { from { visibility: visible; opacity: 1; } to { visibility: visible; opacity: 0; } }
 @keyframes hero-content-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -197,8 +198,15 @@
   .hero-stagger > :nth-child(3) { animation-delay: 0.74s; }
   .hero-stagger > :nth-child(n + 4) { animation-delay: 0.86s; }
 
-  .hero-fade-in, .hero-fade-in.glow-drift { animation: hero-fade-in 0.7s ease-in-out both; }
-  .hero-fade-out, .hero-fade-out.glow-drift { animation: hero-fade-out 0.7s ease-in-out; }
+  /* Navy over the home hero photos: enough behind the text and the stats to read them, almost clear on the right. Text here is
+     near-white, not muted, so that the photos can stay bright. */
+  .hero-tint { background-color: rgb(15 26 46 / 0.7); }
+  @media (min-width: 64rem) {
+    .hero-tint { background-color: transparent; background-image: linear-gradient(0deg, rgb(15 26 46 / 0.72) 14%, transparent 38%), linear-gradient(90deg, rgb(15 26 46 / 0.76) 48%, rgb(15 26 46 / 0.1) 76%); }
+    .hero-photo { animation: hero-zoom 16s ease-in-out infinite alternate; }
+  }
+  .hero-fade-in { animation: hero-fade-in 0.7s ease-in-out both; }
+  .hero-fade-out { animation: hero-fade-out 0.7s ease-in-out; }
   .hero-content-out { animation: hero-fade-out 0.2s ease-out; }
   .hero-content-in { animation: hero-content-in 0.45s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 

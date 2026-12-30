@@ -4,8 +4,9 @@ import { Button, Section } from "@/components/ui";
 import { CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { relatedModules } from "@/components/diagrams";
 import { ServicePanel } from "@/components/HeroPanel";
-import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceStats, ServiceTable, WhoFor } from "@/components/practice";
 import { caseBySlug } from "@/lib/case-studies";
+import { heroService } from "@/lib/hero-services";
 import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
@@ -56,7 +57,9 @@ export default function ProjectSystemsPage() {
         actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("ps-consultant").href} variant="outline-on-navy">Talk to a PS consultant</Button></>}
       />
 
-      <WhoFor photo={photos.construction}>Project controllers, PMOs and finance teams running capital programmes, shutdowns, turnarounds or customer projects in SAP.</WhoFor>
+      <ServiceStats label="SAP Project Systems in numbers" stats={heroService("ps").stats} />
+
+      <WhoFor photo={photos.windFarm}>Project controllers, PMOs and finance teams running capital programmes, shutdowns, turnarounds or customer projects in SAP.</WhoFor>
 
       <ProblemCards items={problems} kicker="SAP Project Systems" />
 

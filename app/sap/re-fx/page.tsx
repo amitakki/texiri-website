@@ -4,9 +4,10 @@ import { Button, H2, Kicker, Section } from "@/components/ui";
 import { CaseStudyCard, CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { relatedModules } from "@/components/diagrams";
 import { ServicePanel } from "@/components/HeroPanel";
-import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceStats, ServiceTable, WhoFor } from "@/components/practice";
 import { HashForward } from "@/components/HashForward";
 import { caseBySlug, caseHref, caseTagLine } from "@/lib/case-studies";
+import { heroService } from "@/lib/hero-services";
 import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
@@ -68,6 +69,8 @@ export default function ReFxPage() {
         asideWide
         actions={<><Button href={healthCheck.href} arrow data-track="cta_click">{healthCheck.label}</Button><Button href="/2klicks/" variant="outline-on-navy">See 2Klicks for RE-FX</Button></>}
       />
+
+      <ServiceStats label="SAP RE-FX in numbers" stats={heroService("re-fx").stats} />
 
       <WhoFor photo={photos.offices}>Property groups, retailers, telecoms, utilities and any business with a large lease portfolio, on ECC, S/4HANA or SAP Cloud for Real Estate (C4RE).</WhoFor>
 

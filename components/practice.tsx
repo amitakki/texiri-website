@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Check, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, H2, Kicker, Section, SiteImage } from "./ui";
+import { Button, H2, Kicker, Placeholder, Section, SiteImage } from "./ui";
 import { FoldCards } from "./Fold";
 import { CaseStudyCard } from "./sections";
+import type { HeroStat } from "@/lib/hero-services";
 import type { SiteImageData } from "@/lib/images";
 import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
 
@@ -12,6 +13,25 @@ import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
  * founder's specialist-repositioning brief (Dec 2026): who it's for, the problems we solve, what we do, the featured
  * offer and case studies.
  */
+
+/** A service's figures in a strip under its hero. Module pages pass the stats of their home hero card, so the two always match. */
+export function ServiceStats({ label, stats }: { label: string; stats: HeroStat[] }) {
+  return (
+    <section aria-label={label} className="border-y border-hairline">
+      <dl className={`container-content m-0 grid ${stats.length > 3 ? "grid-cols-2 lg:grid-cols-5" : "sm:grid-cols-3"}`}>
+        {stats.map((st) => (
+          <div key={st.label} className={`flex flex-col border-hairline py-7 pr-6 ${stats.length > 3 ? "max-lg:last:col-span-2 lg:border-r lg:last:border-r-0 lg:pl-6 lg:first:pl-0" : "max-sm:border-b max-sm:last:border-b-0 sm:border-r sm:pl-6 sm:first:pl-0 sm:last:border-r-0"}`}>
+            <dt className="order-2 mt-2 text-sm text-muted">
+              {st.label}
+              {st.placeholder && <span className="mt-3 block"><Placeholder>SAMPLE</Placeholder></span>}
+            </dt>
+            <dd data-count className="order-1 m-0 text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{st.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
 
 /** "Who it's for": one line naming the buyer, beside a photo of the kind of thing they run. */
 export function WhoFor({ children, photo }: { children: ReactNode; photo: SiteImageData }) {

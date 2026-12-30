@@ -4,9 +4,9 @@ import { ClipboardCheck, Database, DatabaseZap, Filter, PencilRuler, Repeat, Roc
 import { FoldCards } from "@/components/Fold";
 import { ServicePanel } from "@/components/HeroPanel";
 import { EccTimeline, Track } from "@/components/visuals";
-import { Button, Diagram, H2, Kicker, Placeholder, Section, SiteImage } from "@/components/ui";
+import { Button, Diagram, H2, Kicker, Section, SiteImage } from "@/components/ui";
 import { CTABand, Hero, NumberedGrid, TestimonialCard } from "@/components/sections";
-import { FeaturedOffer, ServiceJsonLd, ServiceTable } from "@/components/practice";
+import { FeaturedOffer, ServiceJsonLd, ServiceStats, ServiceTable } from "@/components/practice";
 import { migrationStats, testimonials } from "@/lib/company";
 import { images, photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
@@ -104,19 +104,7 @@ export default function MigrationPage() {
         </div>
       </section>
 
-      <section aria-label="Data migration in numbers" className="border-y border-hairline">
-        <dl className="container-content m-0 grid grid-cols-2 lg:grid-cols-5">
-          {migrationStats.map((st) => (
-            <div key={st.label} className="flex flex-col max-lg:last:col-span-2 border-hairline py-7 pr-6 lg:border-r lg:last:border-r-0 lg:pl-6 lg:first:pl-0">
-              <dt className="order-2 mt-2 text-sm text-muted">
-                {st.label}
-                {st.placeholder && <span className="mt-3 block"><Placeholder>SAMPLE</Placeholder></span>}
-              </dt>
-              <dd data-count className="order-1 m-0 text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{st.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <ServiceStats label="Data migration in numbers" stats={migrationStats} />
 
       <Section labelledBy="now-h" tone="navy">
         <Kicker onNavy>Why it matters now</Kicker>

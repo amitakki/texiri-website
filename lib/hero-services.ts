@@ -8,16 +8,16 @@ export type HeroPanelData = { caption: string; title: string; /** The highlighte
   | { kind: "ledger"; columns: [string, string, string]; rows: { account: string; source: string; debit?: string; credit?: string }[]; total: string }
   | { kind: "load"; columns: [string, string, string]; rows: { object: string; source: string; loaded: string; status: string; tone: Tone }[] }
 );
-export type HeroService = { id: string; title: string; text: string; panel: HeroPanelData; pointers: string[]; /** What we do, in three lines, from the service pages. */ details: string[]; stats: HeroStat[]; href: string; link: string };
+export type HeroService = { id: string; /** Dimmed background; decorative, so it has no alt text. */ photo: string; /** Which part of the photo to keep when it is cropped, as on phones (CSS object-position). */ photoFocus?: string; title: string; text: string; panel: HeroPanelData; pointers: string[]; /** What we do, in three lines, from the service pages. */ details: string[]; stats: HeroStat[]; href: string; link: string };
 
 /**
  * The home hero carousel: one card per service (content decision R31). To confirm a sample stat, correct its value and
- * delete its `placeholder` flag. The panels replaced stock photos in the redesign (R40).
+ * delete its `placeholder` flag. The stock photos sit dimmed behind the panels (R43).
  * The stats without the flag are already published elsewhere on the site.
  */
 export const heroServices: HeroService[] = [
   {
-    id: "re-fx", title: "RE-FX & Lease Accounting", href: "/sap/re-fx/", link: "Explore RE-FX",
+    id: "re-fx", photo: "/images/hero/re-fx.webp", title: "RE-FX & Lease Accounting", href: "/sap/re-fx/", link: "Explore RE-FX",
     text: "We implement, migrate and support real estate portfolios and lease accounting on ECC, S/4HANA or C4RE.",
     panel: {
       kind: "contract", caption: "RE-FX contract", title: "Office lease 4711", result: "Valuation posted to Finance",
@@ -41,7 +41,7 @@ export const heroServices: HeroService[] = [
     ],
   },
   {
-    id: "ps", title: "Project Systems", href: "/sap/project-systems/", link: "Explore PS",
+    id: "ps", photo: "/images/hero/project-site.webp", photoFocus: "88% 50%", title: "Project Systems", href: "/sap/project-systems/", link: "Explore PS",
     text: "We implement, migrate and support capital projects in SAP PS, from WBS design to settlement into assets.",
     panel: {
       kind: "wbs", caption: "Capital project", title: "Office refit P-1000", result: "Within budget, settled to assets monthly",
@@ -65,7 +65,7 @@ export const heroServices: HeroService[] = [
     ],
   },
   {
-    id: "fico", title: "Finance (FICO)", href: "/sap/fico/", link: "Explore FICO",
+    id: "fico", photo: "/images/hero/fico-coins.webp", title: "Finance (FICO)", href: "/sap/fico/", link: "Explore FICO",
     text: "We configure, migrate and support SAP FICO, the finance core that leases and projects post into.",
     panel: {
       kind: "ledger", caption: "General ledger", title: "Period 12 postings", result: "Leases and projects balance in Finance",
@@ -91,7 +91,7 @@ export const heroServices: HeroService[] = [
     ],
   },
   {
-    id: "migration", title: "SAP Data Migration Expertise", href: "/migration/", link: "Explore migration",
+    id: "migration", photo: "/images/hero/data-migration-lights.webp", title: "SAP Data Migration Expertise", href: "/migration/", link: "Explore migration",
     text: "We plan, extract, cleanse, load and reconcile data for every SAP module, from legacy or ECC to S/4HANA.",
     panel: {
       kind: "load", caption: "Mock load 2", title: "ECC to S/4HANA", result: "Correct the source, then load again",
@@ -116,3 +116,10 @@ export const heroServices: HeroService[] = [
     ],
   },
 ];
+
+/** One service by its id, for the pages that repeat its panel or stats. */
+export function heroService(id: string) {
+  const s = heroServices.find((h) => h.id === id);
+  if (!s) throw new Error(`No home hero service "${id}"`);
+  return s;
+}

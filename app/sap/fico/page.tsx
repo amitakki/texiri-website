@@ -4,7 +4,8 @@ import { Button, Section } from "@/components/ui";
 import { CTABand, FAQAccordion, Hero } from "@/components/sections";
 import { relatedModules } from "@/components/diagrams";
 import { ServicePanel } from "@/components/HeroPanel";
-import { Callout, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { Callout, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceStats, ServiceTable, WhoFor } from "@/components/practice";
+import { heroService } from "@/lib/hero-services";
 import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
@@ -52,6 +53,8 @@ export default function FicoPage() {
         asideWide
         actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("fico-consultant").href} variant="outline-on-navy">Talk to a FICO consultant</Button></>}
       />
+
+      <ServiceStats label="SAP FICO in numbers" stats={heroService("fico").stats} />
 
       <WhoFor photo={photos.coins}>CFO offices, financial controllers and SAP finance leads on ECC or S/4HANA, especially those with lease portfolios or capital projects.</WhoFor>
 
