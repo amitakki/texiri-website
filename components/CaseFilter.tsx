@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import type { SiteImageData } from "@/lib/images";
 import { CaseStudyCard } from "./sections";
 
-export type CaseCardData = { slug: string; href: string; tagLine: string; title: string; metric: string; metricLabel: string; summary: string; modules: string[] };
+export type CaseCardData = { slug: string; href: string; tagLine: string; title: string; metric: string; metricLabel: string; summary: string; photo?: SiteImageData; modules: string[] };
 
 /** Module filter chips over the case-study cards (founder brief, Dec 2026). Same pattern as the careers role filter: one row that scrolls sideways on phones. */
 export function CaseFilter({ cases, modules }: { cases: CaseCardData[]; modules: readonly string[] }) {
@@ -21,7 +22,7 @@ export function CaseFilter({ cases, modules }: { cases: CaseCardData[]; modules:
       <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-6 p-0 lg:grid-cols-2">
         {list.map((c) => (
           <li key={c.slug} className="grid">
-            <CaseStudyCard sector={c.tagLine} title={c.title} metric={c.metric} metricLabel={c.metricLabel} href={c.href} summary={c.summary} />
+            <CaseStudyCard sector={c.tagLine} title={c.title} metric={c.metric} metricLabel={c.metricLabel} href={c.href} summary={c.summary} photo={c.photo} />
           </li>
         ))}
       </ul>

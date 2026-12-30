@@ -43,8 +43,8 @@ export function Track({ items, rowFrom = "md", tone = "accent", onNavy, numbered
         const lineTone = it.dashed ? `border-dashed ${muted}` : edge;
         return (
           <li key={it.label} className={`relative pb-9 pl-10 last:pb-0 ${r.li}`}>
-            <span aria-hidden className={`absolute left-0 top-1 size-[18px] rounded-full ${r.node} ${nodeStyle}`} />
-            {i < items.length - 1 && <span aria-hidden className={`absolute bottom-[-4px] left-[8px] top-6 border-l-2 ${r.line} ${lineTone}`} />}
+            <span aria-hidden className={`track-node absolute left-0 top-1 size-[18px] rounded-full ${r.node} ${nodeStyle}`} />
+            {i < items.length - 1 && <span aria-hidden className={`track-line absolute bottom-[-4px] left-[8px] top-6 border-l-2 ${r.line} ${lineTone}`} />}
             {numbered && <div className={`mb-1 text-sm font-extrabold ${numTone}`}>{String(i + 1).padStart(2, "0")}</div>}
             <div className="flex items-start gap-2.5">
               {Icon && <Icon aria-hidden className={`mt-[0.2em] size-5 shrink-0 ${numTone}`} />}

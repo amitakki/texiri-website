@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Check, Minus } from "lucide-react";
-import { Button, H2, Kicker, Section } from "@/components/ui";
+import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
 import { Breadcrumbs, FAQAccordion, NumberedGrid } from "@/components/sections";
 import { KlicksTimeline, klicksSteps } from "@/components/visuals";
 import { EnquiryForm } from "@/components/EnquiryForm";
+import { FoldCards, FoldRows } from "@/components/Fold";
+import { RelatedLinks } from "@/components/practice";
+import { photos } from "@/lib/images";
 import { Tabs } from "@/components/Tabs";
 
 export const metadata: Metadata = {
@@ -65,28 +67,32 @@ const faqs = [
 export default function TwoKlicksPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "2Klicks", href: "/2klicks/" }]} />
-      <section aria-labelledby="hero-h" className="pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2.5rem,6vw,5rem)]">
-        <div className="container-content">
+      {/* No product mock-up here (K7), so the hero has no panel. */}
+      <section aria-labelledby="hero-h" className="surface-dark hero-glow sap-glow glow-drift bg-navy-900 text-on-navy">
+        <Breadcrumbs tone="navy" items={[{ label: "Home", href: "/" }, { label: "2Klicks", href: "/2klicks/" }]} />
+        <div className="container-content py-[clamp(2.5rem,6vw,5.5rem)]">
           <div className="hero-enter grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <div>
-              <div className="mb-6 flex items-center gap-2.5"><span className="rounded-chip bg-navy-900 px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-on-navy">2Klicks by Texiri</span><span className="text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">SAP RE-FX · PS · FI/CO</span></div>
+              <div className="mb-6 flex items-center gap-2.5"><span className="rounded-chip bg-accent px-2.5 py-1 text-xs font-extrabold uppercase tracking-[0.08em] text-navy-900">2Klicks by Texiri</span><span className="text-kicker font-semibold uppercase tracking-[0.1em] text-accent">SAP RE-FX · PS · FI/CO</span></div>
               <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[16ch] text-display">RE-FX, PS and FI/CO mass data, in two clicks.</h1>
             </div>
             <div>
-              <p className="m-0 max-w-[50ch] text-lead text-muted">Create, update and migrate SAP data from one Excel template. No ABAP, no specs, no transports. Runs inside your ECC or S/4HANA system.</p>
+              <p className="m-0 max-w-[50ch] text-lead text-on-navy-muted">Create, update and migrate SAP data from one Excel template. No ABAP, no specs, no transports. Runs inside your ECC or S/4HANA system.</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="#demo" arrow data-track="2klicks_demo_click">Request a demo</Button>
-                <Button href="#how" variant="secondary">How it works</Button>
+                <Button href="#how" variant="outline-on-navy">How it works</Button>
               </div>
             </div>
           </div>
-          <dl className="hero-enter-late m-0 mt-[clamp(2rem,4vw,3rem)] grid grid-cols-3 border-t-2 border-ink">
-            {stats.map(([v, k, upTo]) => (
-              <div key={k} className="flex flex-col-reverse justify-end py-4 pr-4"><dt className="mt-2 text-sm font-semibold text-muted">{k}</dt><dd className="m-0 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-none"><span className={`mb-1 block text-sm font-semibold text-muted ${upTo ? "" : "invisible"}`}>Up to</span>{v}</dd></div>
-            ))}
-          </dl>
         </div>
+      </section>
+
+      <section aria-label="2Klicks in numbers">
+        <dl className="container-content m-0 grid grid-cols-3 py-[clamp(1.25rem,3vw,2rem)]">
+          {stats.map(([v, k, upTo]) => (
+            <div key={k} className="flex flex-col-reverse justify-end py-4 pr-4"><dt className="mt-2 text-sm font-semibold text-muted">{k}</dt><dd className="m-0 text-[clamp(2rem,5vw,3.5rem)] font-extrabold leading-none"><span className={`mb-1 block text-sm font-semibold text-muted ${upTo ? "" : "invisible"}`}>Up to</span><span data-count>{v}</span></dd></div>
+          ))}
+        </dl>
       </section>
 
       <Section id="how" labelledBy="wf-h" tone="navy">
@@ -122,11 +128,7 @@ export default function TwoKlicksPage() {
             </ul>
                     <p className="mb-0 mt-4 text-[15px] text-muted">With their supplementary texts, memos and custom fields.</p>
                   </div>
-                  <ul className="m-0 grid list-none content-start gap-x-8 p-0 sm:grid-cols-2">
-                    {features.map(([t, d]) => (
-                      <li key={t} className="border-t-2 border-ink py-5"><h3 className="m-0 text-[19px]">{t}</h3><p className="m-0 mt-1.5 text-[15px] text-muted">{d}</p></li>
-                    ))}
-                  </ul>
+                  <FoldCards label="RE-FX capabilities" className="content-start" items={features.map(([t, d]) => ({ t, d }))} />
                 </div>
               ),
             },
@@ -174,15 +176,13 @@ export default function TwoKlicksPage() {
                 <th scope="col" className="py-3 text-accent-700">With 2Klicks</th>
               </tr>
             </thead>
-            <tbody>
-              {comparison.map(([k, today, klicks, partial]) => (
-                <tr key={k} className="border-b border-rule max-md:py-4">
-                  <th scope="row" className="py-4 pr-4 text-left font-extrabold max-md:pb-2 max-md:pt-0 max-md:text-[17px]">{k}</th>
-                  <td className="py-4 pr-4 text-muted max-md:py-1"><span className="flex items-start gap-2">{!partial && <Minus aria-hidden className="mt-0.5 size-4 flex-none" />}<span><span className="font-semibold md:hidden">In-house: </span>{today}</span></span></td>
-                  <td className="py-4 font-bold max-md:py-1"><span className="flex items-start gap-2"><Check aria-hidden className="mt-0.5 size-4 flex-none text-accent-700" /><span><span className="md:hidden">2Klicks: </span>{klicks}</span></span></td>
-                </tr>
-              ))}
-            </tbody>
+            <FoldRows rows={comparison.map(([k, today, klicks, partial]) => ({
+              title: k,
+              cells: [
+                <span key="in-house" className="flex items-start gap-2 text-muted">{!partial && <Minus aria-hidden className="mt-0.5 size-4 flex-none" />}<span><span className="font-semibold md:hidden">In-house: </span>{today}</span></span>,
+                <span key="2klicks" className="flex items-start gap-2 font-bold"><Check aria-hidden className="mt-0.5 size-4 flex-none text-accent-700" /><span><span className="md:hidden">2Klicks: </span>{klicks}</span></span>,
+              ],
+            }))} />
           </table>
         </div>
       </Section>
@@ -219,23 +219,18 @@ export default function TwoKlicksPage() {
             <Kicker>Request a demo</Kicker>
             <H2 id="demo-h" className="max-w-[14ch]">See 2Klicks on your own objects</H2>
             <p className="mt-6 max-w-[42ch] text-[17px] text-muted">A live session with a 2Klicks specialist. Bring your object list and we&apos;ll walk through a load end to end.</p>
+            <SiteImage {...photos.keyboard} ratio="aspect-[4/3]" className="mt-8 max-lg:hidden" sizes="40vw" />
           </div>
-          <div className="card p-[clamp(1.25rem,3vw,2.5rem)]"><EnquiryForm defaultType="2Klicks demo" headingId="demo-h" /></div>
+          <div className="card-white p-[clamp(1.25rem,3vw,2.5rem)]"><EnquiryForm defaultType="2Klicks demo" headingId="demo-h" /></div>
         </div>
       </Section>
 
       <FAQAccordion id="faq-h" title="About 2Klicks" faqs={faqs} />
-      <section aria-label="Related" className="surface-dark bg-navy-900 text-on-navy">
-        <div className="container-content grid md:grid-cols-3">
-          {[
-            ["The service around it", "SAP data migration", "/migration/"],
-            ["After go-live", "Support & extensions", "/sap/support/"],
-            ["Implementation", "RE-FX & Lease Accounting", "/sap/re-fx/"],
-          ].map(([kicker, label, href], i) => (
-            <Link key={href} href={href} className={`flex flex-col gap-2 py-8 text-on-navy no-underline hover:text-accent ${i > 0 ? "border-on-navy/20 md:border-l md:pl-8" : ""} md:pr-8`}><span className="text-xs font-semibold uppercase tracking-[0.1em] text-on-navy-muted">{kicker}</span><h2 className="m-0 text-[26px] text-inherit">{label} →</h2></Link>
-          ))}
-        </div>
-      </section>
+      <RelatedLinks items={[
+        { note: "The service around it", label: "SAP data migration", href: "/migration/" },
+        { note: "After go-live", label: "Support & extensions", href: "/sap/support/" },
+        { note: "Implementation", label: "RE-FX & Lease Accounting", href: "/sap/re-fx/" },
+      ]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
     </>
   );

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Code2, LifeBuoy, MapPin, Clock, Users } from "lucide-react";
-import { Button, H2, Kicker, Section } from "@/components/ui";
-import { Breadcrumbs, CTABand, FAQAccordion, Hero, NumberedGrid } from "@/components/sections";
+import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
+import { CTABand, FAQAccordion, Hero, NumberedGrid } from "@/components/sections";
 import { ModulePanel } from "@/components/diagrams";
 import { ServiceJsonLd } from "@/components/practice";
+import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): replaces SAP Managed Services and SAP BTP & Development. Support, consultants and
@@ -37,13 +38,14 @@ const faqs = [
 export default function SupportPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Support & extensions", href: "/sap/support/" }]} />
       <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Support & extensions", href: "/sap/support/" }]}
         kicker="Support · Consultants · Development"
         title="RE-FX, PS and FICO support from the people who know them best."
         lead="Application support, mass changes, consultants for your team and custom development for the three modules we specialise in, onsite or from our delivery centres in Vijayapura and Navi Mumbai."
         aside={<ModulePanel caption="The three modules we support" />}
-        actions={<><Button href={support.href} arrow data-track="cta_click">{support.label}</Button><Button href={consultant.href} variant="secondary">{consultant.label}</Button></>}
+        actions={<><Button href={support.href} arrow data-track="cta_click">{support.label}</Button><Button href={consultant.href} variant="outline-on-navy">{consultant.label}</Button></>}
       />
 
       <Section labelledBy="ways-h" ruled>
@@ -54,14 +56,17 @@ export default function SupportPage() {
 
       <Section labelledBy="del-h" tone="surface">
         <H2 id="del-h">Delivery model</H2>
-        <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 md:grid-cols-2">
-          {delivery.map((d) => (
-            <li key={d.t} className="flex gap-4 card p-6">
-              <d.icon aria-hidden className="mt-0.5 size-6 flex-none text-accent-700" />
-              <div><h3 className="m-0 text-[19px]">{d.t}</h3><p className="m-0 mt-1.5 text-[15px] text-muted">{d.d}</p></div>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-[clamp(2rem,4vw,3rem)] grid gap-4 lg:grid-cols-2">
+          <SiteImage {...photos.headphones} ratio="aspect-[21/9] lg:aspect-auto lg:min-h-64" />
+          <ul className="m-0 grid list-none gap-4 p-0">
+            {delivery.map((d) => (
+              <li key={d.t} className="flex gap-4 card p-6">
+                <d.icon aria-hidden className="mt-0.5 size-6 flex-none text-accent-700" />
+                <div><h3 className="m-0 text-[19px]">{d.t}</h3><p className="m-0 mt-1.5 text-[15px] text-muted">{d.d}</p></div>
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
 
       <FAQAccordion id="faq-h" title="Support questions" faqs={faqs} />

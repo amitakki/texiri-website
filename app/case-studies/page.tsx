@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/case-studies/" },
 };
 
-const cards = listedCaseStudies.map((c) => ({ slug: c.slug, href: caseHref(c), tagLine: caseTagLine(c), title: c.cardTitle, metric: c.metric, metricLabel: c.metricLabel, summary: c.summary, modules: c.modules }));
+const cards = listedCaseStudies.map((c) => ({ slug: c.slug, href: caseHref(c), tagLine: caseTagLine(c), title: c.cardTitle, metric: c.metric, metricLabel: c.metricLabel, summary: c.summary, photo: c.photo, modules: c.modules }));
 
 export default function CaseStudiesPage() {
   return (

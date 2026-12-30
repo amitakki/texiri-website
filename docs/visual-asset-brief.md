@@ -34,13 +34,20 @@ The site uses on-brand placeholder illustrations (marked "PLACEHOLDER IMAGE") wh
 - A high-resolution founder portrait (tracker L1). The current one is 343×444 px; aim for at least 1200×1500.
 - Client logos, only where the client has agreed in writing (tracker P6, X5).
 
-## Home hero photos (Dec 2026)
+## Stock photos (Dec 2026)
 
-**No longer shown** since the redesign (tracker R40); kept until the founder approves it, then delete them with this section. Stock photos behind the hero cards, in `public/images/hero/`. All come from the WordPress Photo Directory, which publishes under CC0 (free for commercial use, no credit needed).
+Photos of the kind of place or equipment a page is about, used on the service pages and case studies (`photos` in `lib/images.ts`). They are not photos of clients, and signs with a readable brand are cropped out. All are CC0: free for commercial use, no credit needed.
 
-| File | Source |
-| --- | --- |
-| `re-fx.webp` | https://wordpress.org/photos/photo/8936905b0c/ |
-| `project-systems.webp` | https://wordpress.org/photos/photo/661682727a/ |
-| `fico-coins.webp` | https://wordpress.org/photos/photo/14463f8aa9/ |
-| `data-migration-lights.webp` | https://wordpress.org/photos/photo/545693d18c/ |
+| File in `public/images/` | Used on | Source |
+| --- | --- | --- |
+| `hero/re-fx.webp` | RE-FX | https://wordpress.org/photos/photo/8936905b0c/ |
+| `hero/project-systems.webp` | Project Systems | https://wordpress.org/photos/photo/661682727a/ |
+| `hero/fico-coins.webp` | FICO | https://wordpress.org/photos/photo/14463f8aa9/ |
+| `hero/data-migration-lights.webp` | Not used since the redesign (R40); kept | https://wordpress.org/photos/photo/545693d18c/ |
+| `photos/server-room.webp` | Migration | https://www.rawpixel.com/image/5906639/photo-image-light-desktop-wallpapers-public-domain |
+| `photos/headphones.webp` | Support | https://wordpress.org/photos/photo/4656879089/ |
+| `photos/laptop-keyboard.webp` | 2Klicks | https://wordpress.org/photos/photo/8726926e4b/ |
+| `photos/shopping-mall.webp` | US retailer case study | https://wordpress.org/photos/photo/3286365616/ |
+| `photos/electricity-pylon.webp` | Australian utility case study | https://wordpress.org/photos/photo/6346897b3e/ |
+| `photos/telecom-tower.webp` | Telecom 2Klicks case study | https://wordpress.org/photos/photo/2516a6610e/ |
+| `photos/singapore-skyline.webp` | Singapore case study | https://wordpress.org/photos/photo/93667cc7fc/ |

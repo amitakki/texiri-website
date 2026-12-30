@@ -4,10 +4,12 @@
 @theme {
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 
-  --color-ground: #ffffff;
-  --color-surface: #f3f5f9; /* tinted sections */
-  --color-surface-strong: #e4e9f1;
-  --color-card: #ffffff;
+  --color-ground: #f5f4f1;
+  --color-surface: #ebe9e4; /* tinted sections */
+  --color-surface-strong: #d7d3d3;
+  --color-card: #fffbf0; /* cards: light ivory */
+  --color-card-edge: #efe3c6;
+  --color-field: #ffffff; /* form fields, and the panels that hold a form */
   --color-ink: #0f1a2e;
   --color-muted: #4a5670;
   --color-rule: color-mix(in srgb, #0f1a2e 38%, transparent);
@@ -80,7 +82,7 @@
   --text-kicker: 0.8125rem;
   --text-kicker--letter-spacing: 0.1em;
 
-  --spacing-section: clamp(4rem, 8vw, 7rem);
+  --spacing-section: clamp(3.25rem, 8vw, 7rem);
   --spacing-edge: clamp(1.25rem, 4vw, 3rem);
   --container-content: 80rem;
 }
@@ -110,9 +112,16 @@
   padding-inline: var(--spacing-edge);
 }
 @utility rule-section { border-top: 1px solid var(--color-hairline); }
-/* The standard light card. Add `lift` when the whole card is a link. */
+/* The standard card. Add `lift` when the whole card is a link. */
 @utility card {
   background-color: var(--color-card);
+  border: 1px solid var(--color-card-edge);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+/* A white panel: around forms, so the fields read as places to type, and on the blue AI for SAP page */
+@utility card-white {
+  background-color: var(--color-field);
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
@@ -136,7 +145,7 @@
    --glow-2 say otherwise; `sap-glow` sets them for the orange SAP pages. */
 @utility hero-glow {
   background-image:
-    radial-gradient(ellipse 50% 65% at 88% 15%, color-mix(in srgb, var(--glow, var(--color-ai)) var(--glow-strength, 26%), transparent), transparent 70%),
+    radial-gradient(ellipse 50% 65% at var(--glow-x, 88%) var(--glow-y, 15%), color-mix(in srgb, var(--glow, var(--color-ai)) var(--glow-strength, 26%), transparent), transparent 70%),
     radial-gradient(ellipse 40% 45% at 0% 100%, color-mix(in srgb, var(--glow-2, var(--color-ai)) 12%, transparent), transparent 70%),
     radial-gradient(color-mix(in srgb, var(--glow-2, var(--color-ai)) 20%, transparent) 1px, transparent 1.5px);
   background-size: 100% 100%, 100% 100%, 22px 22px;
@@ -156,6 +165,15 @@
 @keyframes hero-fade-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes hero-fade-out { from { visibility: visible; opacity: 1; } to { visibility: visible; opacity: 0; } }
 @keyframes hero-content-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* Hero panels, timelines, photos and the reading bar */
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.3); } }
+@keyframes draw { from { clip-path: inset(0 100% 100% 0); } to { clip-path: inset(0); } }
+@keyframes settle { from { transform: scale(1.1); } }
+@property --glow-x { syntax: "<percentage>"; inherits: true; initial-value: 88%; }
+@property --glow-y { syntax: "<percentage>"; inherits: true; initial-value: 15%; }
+@keyframes glow-drift { to { --glow-x: 62%; --glow-y: 40%; } }
+@keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes ai-pulse { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-ai) 55%, transparent); } 50% { box-shadow: 0 0 0 7px transparent; } }
 
 @layer components {
@@ -172,8 +190,8 @@
   .hero-stagger > :nth-child(3) { animation-delay: 0.74s; }
   .hero-stagger > :nth-child(n + 4) { animation-delay: 0.86s; }
 
-  .hero-fade-in { animation: hero-fade-in 0.7s ease-in-out both; }
-  .hero-fade-out { animation: hero-fade-out 0.7s ease-in-out; }
+  .hero-fade-in, .hero-fade-in.glow-drift { animation: hero-fade-in 0.7s ease-in-out both; }
+  .hero-fade-out, .hero-fade-out.glow-drift { animation: hero-fade-out 0.7s ease-in-out; }
   .hero-content-out { animation: hero-fade-out 0.2s ease-out; }
   .hero-content-in { animation: hero-content-in 0.45s 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 
@@ -182,6 +200,26 @@
     opacity: 1; transform: none;
     transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
     transition-delay: var(--reveal-delay, 0s);
+  }
+
+  /* From lg, the two halves of a two-column block come in from their own side */
+  @media (min-width: 64rem) {
+    .reveal-armed.from-left:not(.reveal-in) { transform: translateX(-32px); }
+    .reveal-armed.from-right:not(.reveal-in) { transform: translateX(32px); }
+  }
+  .reveal-in .img-zoom img, .reveal-in.img-zoom img { animation: settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: var(--reveal-delay, 0s); }
+  .reveal-in .track-node { animation: pop 0.4s cubic-bezier(0.3, 1.5, 0.6, 1) backwards; animation-delay: calc(var(--reveal-delay, 0s) + 0.25s); }
+  .reveal-in .track-line { animation: draw 0.7s ease-out backwards; animation-delay: calc(var(--reveal-delay, 0s) + 0.4s); }
+
+  .panel-live .panel-row { animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(0.45s + var(--i, 0) * 0.1s); }
+  .panel-live .panel-bar { transform-origin: left; animation: grow-x 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(0.7s + var(--i, 0) * 0.1s); }
+  /* The hero light moves slowly; on wide screens only, to spare phones the repainting */
+  @media (min-width: 64rem) { .glow-drift { animation: glow-drift 14s ease-in-out infinite alternate; } }
+
+  /* Reading progress under the header on articles, in browsers with scroll-driven animations */
+  .read-progress { display: none; }
+  @supports (animation-timeline: scroll()) {
+    .read-progress { display: block; position: fixed; inset: 4.5rem 0 auto; z-index: 40; height: 3px; background: var(--color-accent); transform: scaleX(0); transform-origin: left; animation: read linear both; animation-timeline: scroll(root); }
   }
 
   /* Arrows nudge forward when their link or button is hovered */

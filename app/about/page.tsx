@@ -42,9 +42,9 @@ export default async function AboutPage() {
           </div>
         </div>
       </section>
-      <section aria-label="Texiri in numbers" className="border-y-2 border-rule">
+      <section aria-label="Texiri in numbers" className="border-y border-hairline">
         <dl className="container-content m-0 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6">
-          {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse border-hairline py-6 pr-4 lg:border-r lg:last:border-r-0"><dt className="mt-1 text-sm text-muted">{k}</dt><dd className="m-0 text-[clamp(1.5rem,3vw,2rem)] font-extrabold leading-none">{v}</dd></div>)}
+          {facts.map(([v, k]) => <div key={k} className="flex flex-col-reverse border-hairline py-6 pr-4 lg:border-r lg:last:border-r-0"><dt className="mt-1 text-sm text-muted">{k}</dt><dd data-count={/^\d{1,2}\+?$/.test(v) || undefined} className="m-0 text-[clamp(1.5rem,3vw,2rem)] font-extrabold leading-none">{v}</dd></div>)}
         </dl>
       </section>
 

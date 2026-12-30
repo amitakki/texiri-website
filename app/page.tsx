@@ -62,7 +62,7 @@ export default function HomePage() {
         <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 md:grid-cols-3">
           {modules.map((m) => (
             <Link key={m.href} href={m.href} className={"card lift flex flex-col gap-3 p-6 no-underline hover:text-ink"}>
-              <span className="mb-2 grid size-12 place-items-center rounded-control bg-accent-100"><m.icon aria-hidden className="size-6 text-accent-700" /></span>
+              <span className="mb-2 grid size-12 place-items-center rounded-control bg-accent"><m.icon aria-hidden className="size-6 text-navy-900" /></span>
               <h3 className="m-0 text-[22px]">{m.t}</h3>
               <p className="m-0 flex-1 text-[15px] text-muted">{m.d}</p>
               <span className="mt-1 flex items-center gap-2 text-[15px] font-extrabold">{m.link}<ArrowRight aria-hidden className="size-4.5 text-accent-700" /></span>
@@ -133,7 +133,7 @@ export default function HomePage() {
           <Link href="/case-studies/" className="flex min-h-11 items-center gap-2 font-extrabold no-underline">All case studies<ArrowRight aria-hidden className="size-4.5" /></Link>
         </div>
         <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 lg:grid-cols-3">
-          {cases.map((c) => <CaseStudyCard key={c.slug} sector={caseTagLine(c)} title={c.cardTitle} metric={c.metric} metricLabel={c.metricLabel} href={caseHref(c)} />)}
+          {cases.map((c) => <CaseStudyCard key={c.slug} sector={caseTagLine(c)} title={c.cardTitle} metric={c.metric} metricLabel={c.metricLabel} href={caseHref(c)} photo={c.photo} />)}
         </div>
         <div className="mt-[clamp(2.5rem,5vw,4rem)] max-w-3xl"><TestimonialCard {...testimonials.retail} /></div>
       </Section>

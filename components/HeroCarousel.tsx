@@ -69,7 +69,7 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
           const active = i === index;
           return (
             <div key={s.id} className={`relative col-start-1 row-start-1 ${active ? "z-10" : "invisible"}`}>
-              <div aria-hidden className={`hero-glow absolute inset-0 ${i % 2 ? "" : "sap-glow"} ${active && prev !== null ? "hero-fade-in" : ""} ${i === prev ? "hero-fade-out" : ""}`} />
+              <div aria-hidden className={`hero-glow glow-drift absolute inset-0 ${i % 2 ? "" : "sap-glow"} ${active && prev !== null ? "hero-fade-in" : ""} ${i === prev ? "hero-fade-out" : ""}`} />
               <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${s.title}`} inert={!active}
                 className={`surface-dark container-content relative flex h-full flex-col justify-between gap-8 pb-20 pt-[clamp(1.75rem,3.5vw,3.5rem)] text-on-navy lg:min-h-[clamp(29rem,calc(100svh-8.5rem),50rem)] ${active && prev !== null ? "hero-content-in" : ""} ${i === prev ? "hero-content-out" : ""}`}>
                 <div className="grid items-start gap-[clamp(2rem,5vw,5rem)] lg:grid-cols-[1.1fr_1fr]">
@@ -88,7 +88,7 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
                   </div>
                 </div>
                 {/* Hidden on phones and tablets, where the hero is already a full screen of text. */}
-                <div className="max-lg:hidden" {...hoverPause}><HeroPanel id={s.id} panel={s.panel} /></div>
+                <div className={`max-lg:hidden ${active ? "panel-live" : ""}`} {...hoverPause}><HeroPanel id={s.id} panel={s.panel} /></div>
                 </div>
                 <dl className="m-0 grid gap-x-6 gap-y-4 sm:grid-cols-3" {...hoverPause}>
                   {s.stats.map((st) => (

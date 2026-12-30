@@ -46,3 +46,21 @@ export const images = {
  * sits straight on the orange of Careers and /careers/shambhavi-108/.
  */
 export const shambhaviLogo = { src: "/images/logos/shambhavi-108.webp", width: 1200, height: 567 } as const;
+
+/**
+ * Stock photos of the kind of place or equipment a service or case study is about: never the client's own site, and nothing
+ * with a readable brand. All CC0; sources in docs/visual-asset-brief.md.
+ */
+const photo = (name: string, alt: string): SiteImageData => ({ src: `/images/${name}.webp`, alt });
+export const photos = {
+  offices: photo("hero/re-fx", "Glass office towers against a blue sky"),
+  construction: photo("hero/project-systems", "Tower cranes over a building under construction"),
+  coins: photo("hero/fico-coins", "Coins spread across a table"),
+  serverRoom: photo("photos/server-room", "Rows of server racks in a data centre"),
+  mall: photo("photos/shopping-mall", "Inside a shopping mall, with lit shop windows"),
+  pylon: photo("photos/electricity-pylon", "An electricity pylon against a blue sky"),
+  telecomTower: photo("photos/telecom-tower", "A telecom tower with antennas above a valley"),
+  singapore: photo("photos/singapore-skyline", "The Singapore skyline across the bay"),
+  headphones: photo("photos/headphones", "Headphones on a desk"),
+  keyboard: photo("photos/laptop-keyboard", "Close-up of a laptop keyboard"),
+};

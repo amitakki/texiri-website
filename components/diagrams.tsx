@@ -13,13 +13,19 @@ export const sapModules: { id: ModuleId; t: string; chips: string[]; href: strin
   { id: "fico", t: "Finance (FICO)", chips: ["GL", "CO", "Asset Accounting", "Lease integration"], href: "/sap/fico/" },
 ];
 
+/** For a module page's RelatedLinks: the other two modules, then migration. */
+export const relatedModules = (current: ModuleId) => [
+  ...sapModules.filter((m) => m.id !== current).map((m) => ({ label: m.t, href: m.href, note: m.chips.join(" · ") })),
+  { label: "SAP data migration", href: "/migration/", note: "Syniti ADM · SAP BODS · 2Klicks" },
+];
+
 /**
- * Home and practice-page hero panel: the three modules, each linking to its page, with migration built in beneath.
+ * Support page hero panel: the three modules, each linking to its page, with migration built in beneath.
  * `active` marks the module of the page it sits on.
  */
 export function ModulePanel({ active, caption = "Three modules, one specialist" }: { active?: ModuleId; caption?: string }) {
   return (
-    <figure aria-labelledby="mod-panel-cap" className="hero-glow sap-glow m-0 rounded-card bg-navy-900 p-[clamp(1.25rem,3vw,2.25rem)] text-on-navy">
+    <figure aria-labelledby="mod-panel-cap" className="hero-glow sap-glow m-0 rounded-card border border-on-navy/18 bg-navy-900 p-[clamp(1.25rem,3vw,2.25rem)] text-on-navy">
       <figcaption id="mod-panel-cap" className="mb-4 text-xs font-semibold uppercase tracking-[0.1em] text-on-navy-muted">{caption}</figcaption>
       <ul className="hero-stagger m-0 flex list-none flex-col gap-2 p-0">
         {sapModules.map((m) => {

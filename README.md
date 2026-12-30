@@ -156,9 +156,13 @@ See [.env.example](.env.example) and the table in [docs/launch-checklist.md](doc
 | `CRM_PROVIDER` | `hubspot` or `zoho` (step 7) |
 
 ## Design and content rules carried into code
-- White pages, cool-grey `surface` sections, navy for emphasis. Default radii are cleared, so use the tokens: `rounded-card` (cards, panels, images), `rounded-control` (buttons, fields, small boxes), `rounded-chip` (tags) and `rounded-pill` (filters). `rounded-com`, `rounded-com-sm` and `rounded-tile` are for the community pages.
-- Cards use the `card` utility, or `card-navy` on navy. Add `lift` only when the whole card is a link.
+- Beige pages (`ground`), slightly darker `surface` sections, light ivory cards, white form fields, navy for emphasis. Default radii are cleared, so use the tokens: `rounded-card` (cards, panels, images), `rounded-control` (buttons, fields, small boxes), `rounded-chip` (tags) and `rounded-pill` (filters). `rounded-com`, `rounded-com-sm` and `rounded-tile` are for the community pages.
+- Cards use the `card` utility, `card-navy` on navy, or `card-white` around a form. Add `lift` only when the whole card is a link.
 - Dark heroes, offers and the closing banner use `hero-glow`, plus `sap-glow` for the orange version. Without it the glow is AI blue.
+- Service pages use the dark hero: `<Hero tone="navy">` with `breadcrumbs`, and `ServicePanel` for the panel. Module pages end with `RelatedLinks`.
+- Long lists of services or features use `FoldCards` (`components/Fold.tsx`): cards on wide screens, rows that open and close on phones. Comparison tables use `FoldRows`.
+- Animations live in `app/globals.css` and `components/Motion.tsx` and apply by themselves. Add `data-count` to an element that holds only a number to make it count up. Everything stops under reduced motion.
+- Stock photos must be CC0, show no readable brand and never imply they show a client. Record the source in `docs/visual-asset-brief.md`.
 - Mock SAP panels (`components/HeroPanel.tsx`) show invented records only and are always labelled "Illustrative".
 - Section borders are 1px hairlines. Labels are flush left, including on buttons.
 - Orange (`accent`) is a fill only. Small accent text uses `accent-700`, and button labels on orange are navy.

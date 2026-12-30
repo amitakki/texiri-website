@@ -9,7 +9,7 @@ import { collectErrors } from "@/lib/forms";
 import { Honeypot } from "./Honeypot";
 import { Turnstile } from "./Turnstile";
 
-const input ="min-h-12 w-full rounded-control border border-ink/50 bg-ground px-3 text-base text-ink caret-accent-700 hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
+const input ="min-h-12 w-full rounded-control border border-ink/50 bg-field px-3 text-base text-ink caret-accent-700 hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
 const label = "mb-1.5 block text-sm font-semibold";
 const err = "mt-1 block min-h-[18px] text-[13px] font-semibold text-accent-800";
 

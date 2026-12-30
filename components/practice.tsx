@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { ArrowRight, Check, TriangleAlert } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, H2, Kicker, Section } from "./ui";
+import { Button, H2, Kicker, Section, SiteImage } from "./ui";
+import { FoldCards } from "./Fold";
 import { CaseStudyCard } from "./sections";
+import type { SiteImageData } from "@/lib/images";
 import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
 
 /*
@@ -11,13 +13,16 @@ import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
  * offer and case studies.
  */
 
-/** "Who it's for": one line naming the buyer. */
-export function WhoFor({ children }: { children: ReactNode }) {
+/** "Who it's for": one line naming the buyer, beside a photo of the kind of thing they run. */
+export function WhoFor({ children, photo }: { children: ReactNode; photo: SiteImageData }) {
   return (
-    <section aria-labelledby="who-h" className="border-y border-hairline">
-      <div className="container-content grid gap-x-8 gap-y-2 py-[clamp(1.75rem,3.5vw,2.5rem)] md:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] md:items-baseline">
-        <h2 id="who-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Who it&apos;s for</h2>
-        <p className="m-0 max-w-[64ch] text-lg font-semibold leading-[1.45]">{children}</p>
+    <section aria-labelledby="who-h" className="border-b border-hairline">
+      <div className="container-content grid items-center gap-x-[clamp(2rem,5vw,5rem)] gap-y-6 py-[clamp(1.75rem,4vw,3.5rem)] md:grid-cols-2">
+        <div>
+          <h2 id="who-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Who it&apos;s for</h2>
+          <p className="mb-0 mt-4 max-w-[48ch] text-[clamp(1.125rem,1.8vw,1.375rem)] font-semibold leading-[1.45]">{children}</p>
+        </div>
+        <SiteImage {...photo} ratio="aspect-[21/9]" sizes="(min-width: 768px) 50vw, 100vw" />
       </div>
     </section>
   );
@@ -31,8 +36,8 @@ export function ProblemCards({ items, kicker }: { items: { t: string; d: string 
       <H2 id="prob-h" className="max-w-[22ch]">The problems we solve</H2>
       <ul className="m-0 mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-4">
         {items.map((p) => (
-          <li key={p.t} className="card flex flex-col gap-3 p-6">
-            <span className="grid size-11 place-items-center rounded-control bg-accent-100"><TriangleAlert aria-hidden className="size-6 text-accent-700" /></span>
+          <li key={p.t} className="card grid grid-cols-[44px_1fr] content-start gap-x-4 gap-y-2 p-5 md:grid-cols-1 md:gap-y-3 md:p-6">
+            <span className="row-span-2 grid size-11 place-items-center rounded-control bg-accent md:row-span-1"><TriangleAlert aria-hidden className="size-6 text-navy-900" /></span>
             <h3 className="m-0 text-[19px] leading-snug">{p.t}</h3>
             <p className="m-0 text-[15px] text-muted">{p.d}</p>
           </li>
@@ -42,30 +47,15 @@ export function ProblemCards({ items, kicker }: { items: { t: string; d: string 
   );
 }
 
-/** "What we do": a two-column table of services. Below md each row stacks, as on the 2Klicks comparison table. */
-export function ServiceTable({ rows, title = "What we do", kicker, lead, id = "do-h", firstColumn = "Service" }:
-  { rows: [string, string][]; title?: string; kicker?: string; lead?: string; id?: string; firstColumn?: string }) {
+/** "What we do": the services as cards, two to a row. On phones the rows open and close. */
+export function ServiceTable({ rows, title = "What we do", kicker, lead, id = "do-h" }:
+  { rows: [string, string][]; title?: string; kicker?: string; lead?: string; id?: string }) {
   return (
     <Section labelledBy={id} tone="surface" ruled>
       {kicker && <Kicker>{kicker}</Kicker>}
       <H2 id={id} className="max-w-[24ch]">{title}</H2>
       {lead && <p className="mt-6 max-w-[60ch] text-lg text-muted">{lead}</p>}
-      <table className="mt-[clamp(2rem,4vw,3rem)] w-full border-collapse text-[16px] max-md:block [&_tbody]:max-md:block [&_td]:max-md:block [&_th]:max-md:block [&_tr]:max-md:block">
-        <thead className="max-md:hidden">
-          <tr className="border-b-2 border-ink text-left text-xs uppercase tracking-[0.08em] text-muted">
-            <th scope="col" className="w-[32%] py-3 pr-6">{firstColumn}</th>
-            <th scope="col" className="py-3">What it covers</th>
-          </tr>
-        </thead>
-        <tbody className="max-md:border-t-2 max-md:border-ink">
-          {rows.map(([k, v]) => (
-            <tr key={k} className="border-b border-rule max-md:py-4">
-              <th scope="row" className="py-4 pr-6 text-left align-top text-[17px] font-extrabold max-md:pb-1 max-md:pt-0">{k}</th>
-              <td className="py-4 text-muted max-md:py-0">{v}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <div className="mt-[clamp(2rem,4vw,3rem)]"><FoldCards label={title} items={rows.map(([t, d]) => ({ t, d }))} /></div>
     </Section>
   );
 }
@@ -101,13 +91,32 @@ export function FeaturedOffer({ id = "offer", title, facts = [], get, cta, note 
 /** A short "How 2Klicks helps" or "AI in RE-FX" panel with one link. */
 export function Callout({ id, kicker, title, children, link }: { id: string; kicker: string; title: string; children: ReactNode; link: { label: string; href: string } }) {
   return (
-    <div className="grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-4 border-t-2 border-ink pt-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <div className="card grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-4 p-[clamp(1.25rem,3vw,2.25rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
       <div><Kicker>{kicker}</Kicker><h2 id={id} className="m-0 text-[clamp(1.5rem,2.8vw,2.125rem)] leading-[1.12]">{title}</h2></div>
       <div className="flex flex-col items-start gap-4">
         <div className="max-w-[64ch] text-[17px] leading-relaxed">{children}</div>
         <Link href={link.href} className="flex min-h-11 items-center gap-2 font-extrabold no-underline">{link.label}<ArrowRight aria-hidden className="size-4.5" /></Link>
       </div>
     </div>
+  );
+}
+
+/** Links to related pages, above the closing banner or the footer. `note` is the small line above each title. */
+export function RelatedLinks({ items }: { items: { label: string; href: string; note: string }[] }) {
+  return (
+    <Section labelledBy="rel-h" tone="surface" ruled className="!py-[clamp(2.5rem,5vw,4rem)]">
+      <h2 id="rel-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Related</h2>
+      <ul className="m-0 mt-5 grid list-none gap-4 p-0 md:grid-cols-3">
+        {items.map((r) => (
+          <li key={r.href} className="grid">
+            <Link href={r.href} className="card lift flex items-center justify-between gap-4 p-5 no-underline hover:text-ink">
+              <span className="min-w-0"><span className="block text-[13px] text-muted">{r.note}</span><strong className="mt-1 block text-lg leading-snug">{r.label}</strong></span>
+              <ArrowRight aria-hidden className="size-5 flex-none text-accent-700" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
@@ -120,7 +129,7 @@ export function CaseCards({ cases, id = "case-h", title = "Delivered" }: { cases
         <Link href="/case-studies/" className="flex min-h-11 items-center gap-2 font-extrabold no-underline">All case studies<ArrowRight aria-hidden className="size-4.5" /></Link>
       </div>
       <div className={`mt-[clamp(2.5rem,5vw,4rem)] grid gap-6 ${cases.length > 1 ? "lg:grid-cols-2" : "max-w-2xl"}`}>
-        {cases.map((c) => <CaseStudyCard key={c.slug} sector={caseTagLine(c)} title={c.cardTitle} metric={c.metric} metricLabel={c.metricLabel} href={caseHref(c)} />)}
+        {cases.map((c) => <CaseStudyCard key={c.slug} sector={caseTagLine(c)} title={c.cardTitle} metric={c.metric} metricLabel={c.metricLabel} href={caseHref(c)} photo={c.photo} />)}
       </div>
     </Section>
   );

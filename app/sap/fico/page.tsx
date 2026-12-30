@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Button, Section } from "@/components/ui";
-import { Breadcrumbs, CTABand, FAQAccordion, Hero } from "@/components/sections";
-import { ModulePanel } from "@/components/diagrams";
-import { Callout, FeaturedOffer, ProblemCards, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { CTABand, FAQAccordion, Hero } from "@/components/sections";
+import { relatedModules } from "@/components/diagrams";
+import { ServicePanel } from "@/components/HeroPanel";
+import { Callout, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): FICO as the finance core that RE-FX and PS post into, not a generic FICO practice.
@@ -39,16 +41,18 @@ const faqs = [
 export default function FicoPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Finance (FICO)", href: "/sap/fico/" }]} />
       <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Finance (FICO)", href: "/sap/fico/" }]}
         kicker="SAP FI · CO · Asset Accounting · S/4HANA Finance"
         title="SAP Finance that reconciles, from lease to ledger and project to asset."
         lead="We configure, migrate and support SAP FICO with a focus on the integrations that break most often: lease accounting from RE-FX, project settlement from PS, and asset accounting."
-        aside={<ModulePanel active="fico" />}
-        actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("fico-consultant").href} variant="secondary">Talk to a FICO consultant</Button></>}
+        aside={<ServicePanel service="fico" />}
+        asideWide
+        actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("fico-consultant").href} variant="outline-on-navy">Talk to a FICO consultant</Button></>}
       />
 
-      <WhoFor>CFO offices, financial controllers and SAP finance leads on ECC or S/4HANA, especially those with lease portfolios or capital projects.</WhoFor>
+      <WhoFor photo={photos.coins}>CFO offices, financial controllers and SAP finance leads on ECC or S/4HANA, especially those with lease portfolios or capital projects.</WhoFor>
 
       <ProblemCards items={problems} kicker="SAP Finance (FICO)" />
 
@@ -68,6 +72,7 @@ export default function FicoPage() {
       />
 
       <FAQAccordion id="faq-h" title="Finance questions" faqs={faqs} />
+      <RelatedLinks items={relatedModules("fico")} />
       <CTABand title="Make sure your ledger matches at cutover." note="A senior SAP consultant reads every enquiry and replies personally." primary={assessment} />
       <ServiceJsonLd name="SAP Finance (FICO)" serviceType="SAP FI/CO implementation, migration and support" />
     </>

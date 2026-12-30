@@ -13,7 +13,7 @@ import { Turnstile } from "./Turnstile";
 const KEY = "texiri-s108-draft";
 const DRAFT_TTL_MS = 30 * 24 * 60 * 60 * 1000; // drafts on shared devices shouldn't linger
 const LAST = S108_STEPS.length - 1;
-const input = "min-h-12 w-full rounded-control border border-ink/50 bg-ground px-3 text-base text-ink hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
+const input = "min-h-12 w-full rounded-control border border-ink/50 bg-field px-3 text-base text-ink hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
 const err = "mt-1 block min-h-[18px] text-[13px] font-semibold text-accent-800";
 
 /** Required fields get an asterisk; optional ones say so. */
@@ -54,7 +54,7 @@ export function ShambhaviForm() {
 
   if (state?.ok) {
     return (
-      <div role="status" className="mt-8 flex flex-col gap-4 card p-8">
+      <div role="status" className="mt-8 flex flex-col gap-4 card-white p-8">
         <Check aria-hidden className="size-10 text-accent-700" />
         <h3 className="m-0 text-[28px]">Thank you, {state.firstName}. Your application is in.</h3>
         <p className="m-0 max-w-[56ch] text-muted">Our team will review your details and get back to you soon.{state.ackSent && " We've emailed you a confirmation."}</p>
@@ -99,7 +99,7 @@ export function ShambhaviForm() {
           </li>
         ))}
       </ol>
-      <form onSubmit={onSubmit} noValidate aria-labelledby="step-h" className="mt-6 card p-[clamp(1.25rem,3vw,2.5rem)]">
+      <form onSubmit={onSubmit} noValidate aria-labelledby="step-h" className="mt-6 card-white p-[clamp(1.25rem,3vw,2.5rem)]">
         <Honeypot />
         {/* All answers travel with the final submit */}
         {Object.entries(v).map(([k, val]) => cur.fields.some((f) => f.id === k) ? null : <input key={k} type="hidden" name={k} value={val === true ? "on" : String(val)} />)}

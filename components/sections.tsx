@@ -2,7 +2,8 @@ import Link from "next/link";
 import { jsonLd as toJsonLd } from "@/lib/json-ld";
 import { ArrowRight, Building2, Check, Globe, Network, Plus, Quote, Wrench, type LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
-import { Button, H2, Kicker } from "./ui";
+import { Button, H2, Kicker, SiteImage } from "./ui";
+import type { SiteImageData } from "@/lib/images";
 import { credentials } from "@/lib/company";
 import { SITE_URL } from "@/lib/site";
 import { ResultBars } from "./visuals";
@@ -35,18 +36,24 @@ export function Breadcrumbs({ items, tone = "light" }: { items: { label: string;
   );
 }
 
-export function Hero({ kicker, title, lead, actions, aside, id = "hero-h" }:
-  { kicker: string; title: ReactNode; lead: string; actions?: ReactNode; aside?: ReactNode; id?: string }) {
+/**
+ * Page hero. `tone="navy"` is the dark version on the service pages: pass the breadcrumbs so they sit on the navy too, and use
+ * `outline-on-navy` for a second button. `asideWide` shows the right-hand side from lg up only.
+ */
+export function Hero({ kicker, title, lead, actions, aside, asideWide, breadcrumbs, tone = "light", id = "hero-h" }:
+  { kicker: ReactNode; title: ReactNode; lead: string; actions?: ReactNode; aside?: ReactNode; asideWide?: boolean; breadcrumbs?: { label: string; href: string }[]; tone?: "light" | "navy"; id?: string }) {
+  const navy = tone === "navy";
   return (
-    <section aria-labelledby={id} className="py-[clamp(2.5rem,6vw,5.5rem)]">
-      <div className={`container-content grid items-end gap-[clamp(2.5rem,5vw,5rem)] ${aside ? "lg:grid-cols-2" : ""}`}>
+    <section aria-labelledby={id} className={navy ? "surface-dark hero-glow sap-glow glow-drift bg-navy-900 text-on-navy" : ""}>
+      {breadcrumbs && <Breadcrumbs tone={tone} items={breadcrumbs} />}
+      <div className={`container-content grid gap-[clamp(2.5rem,5vw,5rem)] py-[clamp(2.5rem,6vw,5.5rem)] ${navy ? "items-center" : "items-end"} ${aside ? (navy ? "lg:grid-cols-[1.1fr_1fr]" : "lg:grid-cols-2") : ""}`}>
         <div className="hero-enter">
-          <Kicker>{kicker}</Kicker>
+          <Kicker onNavy={navy}>{kicker}</Kicker>
           <h1 id={id} className={`m-0 -ml-[0.04em] text-display ${aside ? "max-w-[16ch]" : "max-w-[22ch]"}`}>{title}</h1>
-          <p className="mt-6 max-w-[52ch] text-lead text-muted">{lead}</p>
+          <p className={`mt-6 max-w-[52ch] text-lead ${navy ? "text-on-navy-muted" : "text-muted"}`}>{lead}</p>
           {actions && <div className="mt-8 flex flex-wrap gap-3">{actions}</div>}
         </div>
-        {aside && <div className="hero-enter-late">{aside}</div>}
+        {aside && <div className={`hero-enter-late min-w-0 ${asideWide ? "max-lg:hidden" : ""}`}>{aside}</div>}
       </div>
     </section>
   );
@@ -75,9 +82,9 @@ export function CredibilityStrip() {
 export function NumberedGrid({ items, cols = 3, onNavy }: { items: { title: string; body: string; icon?: LucideIcon }[]; cols?: 3 | 4 | 5; onNavy?: boolean }) {
   const c = { 3: "md:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4", 5: "md:grid-cols-3 lg:grid-cols-5" }[cols];
   return (
-    <ol className={`mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-8 p-0 ${c}`}>
+    <ol className={`mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-4 p-0 ${c}`}>
       {items.map((it, i) => (
-        <li key={it.title} className="border-t-2 border-current pt-4">
+        <li key={it.title} className={`p-5 md:p-6 ${onNavy ? "card-navy" : "card"}`}>
           <span className="flex items-center justify-between">
             <span className={`text-sm font-extrabold ${onNavy ? "text-accent" : "text-accent-700"}`}>{String(i + 1).padStart(2, "0")}</span>
             {it.icon && <it.icon aria-hidden className={`size-6 ${onNavy ? "text-accent" : "text-accent-700"}`} />}
@@ -114,14 +121,16 @@ export function TestimonialCard({ quote, who }: { quote: string; who: string }) 
 }
 
 /** The whole card is clickable: the link's ::after covers it. `bars` adds a before/after chart once real values exist. */
-export function CaseStudyCard({ sector, title, metric, metricLabel, href, summary, bars }:
-  { sector: string; title: string; metric: string; metricLabel: string; href: string; summary?: string; bars?: { before: number; after: number; unit: string } }) {
+export function CaseStudyCard({ sector, title, metric, metricLabel, href, summary, photo, bars }:
+  { sector: string; title: string; metric: string; metricLabel: string; href: string; summary?: string; photo?: SiteImageData; bars?: { before: number; after: number; unit: string } }) {
   return (
     <article className="card lift relative flex flex-col gap-3 p-6">
+      {/* Decorative here, so no alt text: the title says what the case is about. */}
+      {photo && <SiteImage src={photo.src} alt="" ratio="aspect-[21/9] sm:aspect-[2/1]" sizes="(min-width: 1024px) 33vw, 100vw" className="-mx-3 -mt-3 mb-2" />}
       <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{sector}</span>
       <h3 className="m-0 text-[22px] leading-snug">{title}</h3>
-      <div className="flex flex-wrap items-baseline gap-2 rounded-control bg-surface p-4">
-        <span className="text-[clamp(2rem,8vw,2.5rem)] font-extrabold leading-none">{metric}</span>
+      <div className="flex flex-wrap items-baseline gap-2 rounded-control bg-field p-4">
+        <span data-count className="text-[clamp(2rem,8vw,2.5rem)] font-extrabold leading-none">{metric}</span>
         <span className="text-sm text-muted">{metricLabel}</span>
         {bars && <div className="w-full"><ResultBars {...bars} /></div>}
       </div>

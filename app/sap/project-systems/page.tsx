@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Button, Section } from "@/components/ui";
-import { Breadcrumbs, CTABand, FAQAccordion, Hero } from "@/components/sections";
-import { ModulePanel } from "@/components/diagrams";
-import { Callout, CaseCards, FeaturedOffer, ProblemCards, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { CTABand, FAQAccordion, Hero } from "@/components/sections";
+import { relatedModules } from "@/components/diagrams";
+import { ServicePanel } from "@/components/HeroPanel";
+import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
 import { caseBySlug } from "@/lib/case-studies";
+import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): Project Systems becomes its own practice, for capital-projects controllers and PMOs.
@@ -42,16 +44,18 @@ const utility = caseBySlug("utility-australia")!;
 export default function ProjectSystemsPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Project Systems", href: "/sap/project-systems/" }]} />
       <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Project Systems", href: "/sap/project-systems/" }]}
         kicker="SAP Project Systems · Capital projects · Investment management"
         title="Capital projects in SAP PS, planned, costed and settled correctly."
         lead="We implement, migrate and support SAP Project Systems for utilities, infrastructure, energy and manufacturing, from WBS design to settlement into assets."
-        aside={<ModulePanel active="ps" />}
-        actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("ps-consultant").href} variant="secondary">Talk to a PS consultant</Button></>}
+        aside={<ServicePanel service="ps" />}
+        asideWide
+        actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("ps-consultant").href} variant="outline-on-navy">Talk to a PS consultant</Button></>}
       />
 
-      <WhoFor>Project controllers, PMOs and finance teams running capital programmes, shutdowns, turnarounds or customer projects in SAP.</WhoFor>
+      <WhoFor photo={photos.construction}>Project controllers, PMOs and finance teams running capital programmes, shutdowns, turnarounds or customer projects in SAP.</WhoFor>
 
       <ProblemCards items={problems} kicker="SAP Project Systems" />
 
@@ -73,6 +77,7 @@ export default function ProjectSystemsPage() {
       <CaseCards cases={[{ ...utility, cardTitle: "Project Systems, Plant Maintenance and Finance data migrated to S/4HANA for a top Australian utility", metricLabel: "WBS elements migrated, operations running throughout" }]} title="Project Systems case study" />
 
       <FAQAccordion id="faq-h" title="Project Systems questions" faqs={faqs} />
+      <RelatedLinks items={relatedModules("ps")} />
       <CTABand title="Moving capital projects to S/4HANA? Start with the open ones." note="A senior SAP consultant reads every enquiry and replies personally." primary={assessment} />
       <ServiceJsonLd name="SAP Project Systems" serviceType="SAP Project Systems implementation, migration and support" />
     </>

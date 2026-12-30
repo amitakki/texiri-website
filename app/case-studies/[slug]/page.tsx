@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
-import { H2, Kicker, Section } from "@/components/ui";
+import { H2, Kicker, Section, SiteImage } from "@/components/ui";
 import { Breadcrumbs, CTABand, TestimonialCard } from "@/components/sections";
 import { ProofStats } from "@/components/article";
 import { caseBySlug, caseHref, caseStudies, caseTagLine, listedCaseStudies } from "@/lib/case-studies";
@@ -44,11 +44,12 @@ export default async function CaseStudyPage({ params }: Props) {
           <div className="mt-8 grid items-end gap-x-[clamp(2.5rem,5vw,5rem)] gap-y-6 lg:grid-cols-2">
             <p className="m-0 max-w-[52ch] text-lead text-muted">{c.summary}</p>
             <div className="flex flex-wrap items-baseline gap-3 rounded-card bg-surface p-5">
-              <span className="text-[48px] font-extrabold leading-none">{c.metric}</span>
+              <span data-count className="text-[48px] font-extrabold leading-none">{c.metric}</span>
               <span className="text-[15px] text-muted">{c.metricLabel}</span>
             </div>
           </div>
         </div>
+        {c.photo && <div className="hero-enter-late container-content mt-[clamp(2rem,4vw,3rem)]"><SiteImage {...c.photo} ratio="aspect-video md:aspect-[3/1]" sizes="(min-width: 1280px) 1184px, 100vw" priority /></div>}
       </section>
 
       <section aria-labelledby="snap-h" className="pb-[clamp(2.5rem,5vw,4rem)]">

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Check } from "lucide-react";
 import { Button, H2, Kicker, Section } from "@/components/ui";
-import { Breadcrumbs, CaseStudyCard, CTABand, FAQAccordion, Hero } from "@/components/sections";
-import { ModulePanel } from "@/components/diagrams";
-import { Callout, CaseCards, FeaturedOffer, ProblemCards, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { CaseStudyCard, CTABand, FAQAccordion, Hero } from "@/components/sections";
+import { relatedModules } from "@/components/diagrams";
+import { ServicePanel } from "@/components/HeroPanel";
+import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
 import { HashForward } from "@/components/HashForward";
 import { caseBySlug, caseHref, caseTagLine } from "@/lib/case-studies";
+import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): the flagship practice page. Copy follows the brief section by section.
@@ -56,16 +58,18 @@ const cases = ["retail-usa", "telecom-refx-2klicks"].map((s) => caseBySlug(s)!);
 export default function ReFxPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "RE-FX & Lease Accounting", href: "/sap/re-fx/" }]} />
       <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "RE-FX & Lease Accounting", href: "/sap/re-fx/" }]}
         kicker="SAP RE-FX · RE Classic to RE-FX · C4RE · IFRS 16 · ASC 842"
         title="SAP RE-FX, done by people who build RE-FX tools."
         lead="Implementation, S/4HANA migration and support for real estate portfolios and lease accounting. We have architected RE-FX solutions for clients across real estate, retail, telecom and manufacturing, managing 100,000+ lease contracts, and our 2Klicks tool runs inside RE-FX at clients in the US, Europe and Australia."
-        aside={<ModulePanel active="re-fx" />}
-        actions={<><Button href={healthCheck.href} arrow data-track="cta_click">{healthCheck.label}</Button><Button href="/2klicks/" variant="secondary">See 2Klicks for RE-FX</Button></>}
+        aside={<ServicePanel service="re-fx" />}
+        asideWide
+        actions={<><Button href={healthCheck.href} arrow data-track="cta_click">{healthCheck.label}</Button><Button href="/2klicks/" variant="outline-on-navy">See 2Klicks for RE-FX</Button></>}
       />
 
-      <WhoFor>Property groups, retailers, telecoms, utilities and any business with a large lease portfolio, on ECC, S/4HANA or SAP Cloud for Real Estate (C4RE).</WhoFor>
+      <WhoFor photo={photos.offices}>Property groups, retailers, telecoms, utilities and any business with a large lease portfolio, on ECC, S/4HANA or SAP Cloud for Real Estate (C4RE).</WhoFor>
 
       <ProblemCards items={problems} kicker="SAP RE-FX" />
 
@@ -83,13 +87,13 @@ export default function ReFxPage() {
             <div className="mt-8"><Button href={offer("re-classic-assessment").href} variant="navy" arrow data-track="cta_click">Book a RE Classic to RE-FX assessment</Button></div>
           </div>
           <div className="self-start lg:sticky lg:top-24">
-            <CaseStudyCard sector={caseTagLine(singapore)} title={singapore.cardTitle} metric={singapore.metric} metricLabel={singapore.metricLabel} href={caseHref(singapore)} />
+            <CaseStudyCard sector={caseTagLine(singapore)} title={singapore.cardTitle} metric={singapore.metric} metricLabel={singapore.metricLabel} href={caseHref(singapore)} photo={singapore.photo} />
           </div>
         </div>
       </Section>
 
       <Section labelledBy="klicks-h" tone="surface" ruled>
-        <div className="flex flex-col gap-[clamp(2.5rem,5vw,4rem)]">
+        <div className="flex flex-col gap-4">
           <Callout id="klicks-h" kicker="2Klicks in RE-FX" title="How 2Klicks helps in RE-FX" link={{ label: "Explore 2Klicks", href: "/2klicks/" }}>
             <p className="m-0">One Excel template per object: business entity, building, property, rental object, contract, contract offer. Mass creation by copy, cross-company-code transfer, condition download with values, memo fields, custom Z-fields, mass activation.</p>
           </Callout>
@@ -110,6 +114,7 @@ export default function ReFxPage() {
       <CaseCards cases={cases} title="RE-FX case studies" />
 
       <FAQAccordion id="faq-h" title="RE-FX questions" faqs={faqs} />
+      <RelatedLinks items={relatedModules("re-fx")} />
       <CTABand title="Running RE-FX on ECC? Let's look at your contracts before the 2027 deadline does." note="A senior SAP consultant reads every enquiry and replies personally." primary={healthCheck} />
       <ServiceJsonLd name="SAP RE-FX and Lease Accounting" serviceType="SAP RE-FX implementation, migration and support" />
       <HashForward map={{ eam: "/sap/project-systems/", ps: "/sap/project-systems/", finance: "/sap/fico/" }} />

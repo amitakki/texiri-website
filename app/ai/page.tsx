@@ -95,7 +95,7 @@ const governance: [LucideIcon, string][] = [
 export default function AiForSapPage() {
   return (
     <>
-      <section aria-labelledby="hero-h" className="surface-dark hero-glow bg-navy-900 text-on-navy">
+      <section aria-labelledby="hero-h" className="surface-dark hero-glow glow-drift bg-navy-900 text-on-navy">
         <Breadcrumbs tone="navy" items={[{ label: "Home", href: "/" }, { label: "AI for SAP", href: "/ai/" }]} />
         <div className="container-content grid items-center gap-[clamp(2.5rem,5vw,5rem)] pb-[clamp(3rem,6vw,5rem)] pt-[clamp(2.5rem,6vw,5rem)] lg:grid-cols-[1.05fr_1fr]">
           <div className="hero-enter">
@@ -144,7 +144,7 @@ export default function AiForSapPage() {
         <AiKicker light>Workshop, then pilot</AiKicker>
         <H2 id="eng-h">How we engage</H2>
         {/* One split panel, not two cards, as on the previous AI page. */}
-        <div className="relative mt-[clamp(2.5rem,5vw,3.5rem)] card grid lg:grid-cols-2">
+        <div className="relative mt-[clamp(2.5rem,5vw,3.5rem)] card-white grid lg:grid-cols-2">
           <span aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-hairline bg-ground shadow-card font-extrabold lg:grid">then</span>
           {routes.map((r, i) => (
             <article key={r.t} aria-labelledby={`${r.track}-h`} className={`flex flex-col p-[clamp(1.5rem,3.5vw,2.75rem)] ${i ? "border-t-2 border-ink lg:border-l-2 lg:border-t-0" : ""}`}>

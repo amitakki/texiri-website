@@ -10,6 +10,7 @@ import { formatDate, type Article } from "@/lib/insights";
 export function ArticleHero({ article, lead, byline, image }: { article: Article; lead: string; byline: string; image: SiteImageData }) {
   return (
     <section aria-labelledby="hero-h" className="py-[clamp(2.5rem,6vw,5.5rem)]">
+      <div aria-hidden className="read-progress" />
       <div className="container-content grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
         <div className="hero-enter">
           <Kicker>{article.category}</Kicker>
@@ -145,7 +146,7 @@ export function SourcedStats({ stats }: { stats: { n: string; l: string; s: stri
 export function ProofStats({ items }: { items: [string, string][] }) {
   return (
     <dl className="mb-0 mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-3">
-      {items.map(([n, l]) => <div key={n} className="card p-5"><dt className="sr-only">{l}</dt><dd className="m-0"><span className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{n}</span><span className="mt-2 block text-[15px] text-muted">{l}</span></dd></div>)}
+      {items.map(([n, l]) => <div key={n} className="card p-5"><dt className="sr-only">{l}</dt><dd className="m-0"><span data-count className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{n}</span><span className="mt-2 block text-[15px] text-muted">{l}</span></dd></div>)}
     </dl>
   );
 }
