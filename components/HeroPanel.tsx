@@ -70,7 +70,7 @@ function Body({ panel }: { panel: HeroPanelData }) {
                   </tr>
                 ))}
           </tbody>
-          {panel.kind === "ledger" && <tfoot><tr className="border-t-2 border-on-navy/30 font-extrabold"><th scope="row" className="py-2.5 text-left">Total</th><td className="py-2.5 text-right tabular-nums">{panel.total}</td><td className="py-2.5 text-right tabular-nums">{panel.total}</td></tr></tfoot>}
+          {panel.kind === "ledger" && <tfoot><tr className="border-t border-on-navy/30 font-extrabold"><th scope="row" className="py-2.5 text-left">Total</th><td className="py-2.5 text-right tabular-nums">{panel.total}</td><td className="py-2.5 text-right tabular-nums">{panel.total}</td></tr></tfoot>}
         </table>
       );
   }

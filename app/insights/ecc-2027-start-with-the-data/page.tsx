@@ -107,7 +107,7 @@ export default function EccArticlePage() {
           <p>The later dates buy time, at a price. They don&apos;t remove the migration. They move it.</p>
         </>}>
         <Figure className="mt-[clamp(2rem,4vw,3rem)]" caption="SAP ECC maintenance dates. Source: SAPinsider, September 2026; eligible products for the transition option are listed in SAP Note 3591251.">
-          <div className="surface-dark bg-navy-900 p-[clamp(1.5rem,4vw,3rem)] text-on-navy">
+          <div className="surface-dark rounded-card bg-navy-900 p-[clamp(1.5rem,4vw,3rem)] text-on-navy">
             <Track
               label="SAP ECC maintenance timeline: today, end of 2027, 2028 to 2030, 2031 to 2033"
               onNavy

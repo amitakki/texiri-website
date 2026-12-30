@@ -84,7 +84,7 @@ export default function ReFxPage() {
             <Kicker>Our speciality</Kicker>
             <H2 id="rc-h" className="max-w-[20ch]">RE Classic to RE-FX migration</H2>
             <p className="mt-6 max-w-[60ch] text-lg text-muted">SAP RE Classic is not available in S/4HANA. Every company still running it has to move its real estate data and processes to RE-FX before, or as part of, its S/4HANA programme. We are specialists in exactly this conversion.</p>
-            <ul className="m-0 mt-8 list-none border-t-2 border-ink p-0">
+            <ul className="m-0 mt-8 list-none border-t border-rule p-0">
               {reClassic.map((r) => <li key={r} className="grid grid-cols-[28px_1fr] gap-3 border-b border-hairline py-3.5 text-[17px]"><Check aria-hidden className="mt-0.5 size-5.5 text-accent-700" />{r}</li>)}
             </ul>
             <div className="mt-8"><Button href={offer("re-classic-assessment").href} variant="navy" arrow data-track="cta_click">Book a RE Classic to RE-FX assessment</Button></div>

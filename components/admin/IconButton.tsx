@@ -2,18 +2,18 @@ import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 /**
- * Square icon-only controls for the actions repeated on every photo card and job-opening row.
+ * Icon-only controls for the actions repeated on every photo card and job-opening row.
  * The action is named three ways: the icon, a tooltip shown on hover and on keyboard focus,
  * and the aria-label (the full name with context, e.g. "Delete Senior Engineer") for screen readers.
  */
 export const iconControl = (danger?: boolean) =>
-  `group relative inline-flex size-10 flex-none items-center justify-center border-2 bg-ground no-underline hover:bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40 ${danger ? "border-accent-700 text-accent-800" : "border-ink text-ink"}`;
+  `group relative inline-flex size-10 flex-none items-center justify-center rounded-control border bg-field no-underline hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40 ${danger ? "border-accent-700 text-accent-800" : "border-ink/50 text-ink"}`;
 
 /** The visible name of an icon control: above it, on hover or keyboard focus. */
 export function Tip({ children }: { children: ReactNode }) {
   return (
     <span aria-hidden="true"
-      className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap bg-navy-900 px-2 py-1 text-xs font-bold text-on-navy opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-focus-within:opacity-100">
+      className="pointer-events-none absolute bottom-full left-1/2 z-10 mb-1.5 -translate-x-1/2 whitespace-nowrap rounded-chip bg-navy-900 px-2 py-1 text-xs font-bold text-on-navy opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-focus-within:opacity-100">
       {children}
     </span>
   );

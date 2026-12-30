@@ -120,7 +120,7 @@ export function DataTable({ caption, head, rows }: { caption: string; head: [str
       <table role="table" className="w-full border-collapse text-[15px] leading-normal">
         <caption className="mb-4 text-left text-lg font-extrabold">{caption}</caption>
         <thead role="rowgroup" className="max-md:sr-only">
-          <tr role="row" className="border-b-2 border-ink">
+          <tr role="row" className="border-b border-rule">
             {head.map((h) => <th key={h} role="columnheader" scope="col" className="py-2.5 pr-4 text-left text-xs font-semibold uppercase tracking-[0.08em] text-muted">{h}</th>)}
           </tr>
         </thead>

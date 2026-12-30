@@ -90,11 +90,11 @@ export function KlicksTimeline() {
   const title = (t: string, d: string) => <p className="m-0 mb-6 text-[15px] text-muted"><strong className="mr-2 text-lg text-ink">{t}</strong>{d}</p>;
   return (
     <div className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-10">
-      <div className="border-t-2 border-ink pt-6">
+      <div className="border-t border-rule pt-6">
         {title("Traditional programs", "Seven stages, many hand-offs")}
         <Track label="Traditional load program: seven stages over 100+ days" rowFrom="lg" items={traditional.map(([label, note]) => ({ label, note, node: "hollow" }))} />
       </div>
-      <div className="border-t-2 border-ink pt-6">
+      <div className="border-t border-rule pt-6">
         {title("2Klicks", "No hand-offs, live on day 1")}
         <div className="lg:max-w-[calc(3/7*100%)]"><Track label="2Klicks: purchase, install and use on day 1" rowFrom="lg" items={klicks.map(([label, note]) => ({ label, note }))} /></div>
       </div>

@@ -147,7 +147,7 @@ export default function AiForSapPage() {
         <div className="relative mt-[clamp(2.5rem,5vw,3.5rem)] card-white grid lg:grid-cols-2">
           <span aria-hidden className="absolute left-1/2 top-1/2 z-10 hidden size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-hairline bg-ground shadow-card font-extrabold lg:grid">then</span>
           {routes.map((r, i) => (
-            <article key={r.t} aria-labelledby={`${r.track}-h`} className={`flex flex-col p-[clamp(1.5rem,3.5vw,2.75rem)] ${i ? "border-t-2 border-ink lg:border-l-2 lg:border-t-0" : ""}`}>
+            <article key={r.t} aria-labelledby={`${r.track}-h`} className={`flex flex-col p-[clamp(1.5rem,3.5vw,2.75rem)] ${i ? "border-t border-hairline lg:border-l lg:border-t-0" : ""}`}>
               <Label className="text-ai-ink">{r.when}</Label>
               <h3 id={`${r.track}-h`} className="m-0 mt-3 text-[clamp(1.5rem,2.6vw,2rem)]">{r.t}</h3>
               <p className="m-0 mt-2 max-w-[44ch] text-muted">{r.d}</p>
@@ -172,7 +172,7 @@ export default function AiForSapPage() {
           <div>
           <ul className="m-0 grid list-none gap-x-6 p-0 sm:grid-cols-2">
             {governance.map(([Icon, t]) => (
-              <li key={t} className="grid grid-cols-[28px_1fr] gap-3 border-t-2 border-ink py-5 text-[17px] font-bold"><Icon aria-hidden className="mt-0.5 size-5.5 text-ai-ink" />{t}</li>
+              <li key={t} className="grid grid-cols-[28px_1fr] gap-3 border-t border-rule py-5 text-[17px] font-bold"><Icon aria-hidden className="mt-0.5 size-5.5 text-ai-ink" />{t}</li>
             ))}
           </ul>
           <SiteImage {...images.aiGovernance} ratio="aspect-[2/1]" className="mt-4" />

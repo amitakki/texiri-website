@@ -7,7 +7,8 @@ import { publish } from "@/app/admin/actions";
 import { LIMITS, type PhotoSection } from "@/lib/photos/limits";
 import * as ops from "@/lib/photos/ops";
 import { manifestProblems, realCount, spotLabels, type CsrEvent, type Photo, type PhotoManifest, type PhotoSet, type PortraitKey, type SpotKey } from "@/lib/photos/schema";
-import { Badge, PhotoCard, smallButton } from "./PhotoCard";
+import { Badge, PhotoCard } from "./PhotoCard";
+import { Note, onNavyButton, primaryButton, saveBar, sectionTitle, smallButton, smallField } from "./styles";
 import { rejectReason, uploadPhoto, type Storage } from "./upload";
 
 const DRAFT_KEY = "texiri-photo-draft";
@@ -122,15 +123,15 @@ export function PhotoAdmin({ initial, storage }: { initial: PhotoManifest; stora
 
   return (
     <div className="flex flex-col gap-[clamp(2.5rem,5vw,4rem)] pb-48">
-      {readOnly && <Callout tone="error">Photo storage isn&apos;t configured on this deployment (BLOB_READ_WRITE_TOKEN), so nothing can be uploaded or published. The site shows the built-in photos.</Callout>}
-      {restored && changed.length > 0 && <Callout>Your unpublished changes from last time are restored.</Callout>}
+      {readOnly && <Note tone="error">Photo storage isn&apos;t configured on this deployment (BLOB_READ_WRITE_TOKEN), so nothing can be uploaded or published. The site shows the built-in photos.</Note>}
+      {restored && changed.length > 0 && <Note>Your unpublished changes from last time are restored.</Note>}
       <LifeSection {...ctx} />
       <SpotSection {...ctx} spot="office" where="About → Our story, and Contact → Offices" />
       <SpotSection {...ctx} spot="learners" where="the Shambhavi 108 page" />
       <PortraitSection {...ctx} />
       <CsrSection {...ctx} />
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-accent bg-navy-900 text-on-navy">
+      <div className={saveBar}>
         <div className="container-content flex flex-col gap-3 py-4 lg:flex-row lg:items-start lg:justify-between">
           <div className="flex flex-col gap-1 text-sm" role="status" aria-live="polite">
             {busy ? <strong>{busy}</strong> : (
@@ -146,9 +147,9 @@ export function PhotoAdmin({ initial, storage }: { initial: PhotoManifest; stora
               </>
             )}
           </div>
-          <div className="flex flex-none gap-3">
-            <button type="button" onClick={onDiscard} disabled={!changed.length || busy !== null} className="min-h-12 border-2 border-on-navy px-4 font-extrabold disabled:opacity-40">Discard changes</button>
-            <button type="button" onClick={onPublish} disabled={readOnly || problems.length > 0 || busy !== null} className="min-h-12 bg-accent px-5 font-extrabold text-ink disabled:opacity-40">Publish changes</button>
+          <div className="flex flex-none flex-wrap gap-3">
+            <button type="button" onClick={onDiscard} disabled={!changed.length || busy !== null} className={onNavyButton}>Discard changes</button>
+            <button type="button" onClick={onPublish} disabled={readOnly || problems.length > 0 || busy !== null} className={primaryButton}>Publish changes</button>
           </div>
         </div>
       </div>
@@ -167,21 +168,17 @@ type SectionProps = {
 
 function Panel({ id, title, intro, children }: { id: string; title: string; intro: ReactNode; children: ReactNode }) {
   return (
-    <section aria-labelledby={`${id}-h`} className="border-t-2 border-ink pt-6">
-      <h2 id={`${id}-h`} className="m-0 text-[clamp(1.5rem,2.6vw,2rem)]">{title}</h2>
+    <section aria-labelledby={`${id}-h`} className="border-t border-rule pt-6">
+      <h2 id={`${id}-h`} className={`m-0 ${sectionTitle}`}>{title}</h2>
       <div className="mt-2 max-w-[72ch] text-[15px] text-muted">{intro}</div>
       <div className="mt-6">{children}</div>
     </section>
   );
 }
 
-function Callout({ children, tone = "info" }: { children: ReactNode; tone?: "info" | "error" }) {
-  return <p className={`m-0 border-l-4 px-4 py-3 ${tone === "error" ? "border-accent-700 bg-accent-100" : "border-navy-900 bg-surface"}`}>{children}</p>;
-}
-
 function UploadButton({ label, multiple = true, disabled, small, ariaLabel, onFiles }: { label: string; multiple?: boolean; disabled?: boolean; small?: boolean; ariaLabel?: string; onFiles: (files: File[]) => void }) {
   return (
-    <label className={`inline-flex items-center bg-accent font-extrabold text-ink ${small ? "min-h-10 px-3 text-sm" : "min-h-12 px-5"} ${disabled ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-accent-600"} focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink`}>
+    <label className={`inline-flex items-center rounded-control bg-accent font-extrabold text-ink ${small ? "min-h-10 px-3 text-sm" : "min-h-12 px-5"} ${disabled ? "pointer-events-none opacity-40" : "cursor-pointer hover:bg-accent-600"} focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ink`}>
       {label}
       <input type="file" className="sr-only" aria-label={ariaLabel} accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple={multiple} disabled={disabled}
         onChange={(e) => { const files = [...(e.target.files ?? [])]; e.target.value = ""; if (files.length) onFiles(files); }} />
@@ -233,11 +230,11 @@ function SetEditor({ set, name, section, apply, edit, handleFiles, readOnly, bus
   const label = `${name}: ${set.caption.trim() || "no caption"}`;
   const uploadSection: PhotoSection = section === "featured" ? "life" : section;
   return (
-    <article aria-label={label} className="border-2 border-ink p-4">
+    <article aria-label={label} className="card p-4 md:p-5">
       <div className="flex flex-wrap items-end gap-4">
         <label className="flex min-w-[min(100%,22rem)] flex-1 flex-col gap-1 text-sm font-bold">
           {name}: caption
-          <input className="min-h-10 border-2 border-rule px-2 font-normal" value={set.caption} maxLength={140} disabled={readOnly}
+          <input className={smallField} value={set.caption} maxLength={140} disabled={readOnly}
             onChange={(e) => apply((d) => ops.updateSetCaption(d, set.id, e.target.value))} />
         </label>
         <UploadButton label="Add photos" ariaLabel={`Add photos to ${name}`} disabled={readOnly || busy || room <= 0}
@@ -303,7 +300,7 @@ function CsrSection(props: SectionProps) {
 
 function ExampleEvent({ event, apply, readOnly }: SectionProps & { event: CsrEvent }) {
   return (
-    <article className="flex flex-wrap items-center justify-between gap-3 border-2 border-dashed border-rule bg-surface p-4">
+    <article className="flex flex-wrap items-center justify-between gap-3 rounded-card border border-dashed border-rule bg-surface p-4">
       <p className="m-0 max-w-[60ch] text-sm"><strong>Example event</strong> ({event.photos[0]?.caption ?? "placeholder"}). Shown on preview sites only until a real event is published; never next to real events.</p>
       <button type="button" className={smallButton} disabled={readOnly} onClick={() => apply((d) => ops.removeCsrEvent(d, event.id))}>Delete example</button>
     </article>
@@ -314,9 +311,9 @@ function CsrEventEditor({ event: e, apply, edit, handleFiles, readOnly, busy }: 
   const set = (patch: Parameters<typeof ops.updateCsrEvent>[2]) => apply((d) => ops.updateCsrEvent(d, e.id, patch));
   const room = ops.csrRoom(e);
   const name = e.title.trim() || "New event";
-  const input = "min-h-10 border-2 border-rule px-2 font-normal";
+  const input = smallField;
   return (
-    <article aria-label={`CSR event: ${name}`} className="border-2 border-ink p-4">
+    <article aria-label={`CSR event: ${name}`} className="card p-4 md:p-5">
       <div className="grid gap-4 md:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm font-bold">Title<input className={input} value={e.title} maxLength={120} onChange={(x) => set({ title: x.target.value })} /></label>
         <div className="grid grid-cols-2 gap-4">

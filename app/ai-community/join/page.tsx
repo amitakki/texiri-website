@@ -19,7 +19,7 @@ export default function JoinPage() {
             <span className="rounded-pill self-start bg-navy-900 px-3.5 py-1.5 text-[13px] font-bold text-com-surface">TEXIRI AI Community</span>
             <h1 id="hero-h" className="m-0 max-w-[12ch] text-[clamp(2.5rem,5vw,4.25rem)] leading-none tracking-[-0.03em]">Pull up a chair. Let&apos;s learn AI.</h1>
             <p className="m-0 max-w-[44ch] text-lg">Join to hear about online sessions and workshops, and to share your projects with other members.</p>
-            <div className="flex flex-col gap-2 border-t-2 border-navy-900/20 pt-5">
+            <div className="flex flex-col gap-2 border-t border-navy-900/20 pt-5">
               <strong>Why we ask for this</strong>
               <p className="m-0 text-[15px]">Your city helps us plan in-person sessions. Your role and experience help us suggest the right learning path. That&apos;s all we use them for.</p>
               <p className="m-0 text-[15px]">Your details are kept separate from Texiri&apos;s business enquiries and are never used for sales. Read the <Link href="/legal/privacy/" className="font-bold text-navy-900 underline">Privacy Policy</Link>.</p>

@@ -47,7 +47,7 @@ export function LegalTable({ head, rows }: { head: string[]; rows: ReactNode[][]
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-[15px] leading-normal">
         <thead className="max-md:sr-only">
-          <tr className="border-b-2 border-ink">{head.map((h) => <th key={h} scope="col" className="py-2.5 pr-4 text-left text-xs font-semibold uppercase tracking-[0.08em] text-muted">{h}</th>)}</tr>
+          <tr className="border-b border-rule">{head.map((h) => <th key={h} scope="col" className="py-2.5 pr-4 text-left text-xs font-semibold uppercase tracking-[0.08em] text-muted">{h}</th>)}</tr>
         </thead>
         <tbody>
           {rows.map((r, i) => (

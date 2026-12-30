@@ -36,7 +36,7 @@ export default async function Shambhavi108Page() {
             <span className="mb-3 block text-kicker font-bold uppercase tracking-[0.1em]">Register</span>
             <h2 id="reg-h" className="m-0 text-h2">Tell us about yourself</h2>
             <p className="mb-0 mt-5 text-[17px]">Four short steps, about 15 minutes. Your answers are saved on this device as you go, so you can come back and finish later.</p>
-            <p className="mb-0 mt-6 border-t-2 border-navy-900/20 pt-5 text-[15px]">Questions about the programme? Call <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="whitespace-nowrap font-bold text-navy-900 underline">{contact.phoneDisplay}</a> or email <a href={`mailto:${contact.email}`} className="font-bold text-navy-900 underline">{contact.email}</a>.</p>
+            <p className="mb-0 mt-6 border-t border-navy-900/20 pt-5 text-[15px]">Questions about the programme? Call <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="whitespace-nowrap font-bold text-navy-900 underline">{contact.phoneDisplay}</a> or email <a href={`mailto:${contact.email}`} className="font-bold text-navy-900 underline">{contact.email}</a>.</p>
           </div>
           <div className="min-w-0 [&>ol]:mt-0"><ShambhaviForm /></div>
         </div>

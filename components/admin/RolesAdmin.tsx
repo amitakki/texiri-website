@@ -4,6 +4,7 @@ import { ExternalLink, Eye, EyeOff, Pencil, Save, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useActionState } from "react";
 import { IconButton, iconControl, Tip } from "./IconButton";
+import { chip, field, Note, primaryButton, secondaryButton } from "./styles";
 import { roleAction, teamAction, type RolesState } from "@/app/admin/actions";
 import { allRolesNewestFirst, teamName } from "@/lib/roles/ops";
 import { employmentLabel, formatDate, formatLocations, roleHref, type RolesDoc } from "@/lib/roles/schema";
@@ -19,7 +20,6 @@ const DONE: Record<string, string> = {
   "team-delete": "Team deleted.",
 };
 
-const btn = "min-h-11 border-2 border-ink px-3 text-sm font-extrabold disabled:opacity-40";
 const confirmDelete = (what: string) => (e: React.FormEvent<HTMLFormElement>) => {
   if (!window.confirm(`Delete ${what}? This can't be undone.`)) e.preventDefault();
 };
@@ -48,19 +48,19 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
             <h3 id="roles-list-h" className="m-0 text-[clamp(1.25rem,2vw,1.5rem)]">All job openings</h3>
             <p className="mb-0 mt-1 text-sm text-muted">{roles.length} in total, {published} published on the Careers page.</p>
           </div>
-          {readOnly ? null : <Link href="/admin/?tab=jobs&edit=new" className="inline-flex min-h-12 items-center bg-accent px-5 font-extrabold text-ink no-underline">Add job opening</Link>}
+          {readOnly ? null : <Link href="/admin/?tab=jobs&edit=new" className={`${primaryButton} hover:bg-accent-600`}>Add job opening</Link>}
         </div>
         <div role="status" aria-live="polite">
           {doneText && <Note>{doneText}</Note>}
           {roleState?.message && <Note tone="error">{roleState.message}</Note>}
         </div>
         {roles.length === 0 ? (
-          <p className="m-0 border-2 border-dashed border-rule p-6 text-muted">No job openings yet. The Careers page says there are no open roles right now and points to the general application.</p>
+          <p className="m-0 rounded-card border border-dashed border-rule p-6 text-muted">No job openings yet. The Careers page says there are no open roles right now and points to the general application.</p>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="card relative overflow-x-auto px-4 md:px-5">
             <table className="w-full min-w-[760px] border-collapse text-left text-[15px]">
               <thead>
-                <tr className="border-b-2 border-ink text-sm">
+                <tr className="border-b border-rule text-sm">
                   <th scope="col" className="py-3 pr-4">Job opening</th>
                   <th scope="col" className="py-3 pr-4">Team</th>
                   <th scope="col" className="py-3 pr-4">Status</th>
@@ -71,14 +71,14 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
               </thead>
               <tbody>
                 {roles.map((r) => (
-                  <tr key={r.id} className="border-b border-rule align-top">
+                  <tr key={r.id} className="border-b border-hairline align-top last:border-b-0">
                     <th scope="row" className="py-3 pr-4 font-normal">
                       <span className="block font-extrabold">{r.title}</span>
                       <span className="block text-sm text-muted">{employmentLabel(r.employmentType)} · {formatLocations(r.locations)}</span>
                     </th>
                     <td className="py-3 pr-4">{teamName(doc, r.teamId)}</td>
                     <td className="py-3 pr-4">
-                      <span className={`px-2 py-0.5 text-xs font-bold uppercase tracking-[0.04em] ${r.published ? "bg-accent text-ink" : "border border-dashed border-rule text-muted"}`}>{r.published ? "Published" : "Hidden"}</span>
+                      <span className={`${chip} ${r.published ? "bg-accent text-ink" : "border border-dashed border-rule text-muted"}`}>{r.published ? "Published" : "Hidden"}</span>
                     </td>
                     <td className="py-3 pr-4 whitespace-nowrap">{formatDate(r.postedAt)}</td>
                     <td className="py-3 pr-4 whitespace-nowrap">{r.closingDate ? formatDate(r.closingDate) : "—"}</td>
@@ -111,7 +111,7 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
         )}
       </section>
 
-      <section aria-labelledby="teams-h" className="flex flex-col gap-4 border-t-2 border-ink pt-6">
+      <section aria-labelledby="teams-h" className="flex flex-col gap-4 border-t border-rule pt-6">
         <div>
           <h3 id="teams-h" className="m-0 text-[clamp(1.25rem,2vw,1.5rem)]">Teams</h3>
           <p className="mb-0 mt-1 max-w-[64ch] text-sm text-muted">The Careers page has a filter button for each team that has a published role. A team that a job opening still uses can&apos;t be deleted: move its openings to another team first.</p>
@@ -126,7 +126,7 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
                   <form action={teamFormAction} className="flex flex-wrap items-center gap-2">
                     {hidden("rename", t.id)}
                     <label className="sr-only" htmlFor={`team-${t.id}`}>Name of the {t.name} team</label>
-                    <input id={`team-${t.id}`} name="name" defaultValue={t.name} maxLength={40} disabled={readOnly} className="min-h-11 w-64 border-2 border-rule bg-ground px-3" />
+                    <input id={`team-${t.id}`} name="name" defaultValue={t.name} maxLength={40} disabled={readOnly} className={`${field} w-64 max-w-full`} />
                     <span className="min-w-20 text-sm text-muted">{count} {count === 1 ? "opening" : "openings"}</span>
                     <IconButton type="submit" disabled={readOnly || teamPending} icon={Save} tip="Save new name" label={`Rename ${t.name}`} />
                   </form>
@@ -142,14 +142,10 @@ export function RolesAdmin({ doc, done, readOnly }: { doc: RolesDoc; done?: stri
         <form action={teamFormAction} className="flex flex-wrap items-center gap-2">
           {hidden("add")}
           <label htmlFor="team-new" className="sr-only">New team name</label>
-          <input id="team-new" name="name" placeholder="New team name" maxLength={40} disabled={readOnly} className="min-h-11 w-64 border-2 border-rule bg-ground px-3" />
-          <button type="submit" disabled={readOnly || teamPending} className={btn}>Add team</button>
+          <input id="team-new" name="name" placeholder="New team name" maxLength={40} disabled={readOnly} className={`${field} w-64 max-w-full`} />
+          <button type="submit" disabled={readOnly || teamPending} className={secondaryButton}>Add team</button>
         </form>
       </section>
     </div>
   );
-}
-
-export function Note({ children, tone = "info" }: { children: React.ReactNode; tone?: "info" | "error" }) {
-  return <p className={`m-0 border-l-4 px-4 py-3 ${tone === "error" ? "border-accent-700 bg-accent-100" : "border-navy-900 bg-surface"}`}>{children}</p>;
 }

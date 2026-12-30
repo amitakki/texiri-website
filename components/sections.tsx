@@ -101,7 +101,7 @@ export function CheckList({ items }: { items: { t: string; d: string }[] }) {
   return (
     <ul className="m-0 grid list-none gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-3">
       {items.map((c) => (
-        <li key={c.t} className="grid grid-cols-[28px_1fr] gap-3 border-t-2 border-ink py-6">
+        <li key={c.t} className="grid grid-cols-[28px_1fr] gap-3 border-t border-rule py-6">
           <Check aria-hidden className="mt-0.5 size-5.5 text-accent-700" />
           <div><h3 className="mb-1 text-[19px]">{c.t}</h3><p className="m-0 text-[15px] text-muted">{c.d}</p></div>
         </li>

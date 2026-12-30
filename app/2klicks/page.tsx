@@ -123,7 +123,7 @@ export default function TwoKlicksPage() {
                 <div className="grid gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[1fr_2fr]">
                   <div>
                     <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">RE-FX objects</span>
-                    <ul className="m-0 list-none border-t-2 border-ink p-0">
+                    <ul className="m-0 list-none border-t border-rule p-0">
               {refxObjects.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
             </ul>
                     <p className="mb-0 mt-4 text-[15px] text-muted">With their supplementary texts, memos and custom fields.</p>
@@ -137,7 +137,7 @@ export default function TwoKlicksPage() {
               panel: (
                 <div className="max-w-xl">
                   <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">Project Systems objects</span>
-                  <ul className="m-0 list-none border-t-2 border-ink p-0">
+                  <ul className="m-0 list-none border-t border-rule p-0">
               {psObjects.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
             </ul>
                 </div>
@@ -150,7 +150,7 @@ export default function TwoKlicksPage() {
                   {ficoObjects.map(([group, list]) => (
                     <div key={group}>
                       <span className="mb-3 block text-xs font-semibold uppercase tracking-[0.1em] text-muted">{group}</span>
-                      <ul className="m-0 list-none border-t-2 border-ink p-0">
+                      <ul className="m-0 list-none border-t border-rule p-0">
               {list.map((o) => <li key={o} className="flex items-center gap-3 border-b border-rule py-3 text-[17px] font-bold"><Check aria-hidden className="size-5 text-accent-700" />{o}</li>)}
             </ul>
                     </div>
@@ -168,9 +168,9 @@ export default function TwoKlicksPage() {
         <p className="mt-6 max-w-[60ch] text-lg text-muted">Many RE-FX teams already run custom programs for mass changes to contracts and buildings. These are the gaps 2Klicks closes.</p>
         {/* Below md each row stacks into a card, with the column names shown inline. */}
         <div className="mt-[clamp(2rem,4vw,3rem)]">
-          <table className="w-full border-collapse text-[15px] max-md:block max-md:border-t-2 max-md:border-ink [&_tbody]:max-md:block [&_td]:max-md:block [&_th]:max-md:block [&_tr]:max-md:block">
+          <table className="w-full border-collapse text-[15px] max-md:block max-md:border-t max-md:border-rule [&_tbody]:max-md:block [&_td]:max-md:block [&_th]:max-md:block [&_tr]:max-md:block">
             <thead className="max-md:hidden">
-              <tr className="border-b-2 border-ink text-left text-xs uppercase tracking-[0.08em]">
+              <tr className="border-b border-rule text-left text-xs uppercase tracking-[0.08em]">
                 <th scope="col" className="w-[30%] py-3 pr-4 text-muted"><span className="sr-only">Capability</span></th>
                 <th scope="col" className="w-[30%] py-3 pr-4 text-muted">In-house programs</th>
                 <th scope="col" className="py-3 text-accent-700">With 2Klicks</th>
