@@ -8,7 +8,6 @@ import { Hero, NumberedGrid } from "@/components/sections";
 import { keepWhole } from "@/components/ui";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 import { ContactHeadline } from "@/components/ContactHeadline";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { CONTACT_HEADLINE } from "@/lib/offers";
 import { DEMO_HREF, contact, offices } from "@/lib/site";
 
@@ -48,7 +47,7 @@ export default async function ContactPage() {
             <div className="card-white p-[clamp(1.25rem,3vw,2.25rem)]">
             <h2 id="form-h" className="mb-6 mt-0 text-[clamp(1.5rem,2.6vw,2rem)]">Send an enquiry</h2>
             {/* ?type= and ?offer= (e.g. /contact/?type=refx&offer=refx-health-check) preselect the enquiry type and start the message on the client, keeping this page static (lib/offers.ts) */}
-            <Suspense fallback={<EnquiryForm headingId="form-h" />}><ContactEnquiryForm headingId="form-h" /></Suspense>
+            <ContactEnquiryForm headingId="form-h" />
             </div>
           </div>
           <aside aria-label="Contact details" className="flex flex-col gap-8">

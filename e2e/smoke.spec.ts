@@ -22,6 +22,7 @@ for (const path of routes) {
 }
 
 test("pages fit the screen without sideways scrolling", async ({ page }) => {
+  test.slow(); // Opens every page twice.
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     for (const path of routes) {
