@@ -12,13 +12,13 @@ const variants: Record<Variant, string> = {
   ai: "bg-ai text-navy-900 hover:bg-ai-600 hover:text-navy-900",
 };
 
-/** Labels are flush left (Modernist). Min height 52px desktop / 48px mobile → ≥44px targets. */
+/** Labels are flush left (Modernist). Min height 52px desktop / 48px mobile → ≥44px targets; the padding only shows when a label wraps. */
 export function Button({ variant = "primary", arrow, className = "", children, ...props }:
   ComponentProps<typeof Link> & { variant?: Variant; arrow?: boolean }) {
   return (
-    <Link {...props} className={`inline-flex min-h-12 items-center justify-start gap-2.5 px-5 text-base font-extrabold no-underline md:min-h-13 ${variants[variant]} ${className}`}>
+    <Link {...props} className={`inline-flex min-h-12 items-center justify-start gap-2.5 px-5 py-2.5 text-base font-extrabold no-underline md:min-h-13 ${variants[variant]} ${className}`}>
       {children}
-      {arrow && <ArrowRight aria-hidden className="size-4.5" />}
+      {arrow && <ArrowRight aria-hidden className="size-4.5 flex-none" />}
     </Link>
   );
 }

@@ -113,8 +113,8 @@ export function TestimonialCard({ quote, who }: { quote: string; who: string }) 
 }
 
 /** `bars` adds a before/after chart once real values exist. */
-export function CaseStudyCard({ sector, title, metric, metricLabel, href, bars }:
-  { sector: string; title: string; metric: string; metricLabel: string; href: string; bars?: { before: number; after: number; unit: string } }) {
+export function CaseStudyCard({ sector, title, metric, metricLabel, href, summary, bars }:
+  { sector: string; title: string; metric: string; metricLabel: string; href: string; summary?: string; bars?: { before: number; after: number; unit: string } }) {
   return (
     <article className="flex flex-col gap-3 border-t-2 border-ink pt-4">
       <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">{sector}</span>
@@ -124,6 +124,7 @@ export function CaseStudyCard({ sector, title, metric, metricLabel, href, bars }
         <span className="text-sm text-muted">{metricLabel}</span>
         {bars && <div className="w-full"><ResultBars {...bars} /></div>}
       </div>
+      {summary && <p className="m-0 text-[15px] text-muted">{summary}</p>}
       <Link href={href} className="flex min-h-11 items-center gap-2 font-extrabold no-underline">
         Read the case study<span className="sr-only">: {title}</span>
       </Link>

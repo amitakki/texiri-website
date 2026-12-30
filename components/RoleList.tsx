@@ -27,10 +27,10 @@ export function RoleList({ headingId, roles, teams }: { headingId: string; roles
       <div className="flex flex-wrap items-end justify-between gap-6">
         <h2 id={headingId} className="m-0 text-h2">{list.length} open {list.length === 1 ? "role" : "roles"}</h2>
         {filters.length > 1 && (
-          <div role="group" aria-label="Filter roles by team" className="flex flex-wrap pt-0.5 max-sm:w-full">
+          <div role="group" aria-label="Filter roles by team" className="flex flex-wrap pt-0.5 max-sm:-mx-edge max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-edge max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden max-sm:w-[calc(100%+2*var(--spacing-edge))]">
             {[{ id: "all", name: "All" }, ...filters].map((f) => (
               <button key={f.id} type="button" aria-pressed={team === f.id} onClick={() => setTeam(f.id)}
-                className={`-ml-0.5 -mt-0.5 min-h-11 border-2 border-ink px-3 text-sm font-bold max-sm:flex-auto sm:px-4 ${team === f.id ? "bg-ink text-ground" : "bg-transparent text-ink hover:bg-ink/5"}`}>{f.name}</button>
+                className={`-ml-0.5 -mt-0.5 min-h-11 border-2 border-ink px-4 text-sm font-bold max-sm:flex-none max-sm:whitespace-nowrap max-sm:focus-visible:-outline-offset-4 ${team === f.id ? "bg-ink text-ground" : "bg-transparent text-ink hover:bg-ink/5"}`}>{f.name}</button>
             ))}
           </div>
         )}
