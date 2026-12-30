@@ -8,7 +8,6 @@ import { Kicker } from "@/components/ui";
 import { Breadcrumbs, NumberedGrid } from "@/components/sections";
 import { ContactEnquiryForm } from "@/components/ContactEnquiryForm";
 import { ContactHeading, ContactHeadline } from "@/components/ContactHeadline";
-import { EnquiryForm } from "@/components/EnquiryForm";
 import { DEMO_HREF, contact, offices } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -47,7 +46,7 @@ export default async function ContactPage() {
             </div>
             <h2 id="form-h" className="mb-6 mt-0 text-[clamp(1.5rem,2.6vw,2rem)]">Send an enquiry</h2>
             {/* ?type= and ?offer= (e.g. /contact/?type=refx&offer=refx-health-check) preselect the enquiry type and start the message on the client, keeping this page static (lib/offers.ts) */}
-            <Suspense fallback={<EnquiryForm headingId="form-h" />}><ContactEnquiryForm headingId="form-h" /></Suspense>
+            <ContactEnquiryForm headingId="form-h" />
           </div>
           <aside aria-label="Contact details" className="flex flex-col gap-8 py-[clamp(2rem,4vw,3.5rem)]">
             <div className="surface-dark flex flex-col gap-3 border-t-4 border-accent bg-navy-900 p-6 text-on-navy max-lg:hidden">
