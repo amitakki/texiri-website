@@ -1,18 +1,21 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import Link from "next/link";
 import { ClipboardCheck, Database, DatabaseZap, Filter, PencilRuler, Repeat, Rocket, ShieldCheck, Upload } from "lucide-react";
+import { FoldCards } from "@/components/Fold";
+import { ServicePanel } from "@/components/HeroPanel";
 import { EccTimeline, Track } from "@/components/visuals";
-import { Button, Diagram, H2, Kicker, Placeholder, Section, SiteImage } from "@/components/ui";
-import { Breadcrumbs, CTABand, NumberedGrid, TestimonialCard } from "@/components/sections";
-import { FeaturedOffer, ServiceJsonLd, ServiceTable } from "@/components/practice";
+import { Button, Diagram, H2, Kicker, Section, SiteImage } from "@/components/ui";
+import { CTABand, Hero, NumberedGrid, TestimonialCard } from "@/components/sections";
+import { FeaturedOffer, ServiceJsonLd, ServiceStats, ServiceTable } from "@/components/practice";
 import { migrationStats, testimonials } from "@/lib/company";
-import { images } from "@/lib/images";
+import { images, photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): the Migration practice covers every SAP module, led by Syniti ADM / ADMM and SAP BODS.
 export const metadata: Metadata = {
-  title: "SAP Data Migration Specialists: Syniti ADM & SAP BODS",
-  description: "SAP data migration to S/4HANA across all modules, led by Syniti ADM / ADMM and SAP BODS specialists, with our own 2Klicks accelerator.",
+  title: "SAP Data Migration: Syniti ADM & BODS",
+  description: "SAP data migration to S/4HANA across all modules, led by Syniti ADM / ADMM and SAP BODS specialists, with our 2Klicks accelerator. Book an assessment.",
   alternates: { canonical: "/migration/" },
 };
 
@@ -67,52 +70,43 @@ const engage = [
 export default function MigrationPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "SAP data migration", href: "/migration/" }]} />
-      <section aria-labelledby="hero-h" className="pb-[clamp(3.5rem,7vw,6rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
-        <div className="container-content grid items-start gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-[1.2fr_1fr]">
-          <div className="hero-enter">
-            <Kicker>ECC to S/4HANA · Legacy to SAP · SAP to SAP</Kicker>
-            <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[22ch] text-display">SAP data migration, run by Syniti and BODS specialists.</h1>
-            <p className="mt-6 max-w-[52ch] text-lead text-muted">We plan, extract, cleanse, load and reconcile data for ECC to S/4HANA, legacy to SAP and SAP to SAP programmes, across every module. Our consultants work in Syniti ADM / ADMM and SAP Data Services every day, and our own tools speed up the hardest objects.</p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button>
-            </div>
+      <PageJsonLd type="WebPage" name={metadata.title as string} description={metadata.description as string} path={"/migration/"} />
+      <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "SAP data migration", href: "/migration/" }]}
+        kicker="ECC to S/4HANA · Legacy to SAP · SAP to SAP"
+        title="SAP data migration, run by Syniti and BODS specialists."
+        lead="We plan, extract, cleanse, load and reconcile data for ECC to S/4HANA, legacy to SAP and SAP to SAP programmes, across every module. Our consultants work in Syniti ADM / ADMM and SAP Data Services every day, and our own tools speed up the hardest objects."
+        aside={<ServicePanel service="migration" />}
+        asideWide
+        actions={<Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button>}
+      />
+
+      {/* These two cards were in the hero until its panel took their place (R38, R40). */}
+      <section aria-label="Why migrations slip, and how we move your data" className="py-[clamp(2.5rem,5vw,4rem)]">
+        <div className="container-content grid gap-4 lg:grid-cols-2">
+          <div className="card p-[clamp(1.25rem,3vw,2rem)]">
+            <SiteImage {...photos.serverRoom} ratio="aspect-[21/9]" className="mb-6" />
+            <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">The business challenge</span>
+            <p className="mb-0 mt-3 text-xl font-semibold leading-[1.45]">Data is one of the most common reasons S/4HANA timelines slip. Programmes are built late, mock loads fail on custom fields, and reconciliation drags into cutover.</p>
           </div>
-          <div className="hero-enter-late flex flex-col gap-6">
-            <div className="border-t-4 border-ink bg-surface p-8">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">The business challenge</span>
-              <p className="mb-0 mt-3 text-xl font-semibold leading-[1.45]">Data is one of the most common reasons S/4HANA timelines slip. Programmes are built late, mock loads fail on custom fields, and reconciliation drags into cutover.</p>
-            </div>
-            <div className="border-2 border-ink p-6">
-              <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How we move your data</span>
-              <ol className="m-0 mt-4 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-4">
-                {flow.map(({ t, d, icon: Icon }) => (
-                  <li key={t} className="flex flex-col gap-1.5 border-t-4 border-accent bg-surface p-3">
-                    <Icon aria-hidden className="size-6 text-accent-700" />
-                    <strong className="text-[17px]">{t}</strong>
-                    <span className="text-sm text-muted">{d}</span>
-                  </li>
-                ))}
-              </ol>
-              <p className="m-0 mt-4 flex items-center gap-2 text-[15px] font-semibold"><Repeat aria-hidden className="size-4 shrink-0 text-accent-700" />Mock loads repeat until the data reconciles.</p>
-            </div>
+          <div className="card flex flex-col p-[clamp(1.25rem,3vw,2rem)]">
+            <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">How we move your data</span>
+            <ol className="m-0 mt-4 grid flex-1 list-none grid-cols-2 gap-3 p-0">
+              {flow.map(({ t, d, icon: Icon }) => (
+                <li key={t} className="flex flex-col gap-1.5 justify-center rounded-control bg-field p-3 sm:px-5">
+                  <Icon aria-hidden className="size-6 text-accent-700" />
+                  <strong className="text-[17px]">{t}</strong>
+                  <span className="text-sm text-muted">{d}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="m-0 mt-4 flex items-center gap-2 text-[15px] font-semibold"><Repeat aria-hidden className="size-4 shrink-0 text-accent-700" />Mock loads repeat until the data reconciles.</p>
           </div>
         </div>
       </section>
 
-      <section aria-label="Data migration in numbers" className="border-y-2 border-rule">
-        <dl className="container-content m-0 grid grid-cols-2 lg:grid-cols-5">
-          {migrationStats.map((st) => (
-            <div key={st.label} className="flex flex-col max-lg:last:col-span-2 border-hairline py-7 pr-6 lg:border-r lg:last:border-r-0 lg:pl-6 lg:first:pl-0">
-              <dt className="order-2 mt-2 text-sm text-muted">
-                {st.label}
-                {st.placeholder && <span className="mt-3 block"><Placeholder>SAMPLE</Placeholder></span>}
-              </dt>
-              <dd className="order-1 m-0 text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{st.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      <ServiceStats label="Data migration in numbers" stats={migrationStats} />
 
       <Section labelledBy="now-h" tone="navy">
         <Kicker onNavy>Why it matters now</Kicker>
@@ -125,7 +119,7 @@ export default function MigrationPage() {
         <H2 id="plat-h" className="max-w-[20ch]">The migration platforms</H2>
         <ul className="m-0 mt-[clamp(2.5rem,5vw,4rem)] grid list-none gap-4 p-0 lg:grid-cols-2">
           {platforms.map((p) => (
-            <li key={p.t} className="flex flex-col gap-3 border-t-4 border-accent bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+            <li key={p.t} className="flex flex-col gap-3 card p-[clamp(1.25rem,3vw,2rem)]">
               <h3 className="m-0 text-[clamp(1.375rem,2.4vw,1.75rem)]">{p.t}</h3>
               <p className="m-0 text-[17px] text-muted">{p.d}</p>
             </li>
@@ -138,11 +132,11 @@ export default function MigrationPage() {
         <Kicker>How it works</Kicker>
         <H2 id="flow-h" className="max-w-[20ch]">How your data moves to S/4HANA</H2>
         <p className="mt-6 max-w-[62ch] text-lead text-muted">The same flow runs through the five phases below: extract and cleanse in a staging area, load through SAP&apos;s own interfaces, and reconcile before anything goes live.</p>
-        <SiteImage {...images.dataMigrationMobile} ratio="aspect-[640/2428]" className="mx-auto mt-[clamp(2.5rem,5vw,4rem)] max-w-[34rem] md:hidden" sizes="34rem" />
+        <SiteImage {...images.dataMigrationMobile} ratio="aspect-[640/2428]" className="mx-auto mt-[clamp(2.5rem,5vw,4rem)] max-w-[34rem] border border-hairline md:hidden" sizes="34rem" />
         <div className="hidden md:block"><Diagram {...images.dataMigration} ratio="aspect-[1672/941]" mobileWidth="60rem" className="mx-auto mt-[clamp(2.5rem,5vw,4rem)] max-w-[62rem]" sizes="62rem" /></div>
       </Section>
 
-      <ServiceTable id="mig-h" rows={objects} kicker="All modules" title="What we migrate" firstColumn="Area" />
+      <ServiceTable id="mig-h" rows={objects} kicker="All modules" title="What we migrate" />
 
       <Section labelledBy="app-h">
         <Kicker>Our approach</Kicker>
@@ -165,14 +159,7 @@ export default function MigrationPage() {
       <Section labelledBy="sc-h" tone="surface" ruled>
         <Kicker>Scenarios</Kicker>
         <H2 id="sc-h" className="max-w-[26ch]">Whatever route you take to S/4HANA</H2>
-        <ul className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-x-6 gap-y-8 p-0 sm:grid-cols-2 lg:grid-cols-5">
-          {scenarios.map(([t, d]) => (
-            <li key={t} className="border-t-2 border-ink pt-4">
-              <h3 className="m-0 text-[19px]">{t}</h3>
-              <p className="mb-0 mt-2 text-[15px] text-muted">{d}</p>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-[clamp(2rem,4vw,3rem)]"><FoldCards label="Routes to S/4HANA" cols={5} items={scenarios.map(([t, d]) => ({ t, d }))} /></div>
       </Section>
 
       <Section labelledBy="kp-h" tone="navy">
@@ -206,7 +193,8 @@ export default function MigrationPage() {
             <h2 id="proof-h" className="mb-4 mt-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Proof</h2>
             <TestimonialCard {...testimonials.utility} />
           </div>
-          <Link href="/case-studies/utility-australia/" className="flex flex-col gap-3 border-t-4 border-ink bg-surface p-8 no-underline" data-track="case_study_view">
+          <Link href="/case-studies/utility-australia/" className="card lift flex flex-col gap-3 p-[clamp(1.25rem,3vw,2rem)] no-underline hover:text-ink" data-track="case_study_view">
+            <SiteImage src={photos.pylon.src} alt="" ratio="aspect-[21/9]" className="mb-2" />
             <span className="text-xs font-semibold uppercase tracking-[0.1em] text-muted">Case study · PS · FICO · Migration · Utilities · Australia</span>
             <h3 className="m-0 text-2xl">Project Systems and Finance data migrated to S/4HANA for a top Australian utility</h3>
             <p className="m-0 text-muted">20,000+ WBS elements migrated with SAP BODS and Syniti ADM, zero data loss at cutover, and operations running throughout.</p>

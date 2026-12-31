@@ -9,6 +9,7 @@ Work through this list before pointing www.texiri.com at the new site. Tick each
 - [ ] The CI "Placeholder gate" passes on the `launch` branch (merge the release candidate there first).
 - [ ] The placeholder photos are replaced with real ones on `/admin/`, and at least one real CSR event is published (see [photo-requests.md](photo-requests.md) §3). Check with `npm run placeholders -- --strict --manifest` and the production `BLOB_READ_WRITE_TOKEN` in the environment: it reads the published photos, which the CI gate can't.
 - [x] A lawyer has reviewed the Privacy Policy, Cookie Policy and Terms, and the "Draft" badges are removed.
+- [ ] The lawyer has reviewed the Cookie Policy and Privacy Policy again: both changed on 31 December 2026 to cover Google Analytics. Do this before saving a measurement ID.
 - [x] The grievance officer and retention periods are filled in on the Privacy Policy.
 
 ## 1b. Specialist repositioning (founder brief, Dec 2026)
@@ -22,7 +23,7 @@ From the brief's own launch checklist. Decisions on each are in [content-decisio
 - [x] Careers lists evergreen roles and the Texiri Academy (drafts, R15 and R16).
 - [ ] HR reviews the open roles on `/admin/?tab=jobs` (R15, R28): correct, hide or delete each one, and add any new ones.
 - [x] 301 redirects in place (`next.config.ts`; see section 7 for the list to test).
-- [ ] SEO title and meta description set on every page as written in the brief (check each page's `<title>` against the brief).
+- [ ] SEO titles and descriptions: the SEO pass (Dec 2026) shortened titles to 60 characters and descriptions to 160 on every page, including the ones approved in R14–R16 and R24. The founder re-confirms the new wording (the old text is in git history), or restores the brief's text; `e2e/seo.spec.ts` enforces the lengths.
 - [ ] Form submissions tested end to end with the new enquiry types and fields (section 6).
 - [ ] LinkedIn company page updated to the same positioning on launch day.
 
@@ -44,7 +45,7 @@ From the brief's own launch checklist. Decisions on each are in [content-decisio
 ## 5. Vercel environment variables
 Set these in **Project → Settings → Environment Variables**. "Prod only" means set it for the Production environment only.
 
-**Admin settings.** Once the Blob store and the admin password are set up, everything from the Turnstile keys to the Upstash token (and `CRM_PROVIDER`) can instead be entered at **`/admin/` → Settings**, separately for Production and Preview, and changed later without a redeploy. A value saved there wins over the Vercel variable. Only these must stay in Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_ENV`, `NEXT_PUBLIC_SHOW_UNFINISHED`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`. To put Turnstile on the `/admin/` sign-in, also set both Turnstile keys in Vercel: the sign-in ignores the keys saved on the admin page.
+**Admin settings.** Once the Blob store and the admin password are set up, everything from the Turnstile keys to the Upstash token (and the SEO and analytics values and `CRM_PROVIDER`) can instead be entered at **`/admin/` → Settings**, separately for Production and Preview, and changed later without a redeploy. A value saved there wins over the Vercel variable. Only these must stay in Vercel: `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SITE_ENV`, `NEXT_PUBLIC_SHOW_UNFINISHED`, `BLOB_READ_WRITE_TOKEN`, `ADMIN_PASSWORD_HASH` and `ADMIN_SESSION_SECRET`. To put Turnstile on the `/admin/` sign-in, also set both Turnstile keys in Vercel: the sign-in ignores the keys saved on the admin page.
 
 | Variable | Value | Scope |
 | --- | --- | --- |
@@ -105,4 +106,13 @@ The old homepage currently contains **11 hidden casino spam links** (`mpwhi.com`
 ## 10. After launch
 - [ ] Watch the inboxes and the Google Sheet for the first week to make sure nothing is missed.
 - [ ] Check Search Console's coverage report after one to two weeks.
-- [ ] Plan steps 7–10 from the README: CRM, CMS, consent banner and analytics.
+- [ ] Plan the remaining steps from the README: CRM and CMS.
+
+## SEO and analytics
+- [ ] `NEXT_PUBLIC_SITE_ENV=production` and `NEXT_PUBLIC_SITE_URL=https://www.texiri.com` are set on Production only. Open `/robots.txt`: it must allow `/` and list the sitemap.
+- [ ] In Vercel → Domains, `www.texiri.com` is the primary domain and `texiri.com` redirects to it (`next.config.ts` also redirects the bare host on production).
+- [ ] Search Console: add the property, paste the code on `/admin/` → Settings → SEO and analytics (no redeploy needed), verify, then submit `https://www.texiri.com/sitemap.xml`. Do the same in Bing Webmaster Tools.
+- [ ] Google Analytics 4: after legal counsel has reviewed the Cookie Policy and Privacy Policy again (section 1), set data retention to 14 months or less in Google Analytics and save the measurement ID (G-XXXXXXXXXX) on the live site's `/admin/` → Settings → SEO and analytics (no redeploy needed). Check that nothing loads from Google until "Accept analytics" is chosen, and that "Cookie settings" appears in the footer.
+- [ ] Run Google's Rich Results test on the home page, a practice page, a case study and an article.
+- [ ] `/admin/` stays out of search: it sends `noindex` and is not in the sitemap. It is deliberately not in robots.txt, because a search engine has to open the page to see `noindex`. Check with `curl -I https://www.texiri.com/admin/login/`.
+- [ ] The e2e check `e2e/seo.spec.ts` passes in CI (titles, descriptions, canonicals, one h1, JSON-LD, image alts, admin noindex).

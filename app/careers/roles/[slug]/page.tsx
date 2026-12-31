@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { Breadcrumbs } from "@/components/sections";
-import { H2, Kicker } from "@/components/ui";
+import { Hero } from "@/components/sections";
+import { Button, H2, Kicker } from "@/components/ui";
 import { JobApplicationForm } from "@/components/JobApplicationForm";
 import { CAREERS_EMAIL } from "@/lib/company";
 import { jsonLd } from "@/lib/json-ld";
@@ -9,6 +9,7 @@ import { descriptionText, parseDescription } from "@/lib/roles/description";
 import { publishedRoles, teamName } from "@/lib/roles/ops";
 import { EMPLOYMENT_TYPES, employmentLabel, formatDate, formatLocations, roleHref, type LocationId, type Role } from "@/lib/roles/schema";
 import { getRoles } from "@/lib/roles/store";
+import { roleMetadata } from "@/lib/seo";
 import { contact, offices, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,9 +25,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { role } = await findRole((await params).slug);
+  const { doc, role } = await findRole((await params).slug);
   if (!role) return {};
-  return { title: `${role.title} Job, ${formatLocations(role.locations)}`, description: role.summary, alternates: { canonical: roleHref(role) } };
+  return { ...roleMetadata(publishedRoles(doc)).get(role.slug), alternates: { canonical: roleHref(role) } };
 }
 
 const officeFor: Partial<Record<LocationId, (typeof offices)[number] | undefined>> = {
@@ -80,25 +81,26 @@ export default async function RolePage({ params }: Props) {
 
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }, { label: role.title, href: roleHref(role) }]} />
-      <section aria-labelledby="hero-h" className="pb-[clamp(2.5rem,5vw,4rem)] pt-[clamp(2.5rem,6vw,5.5rem)]">
-        <div className="hero-enter container-content">
-          <Kicker>Open role</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[24ch] text-display">{role.title}</h1>
-          <p className="mb-0 mt-6 max-w-[60ch] text-lead text-muted">{role.summary}</p>
-          <dl className="m-0 mt-[clamp(2rem,4vw,3rem)] grid gap-x-8 border-t-2 border-ink sm:grid-cols-2 lg:grid-cols-4">
+      <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }, { label: role.title, href: roleHref(role) }]}
+        kicker="Open role"
+        title={role.title}
+        lead={role.summary}
+        actions={<Button href="#apply">Apply for this role</Button>}
+        aside={
+          <dl className="card-navy m-0 grid gap-x-8 px-6 py-3 sm:grid-cols-2">
             {facts.map(([k, v]) => (
-              <div key={k} className="border-b border-rule py-4">
-                <dt className="text-sm text-muted">{k}</dt>
+              <div key={k} className="border-b border-on-navy/15 py-4 last:border-b-0">
+                <dt className="text-sm text-on-navy-muted">{k}</dt>
                 <dd className="m-0 mt-1 font-bold">{v}</dd>
               </div>
             ))}
           </dl>
-          <a href="#apply" className="mt-8 inline-flex min-h-12 items-center bg-accent px-5 font-extrabold text-ink no-underline hover:bg-accent-600 md:min-h-13">Apply for this role</a>
-        </div>
-      </section>
+        }
+      />
 
-      <section aria-labelledby="about-role-h" className="border-t-2 border-rule py-[clamp(3rem,6vw,5rem)]">
+      <section aria-labelledby="about-role-h" className="py-[clamp(3rem,6vw,5rem)]">
         <div className="container-content grid gap-[clamp(2rem,4vw,4rem)] lg:grid-cols-[2fr_1fr]">
           <div className="max-w-[68ch]">
             <H2 id="about-role-h">About the role</H2>
@@ -108,14 +110,14 @@ export default async function RolePage({ params }: Props) {
                 : <ul key={i} className="m-0 flex flex-col gap-2 pl-6">{b.items.map((item, j) => <li key={j}>{item}</li>)}</ul>)}
             </div>
           </div>
-          <aside aria-labelledby="skills-h" className="self-start border-t-4 border-accent bg-surface p-6">
+          <aside aria-labelledby="skills-h" className="self-start card p-6">
             <h3 id="skills-h" className="m-0 text-xl">Skills</h3>
             <p className="mb-0 mt-3 text-muted">{role.skills}</p>
           </aside>
         </div>
       </section>
 
-      <section id="apply" aria-labelledby="apply-h" className="scroll-mt-20 border-t-2 border-ink bg-surface py-section">
+      <section id="apply" aria-labelledby="apply-h" className="scroll-mt-20 border-t border-hairline bg-surface py-section">
         <div className="mx-auto max-w-[880px] px-[clamp(1.25rem,4vw,3rem)]">
           <Kicker>Apply</Kicker>
           <H2 id="apply-h">Apply for {role.title}</H2>

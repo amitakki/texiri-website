@@ -6,15 +6,17 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { isProd } from "@/lib/env";
 import { hiddenHrefs } from "@/lib/pages";
 import { CSR_HREF, csrLive } from "@/lib/photos/readiness";
-import { getSetting } from "@/lib/settings/store";
+import { getAnalyticsId, getSetting, getSettings } from "@/lib/settings/store";
+import { Analytics } from "@/components/Analytics";
 import { SiteSettingsProvider } from "@/components/SiteSettings";
-import { METADATA_BASE, organizationJsonLd } from "@/lib/site";
+import { jsonLd } from "@/lib/json-ld";
+import { METADATA_BASE, organizationJsonLd, webSiteJsonLd } from "@/lib/site";
 import "./globals.css";
 
 // Self-hosted at build time by next/font — no layout shift, no third-party request.
 const archivo = Archivo({ subsets: ["latin"], weight: ["400", "600", "800"], variable: "--font-archivo", display: "swap" });
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL(METADATA_BASE),
   title: { default: "Texiri Solutions — SAP RE-FX, PS & FICO Specialists", template: "%s | Texiri" },
   description: "SAP specialists in RE-FX and lease accounting, Project Systems and Finance (FICO), with an SAP data migration practice built on Syniti ADM / ADMM, SAP BODS and our own 2Klicks tool.",
@@ -27,6 +29,12 @@ export const metadata: Metadata = {
   robots: isProd ? undefined : { index: false, follow: false },
 };
 
+/** Adds the Search Console and Bing ownership tags from the admin settings; nothing is emitted while they are blank. */
+export async function generateMetadata(): Promise<Metadata> {
+  const { NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: google, NEXT_PUBLIC_BING_SITE_VERIFICATION: bing } = await getSettings();
+  return { ...baseMetadata, verification: { google, other: bing ? { "msvalidate.01": bing } : undefined } };
+}
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={archivo.variable}>
@@ -36,8 +44,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <main id="main">{children}</main>
         <SiteFooter />
         <Motion />
+        {/* Analytics loads only on production, only with a measurement ID, and only after the visitor accepts. */}
+        <Analytics gaId={await getAnalyticsId()} />
         </SiteSettingsProvider>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organizationJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(webSiteJsonLd) }} />
       </body>
     </html>
   );

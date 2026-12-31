@@ -6,12 +6,12 @@ import { leaders } from "@/lib/company";
 /** Leadership on the About page (the separate leadership page redirects to /about/#leadership). */
 export function LeadershipSection({ photos }: { photos: Pick<PhotoManifest, "founder" | "santosh"> }) {
   return (
-    <section id="leadership" aria-labelledby="lead-h" className="scroll-mt-20 border-t-2 border-rule py-section">
+    <section id="leadership" aria-labelledby="lead-h" className="rule-section scroll-mt-20 py-section">
       <div className="container-content">
         <Kicker>Leadership</Kicker>
         <h2 id="lead-h" className="m-0 max-w-[18ch] text-h2">Senior people who still work on the projects.</h2>
         {leaders.map((l, i) => (
-          <article key={l.name} aria-labelledby={`leader-${i}-h`} className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-6 border-t-2 border-ink pt-6 md:grid-cols-2">
+          <article key={l.name} aria-labelledby={`leader-${i}-h`} className="mt-[clamp(2.5rem,5vw,4rem)] grid gap-x-[clamp(2rem,4vw,4rem)] gap-y-6 card p-[clamp(1.25rem,3vw,2.25rem)] md:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
             <div className="w-full max-w-[360px]"><SiteImage {...photos[l.image]} ratio="aspect-[4/5]" sizes="360px" /></div>
             <div className="flex flex-col gap-4">
               <span className="text-kicker font-semibold uppercase tracking-[0.1em] text-muted">{l.role}</span>

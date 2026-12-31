@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Linkedin, MapPin } from "lucide-react";
+import { CookieSettingsButton } from "./CookieSettingsButton";
 import { FooterColumns } from "./FooterColumns";
 import { isLive } from "@/lib/pages";
 import { CSR_HREF, csrLive } from "@/lib/photos/readiness";
+import { getAnalyticsId } from "@/lib/settings/store";
 import { contact, offices } from "@/lib/site";
 
 // Specialist repositioning (founder brief, Dec 2026). CSR drops out automatically while its page isn't ready (csrLive).
@@ -16,11 +18,12 @@ const cols: { title: string; links: [string, string][] }[] = [
 
 export async function SiteFooter() {
   const showCsr = await csrLive();
+  const analytics = Boolean(await getAnalyticsId());
   const visibleCols = cols.map((c) => ({ ...c, links: c.links.filter(([, href]) => (href === CSR_HREF ? showCsr : isLive(href))) as [string, string][] })).filter((c) => c.links.length > 0);
   return (
     <footer className="surface-dark bg-navy-900 text-on-navy">
       <div className="container-content pb-8 pt-16">
-        <div className="grid gap-8 border-b-2 border-on-navy/20 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <div className="grid gap-8 border-b border-on-navy/20 pb-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
           <div className="flex flex-col gap-4">
             <Image src="/texiri-logo.png" alt="Texiri Solutions" width={128} height={47} />
             <p className="m-0 max-w-[40ch] text-[15px] text-on-navy-muted">Texiri Solutions is an SAP specialist in RE-FX, Project Systems and Finance, and an SAP data migration practice built on Syniti ADM / ADMM, SAP BODS and our own tools.</p>
@@ -46,18 +49,19 @@ export async function SiteFooter() {
           </div>
         </div>
         <FooterColumns cols={visibleCols} />
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t-2 border-on-navy/20 pt-6 text-[13px] text-on-navy-muted">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-4 border-t border-on-navy/20 pt-6 text-[13px] text-on-navy-muted">
           <span>© {new Date().getFullYear()} {contact.legalName}{contact.cin && <> · CIN {contact.cin}</>}</span>
           <nav aria-label="Legal" className="ml-auto flex flex-wrap gap-4">
             <Link href="/legal/privacy/" className="flex min-h-11 items-center text-on-navy">Privacy Policy</Link>
             <Link href="/legal/cookies/" className="flex min-h-11 items-center text-on-navy">Cookie Policy</Link>
             <Link href="/legal/terms/" className="flex min-h-11 items-center text-on-navy">Terms</Link>
+            {analytics && <CookieSettingsButton className="flex min-h-11 items-center text-on-navy" />}
             <a href={contact.linkedin} target="_blank" rel="noopener" data-track="outbound_linkedin"
-              aria-label="Texiri Solutions on LinkedIn (opens in a new tab)" className="grid size-11 place-items-center border-2 border-on-navy/30 text-on-navy hover:border-accent hover:text-accent">
+              aria-label="Texiri Solutions on LinkedIn (opens in a new tab)" className="grid size-11 place-items-center rounded-control border border-on-navy/40 text-on-navy hover:border-accent hover:text-accent">
               <Linkedin aria-hidden className="size-4.5" />
             </a>
             <a href={contact.instagram} target="_blank" rel="noopener" data-track="outbound_instagram"
-              aria-label="Texiri Solutions on Instagram (opens in a new tab)" className="grid size-11 place-items-center border-2 border-on-navy/30 text-on-navy hover:border-accent hover:text-accent">
+              aria-label="Texiri Solutions on Instagram (opens in a new tab)" className="grid size-11 place-items-center rounded-control border border-on-navy/40 text-on-navy hover:border-accent hover:text-accent">
               <Instagram aria-hidden className="size-4.5" />
             </a>
           </nav>

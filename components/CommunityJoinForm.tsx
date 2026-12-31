@@ -51,9 +51,10 @@ export function CommunityJoinForm() {
   return (
     <form onSubmit={onSubmit} noValidate aria-labelledby="hero-h" className="grid gap-4 sm:grid-cols-2">
       <Honeypot />
-      <div><label htmlFor="f-name" className="mb-1.5 block text-sm font-semibold">Name *</label><input id="f-name" name="name" autoComplete="name" className={input} {...a("name")} /><span id="f-name-error" className={err}>{errors.name}</span></div>
-      <div><label htmlFor="f-email" className="mb-1.5 block text-sm font-semibold">Email *</label><input id="f-email" name="email" type="email" autoComplete="email" className={input} {...a("email")} /><span id="f-email-error" className={err}>{errors.email}</span></div>
-      <div><label htmlFor="f-city" className="mb-1.5 block text-sm font-semibold">City *</label><input id="f-city" name="city" autoComplete="address-level2" className={input} {...a("city")} /><span id="f-city-error" className={err}>{errors.city}</span></div>
+      <p className="m-0 text-sm text-muted sm:col-span-2">Fields marked * are required.</p>
+      <div><label htmlFor="f-name" className="mb-1.5 block text-sm font-semibold">Name *</label><input id="f-name" name="name" maxLength={120} autoComplete="name" className={input} {...a("name")} /><span id="f-name-error" className={err}>{errors.name}</span></div>
+      <div><label htmlFor="f-email" className="mb-1.5 block text-sm font-semibold">Email *</label><input id="f-email" name="email" type="email" maxLength={200} autoComplete="email" className={input} {...a("email")} /><span id="f-email-error" className={err}>{errors.email}</span></div>
+      <div><label htmlFor="f-city" className="mb-1.5 block text-sm font-semibold">City *</label><input id="f-city" name="city" maxLength={120} autoComplete="address-level2" className={input} {...a("city")} /><span id="f-city-error" className={err}>{errors.city}</span></div>
       <div><label htmlFor="f-role" className="mb-1.5 block text-sm font-semibold">Current role *</label><select id="f-role" name="role" defaultValue="" className={input} {...a("role")}><option value="">Choose one</option>{COMMUNITY_ROLES.map((r) => <option key={r}>{r}</option>)}</select><span id="f-role-error" className={err}>{errors.role}</span></div>
       <fieldset role="radiogroup" className="m-0 border-0 p-0 sm:col-span-2" aria-invalid={errors.level ? true : undefined} aria-describedby="f-level-error">
         <legend className="mb-2 p-0 text-sm font-semibold">Your AI experience *</legend>
@@ -66,8 +67,8 @@ export function CommunityJoinForm() {
         </div>
         <span id="f-level-error" className={err}>{errors.level}</span>
       </fieldset>
-      <div className="sm:col-span-2"><label htmlFor="f-why" className="mb-1.5 block text-sm font-semibold">Why are you joining? <span className="font-normal text-muted">(optional)</span></label><textarea id="f-why" name="why" rows={3} className={`${input} py-2`} /></div>
-      <div><label htmlFor="f-phone" className="mb-1.5 block text-sm font-semibold">Phone <span className="font-normal text-muted">(optional)</span></label><input id="f-phone" name="phone" type="tel" autoComplete="tel" className={input} /></div>
+      <div className="sm:col-span-2"><label htmlFor="f-why" className="mb-1.5 block text-sm font-semibold">Why are you joining? <span className="font-normal text-muted">(optional)</span></label><textarea id="f-why" name="why" rows={3} maxLength={1000} aria-describedby="f-why-hint" className={`${input} py-2`} /><span id="f-why-hint" className="mt-1 block text-[13px] text-muted">For example, a topic you want to learn or something you want to build.</span></div>
+      <div><label htmlFor="f-phone" className="mb-1.5 block text-sm font-semibold">Phone <span className="font-normal text-muted">(optional)</span></label><input id="f-phone" name="phone" type="tel" maxLength={30} autoComplete="tel" className={input} /></div>
       <div className="sm:col-span-2">
         <label className="grid cursor-pointer grid-cols-[24px_1fr] items-start gap-2.5 text-sm">
           <input id="f-consent" name="consent" type="checkbox" className="m-0 size-5.5 accent-navy-900" {...a("consent")} />

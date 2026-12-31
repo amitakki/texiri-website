@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { FolderSync, Gauge, Network, Unlink } from "lucide-react";
 import { Button, Section } from "@/components/ui";
-import { Breadcrumbs, CTABand, FAQAccordion, Hero } from "@/components/sections";
-import { ModulePanel } from "@/components/diagrams";
-import { Callout, CaseCards, FeaturedOffer, ProblemCards, ServiceJsonLd, ServiceTable, WhoFor } from "@/components/practice";
+import { CTABand, FAQAccordion, Hero } from "@/components/sections";
+import { relatedModules } from "@/components/diagrams";
+import { ServicePanel } from "@/components/HeroPanel";
+import { Callout, CaseCards, FeaturedOffer, ProblemCards, RelatedLinks, ServiceJsonLd, ServiceStats, ServiceTable, WhoFor } from "@/components/practice";
 import { caseBySlug } from "@/lib/case-studies";
+import { heroService } from "@/lib/hero-services";
+import { photos } from "@/lib/images";
 import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): Project Systems becomes its own practice, for capital-projects controllers and PMOs.
 export const metadata: Metadata = {
-  title: "SAP Project Systems (PS) Consultants & S/4HANA Migration",
+  title: "SAP Project Systems (PS) Consultants",
   description: "SAP PS implementation, migration and support for capital projects: WBS design, budgets, settlement to assets and S/4HANA migration of open projects.",
   alternates: { canonical: "/sap/project-systems/" },
 };
@@ -16,10 +20,10 @@ export const metadata: Metadata = {
 const assessment = offer("ps-migration-assessment");
 
 const problems = [
-  { t: "Project costs don't tie to finance.", d: "Settlement rules, results analysis and AuC postings are set up inconsistently." },
-  { t: "WBS structures grew without design.", d: "Thousands of elements, mixed standards, no clean reporting." },
-  { t: "Budget control is weak.", d: "Availability control is switched off or ignored, so overruns appear at month-end." },
-  { t: "PS migration is underestimated.", d: "Open projects, commitments, budgets and settlement history are hard to move to S/4HANA." },
+  { icon: Unlink, t: "Project costs don't tie to finance.", d: "Settlement rules, results analysis and AuC postings are set up inconsistently." },
+  { icon: Network, t: "WBS structures grew without design.", d: "Thousands of elements, mixed standards, no clean reporting." },
+  { icon: Gauge, t: "Budget control is weak.", d: "Availability control is switched off or ignored, so overruns appear at month-end." },
+  { icon: FolderSync, t: "PS migration is underestimated.", d: "Open projects, commitments, budgets and settlement history are hard to move to S/4HANA." },
 ];
 
 const services: [string, string][] = [
@@ -42,16 +46,20 @@ const utility = caseBySlug("utility-australia")!;
 export default function ProjectSystemsPage() {
   return (
     <>
-      <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Project Systems", href: "/sap/project-systems/" }]} />
       <Hero
+        tone="navy"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Project Systems", href: "/sap/project-systems/" }]}
         kicker="SAP Project Systems · Capital projects · Investment management"
         title="Capital projects in SAP PS, planned, costed and settled correctly."
         lead="We implement, migrate and support SAP Project Systems for utilities, infrastructure, energy and manufacturing, from WBS design to settlement into assets."
-        aside={<ModulePanel active="ps" />}
-        actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("ps-consultant").href} variant="secondary">Talk to a PS consultant</Button></>}
+        aside={<ServicePanel service="ps" />}
+        asideWide
+        actions={<><Button href={assessment.href} arrow data-track="cta_click">{assessment.label}</Button><Button href={offer("ps-consultant").href} variant="outline-on-navy">Talk to a PS consultant</Button></>}
       />
 
-      <WhoFor>Project controllers, PMOs and finance teams running capital programmes, shutdowns, turnarounds or customer projects in SAP.</WhoFor>
+      <ServiceStats label="SAP Project Systems in numbers" stats={heroService("ps").stats} />
+
+      <WhoFor photo={photos.windFarm}>Project controllers, PMOs and finance teams running capital programmes, shutdowns, turnarounds or customer projects in SAP.</WhoFor>
 
       <ProblemCards items={problems} kicker="SAP Project Systems" />
 
@@ -73,6 +81,7 @@ export default function ProjectSystemsPage() {
       <CaseCards cases={[{ ...utility, cardTitle: "Project Systems, Plant Maintenance and Finance data migrated to S/4HANA for a top Australian utility", metricLabel: "WBS elements migrated, operations running throughout" }]} title="Project Systems case study" />
 
       <FAQAccordion id="faq-h" title="Project Systems questions" faqs={faqs} />
+      <RelatedLinks items={relatedModules("ps")} />
       <CTABand title="Moving capital projects to S/4HANA? Start with the open ones." note="A senior SAP consultant reads every enquiry and replies personally." primary={assessment} />
       <ServiceJsonLd name="SAP Project Systems" serviceType="SAP Project Systems implementation, migration and support" />
     </>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Track } from "@/components/visuals";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
+import { ArticleHero, articleJsonLd, articleOpenGraph, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -15,9 +15,10 @@ const article = articleFor(HREF);
 const LEAD = "The end-of-2027 date is fixed, and the window to move is getting crowded. Whichever route you take to S/4HANA, the work that decides your timeline is the data, and most of it can start on ECC today.";
 
 export const metadata: Metadata = {
-  title: article.title,
-  description: "SAP ECC 6.0 mainstream maintenance ends on 31 December 2027. What the 2030 and 2033 options really offer, why data sets the pace of every S/4HANA migration, and five things to do on ECC now.",
+  title: "ECC Ends in 2027: Start with the Data",
+  description: "SAP ECC 6.0 mainstream maintenance ends on 31 December 2027. Why data sets the pace of every S/4HANA migration, and five things to do on ECC now.",
   alternates: { canonical: HREF },
+  openGraph: articleOpenGraph(article),
   // Stays out of search results until the article is signed off and marked ready in lib/pages.ts (content decision I1).
   robots: { index: isReady(HREF), follow: true },
 };
@@ -99,6 +100,7 @@ export default function EccArticlePage() {
 
       <ArticleSummary points={summary} />
 
+      <ArticleParts>
       <Part id="dates" n="01" title="What actually ends in 2027" image={images.eccSupport} body={<>
           <p>On 31 December 2027, SAP&apos;s mainstream maintenance ends for SAP ERP 6.0 (ECC) on its latest enhancement packages, along with the other SAP Business Suite 7 core applications. SAP PI/PO 7.5 reaches the end of mainstream maintenance on the same date, which matters if your interfaces run through it.</p>
           <p>Your system will not switch off on 1 January 2028. What changes is what you can count on. From 2028 to the end of 2030, SAP offers extended maintenance at a premium of two percentage points on the maintenance basis. Without it, or after it, systems move to customer-specific maintenance, which no longer brings new legal changes: a real risk for anything that has to follow changing tax and reporting rules.</p>
@@ -106,7 +108,7 @@ export default function EccArticlePage() {
           <p>The later dates buy time, at a price. They don&apos;t remove the migration. They move it.</p>
         </>}>
         <Figure className="mt-[clamp(2rem,4vw,3rem)]" caption="SAP ECC maintenance dates. Source: SAPinsider, September 2026; eligible products for the transition option are listed in SAP Note 3591251.">
-          <div className="surface-dark bg-navy-900 p-[clamp(1.5rem,4vw,3rem)] text-on-navy">
+          <div className="surface-dark rounded-card bg-navy-900 p-[clamp(1.5rem,4vw,3rem)] text-on-navy">
             <Track
               label="SAP ECC maintenance timeline: today, end of 2027, 2028 to 2030, 2031 to 2033"
               onNavy
@@ -137,7 +139,7 @@ export default function EccArticlePage() {
         </>}>
         <ul aria-label="Where the data effort lands on each migration route" className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 lg:grid-cols-3">
           {routes.map((r) => (
-            <li key={r.t} className="flex flex-col gap-3 border-t-4 border-ink bg-surface p-6">
+            <li key={r.t} className="flex flex-col gap-3 card p-6">
               <h3 className="m-0 text-[22px]">{r.t}</h3>
               <span className="text-xs font-semibold uppercase tracking-[0.1em] text-accent-700">{r.s}</span>
               <p className="m-0 text-[16px] text-muted">{r.d}</p>
@@ -156,7 +158,7 @@ export default function EccArticlePage() {
           <Figure caption="An example data-readiness scorecard (sample, not client data). An assessment produces one row per object, each with an owner and agreed sign-off rules.">
             <DataTable caption="Data readiness by object" head={["Object", "Finding", "Status"]} rows={scorecard} />
           </Figure>
-          <aside aria-label="Why the order matters" className="border-t-4 border-accent bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+          <aside aria-label="Why the order matters" className="card p-[clamp(1.25rem,3vw,2rem)]">
             <p className="m-0 text-xl font-semibold leading-[1.45]">The first four steps don&apos;t depend on the route you pick. The fifth gives you a realistic timeline for each route, which is exactly the evidence the route decision needs.</p>
           </aside>
         </div>
@@ -175,6 +177,7 @@ export default function EccArticlePage() {
         </>}>
         <ProofStats items={proof} />
       </Part>
+      </ArticleParts>
 
       <FAQAccordion id="faq-h" title="ECC 2027 questions" faqs={faqs} />
       <ArticleSources sources={sources} />

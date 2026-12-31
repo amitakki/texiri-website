@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
+import { ArticleHero, articleJsonLd, articleOpenGraph, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -15,9 +15,10 @@ const article = articleFor(HREF);
 const LEAD = "Go-live is the cleanest your lease data will ever be. From then on, renewals, index changes, modifications and reorganisations change the contracts your IFRS 16 numbers are built on. Here is where SAP RE-FX data drifts, how it shows up at period-end, and a monthly routine that keeps it clean.";
 
 export const metadata: Metadata = {
-  title: article.title,
-  description: "Where SAP RE-FX lease data drifts after go-live, how it shows up in period-end valuation runs, and a monthly routine (owners, exception checks, bulk fixes at the source, reconciliation) that keeps IFRS 16 and ASC 842 lease accounting right.",
+  title: "RE-FX After Go-Live: Keep Lease Data Clean",
+  description: "Where SAP RE-FX lease data drifts after go-live, how it shows at period-end, and a monthly routine that keeps IFRS 16 and ASC 842 lease accounting right.",
   alternates: { canonical: HREF },
+  openGraph: articleOpenGraph(article),
   // Stays out of search results until the article is signed off and marked ready in lib/pages.ts (content decision I1).
   robots: { index: isReady(HREF), follow: true },
 };
@@ -105,6 +106,7 @@ export default function RefxArticlePage() {
 
       <ArticleSummary points={summary} />
 
+      <ArticleParts>
       <Part id="drift" n="01" title="Go-live is when the drift starts" image={images.refxDrift} body={<>
           <p>On go-live day, your lease portfolio has been migrated, reconciled and signed off. Without ongoing effort, it will never be this clean again. From the next morning the business starts changing it: a store renews early, a landlord agrees a rent-free period, the consumer price index moves, a region is folded into another legal entity.</p>
           <p>In SAP RE-FX, each of those events touches the contract that the IFRS 16 or ASC 842 valuation is calculated from. When a change is captured late, partly or in the wrong way, the lease liability and the right-of-use asset are wrong too, and nobody sees it until period-end, or until the auditors do.</p>
@@ -120,7 +122,7 @@ export default function RefxArticlePage() {
         </>}>
         <ul aria-label="Where lease data drifts after go-live" className="m-0 mt-[clamp(2rem,4vw,3rem)] grid list-none gap-4 p-0 md:grid-cols-2 lg:grid-cols-3">
           {driftPoints.map((p, i) => (
-            <li key={p.t} className={`flex flex-col gap-3 border-t-4 p-6 ${i === 2 ? "border-accent bg-accent-100" : "border-ink bg-surface"}`}>
+            <li key={p.t} className={`flex flex-col gap-3 p-6 ${i === 2 ? "rounded-card border border-accent bg-accent-100" : "card"}`}>
               <span className="text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>
               <h3 className="m-0 text-[22px]">{p.t}</h3>
               <p className="m-0 flex-1 text-[16px] text-muted">{p.d}</p>
@@ -149,7 +151,7 @@ export default function RefxArticlePage() {
           <Figure caption="Six exception checks to run before every close, each with an owner. Most can be built from standard RE-FX reports or a simple query.">
             <DataTable caption="Monthly exception checks" head={["Check", "What it catches", "Owner"]} rows={checks} />
           </Figure>
-          <aside aria-label="Why 90 days" className="border-t-4 border-accent bg-surface p-[clamp(1.25rem,3vw,2rem)]">
+          <aside aria-label="Why 90 days" className="card p-[clamp(1.25rem,3vw,2rem)]">
             <p className="m-0 text-xl font-semibold leading-[1.45]">Ninety days is our default look-ahead for option dates: long enough to get a decision from the business before notice is due. If your longest notice period is longer, use that.</p>
           </aside>
         </div>
@@ -168,6 +170,7 @@ export default function RefxArticlePage() {
         </>}>
         <ProofStats items={proof} />
       </Part>
+      </ArticleParts>
 
       <FAQAccordion id="faq-h" title="RE-FX lease data questions" faqs={faqs} />
       <ArticleSources sources={sources} />

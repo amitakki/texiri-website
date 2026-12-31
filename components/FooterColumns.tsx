@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { ChevronDown } from "lucide-react";
+import { useFoldOnPhones } from "./Fold";
 
 type Col = { title: string; links: [string, string][] };
 
@@ -14,13 +15,7 @@ type Col = { title: string; links: [string, string][] };
 export function FooterColumns({ cols }: { cols: Col[] }) {
   const root = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 768px)");
-    const sync = () => root.current?.querySelectorAll("details").forEach((d) => { d.open = mq.matches; });
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+  useFoldOnPhones(root);
 
   return (
     <div ref={root} className="grid gap-x-6 gap-y-0 py-4 md:grid-cols-2 lg:grid-cols-4 md:gap-y-8 md:py-8">

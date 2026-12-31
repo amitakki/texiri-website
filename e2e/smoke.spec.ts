@@ -22,6 +22,7 @@ for (const path of routes) {
 }
 
 test("pages fit the screen without sideways scrolling", async ({ page }) => {
+  test.slow(); // Opens every page twice.
   for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 800 });
     for (const path of routes) {
@@ -119,7 +120,7 @@ test("mobile menu opens with focus inside and closes on Escape", async ({ page, 
 test("AI for SAP breadcrumbs are readable on the navy hero", async ({ page }) => {
   await page.goto("/ai/");
   const current = page.getByRole("navigation", { name: "Breadcrumb" }).locator('[aria-current="page"]');
-  await expect(current).toHaveCSS("color", "rgb(245, 244, 241)");
+  await expect(current).toHaveCSS("color", "rgb(248, 250, 252)");
 });
 
 test("enquiry form shows errors and keeps what was typed", async ({ page }) => {
@@ -134,9 +135,13 @@ test("enquiry form shows errors and keeps what was typed", async ({ page }) => {
 
 test("enquiry form hints at, but accepts, personal email addresses", async ({ page }) => {
   await page.goto("/contact/");
-  await page.getByLabel("Work email *").fill("asha@gmail.com");
-  await page.getByLabel("Company *").focus();
-  await expect(page.locator("#f-email-error")).toContainText("any address is fine");
+  // The hint needs JavaScript, so try again if the field was filled in before it had loaded.
+  await expect(async () => {
+    await page.getByLabel("Work email *").fill("asha@gmail.com");
+    await page.getByLabel("Work email *").focus();
+    await page.getByLabel("Company *").focus();
+    await expect(page.locator("#f-email-error")).toContainText("any address is fine", { timeout: 1000 });
+  }).toPass();
 });
 
 test("unknown URLs get a branded 404 with ways forward", async ({ page }) => {
@@ -197,6 +202,24 @@ test("home hero has a card with stats for each service", async ({ page }) => {
   await expect(carousel.locator('[aria-roledescription="slide"][inert]')).toHaveCount(3);
   await expect(card.getByRole("heading", { name: "SAP Data Migration Expertise" })).toBeVisible();
   await expect(card).toContainText("SAP BODS | Syniti ADM | Syniti ADMM | SAP Migration Cockpit");
+});
+
+test("each home hero card has a panel marked as illustrative, shown on wide screens only", async ({ page, isMobile }) => {
+  await page.goto("/");
+  const slides = page.getByRole("region", { name: "Our SAP services" }).locator('[aria-roledescription="slide"]');
+  await expect(slides).toHaveCount(4);
+  for (const slide of await slides.all()) await expect(slide.locator("figcaption")).toContainText("Illustrative");
+  await expect(slides.first().locator("figure")).toBeVisible({ visible: !isMobile });
+});
+
+test("the home page counts down to the end of ECC mainstream maintenance", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2027-12-01T12:00:00Z"));
+  await page.goto("/");
+  await expect(page.getByText("30 days left")).toBeVisible();
+  await page.clock.setFixedTime(new Date("2028-01-02T12:00:00Z"));
+  await page.reload();
+  await expect(page.getByText("31 Dec 2027", { exact: true })).toBeVisible();
+  await expect(page.getByText(/days? left/)).toHaveCount(0);
 });
 
 test("the founder is mentioned only in About leadership", async ({ page }) => {
@@ -273,5 +296,63 @@ test("the contact headline matches the button that opened it", async ({ page }) 
   for (const [path, headline] of cases) {
     await page.goto(path);
     await expect(page.locator("h1")).toHaveText(headline);
+  }
+});
+
+test("service pages open with their own illustrative panel on wide screens", async ({ page, isMobile }) => {
+  for (const [path, title] of [["/sap/re-fx/", "Office lease 4711"], ["/sap/project-systems/", "Office refit P-1000"], ["/sap/fico/", "Period 12 postings"], ["/migration/", "ECC to S/4HANA"]]) {
+    await page.goto(path);
+    const panel = page.locator("main section").first().locator("figure");
+    await expect(panel.locator("figcaption")).toContainText(title);
+    await expect(panel.locator("figcaption")).toContainText("Illustrative");
+    await expect(panel).toBeVisible({ visible: !isMobile });
+  }
+  // No product mock-up in the 2Klicks hero (content decision K7).
+  await page.goto("/2klicks/");
+  await expect(page.locator("main section").first().locator("figure")).toHaveCount(0);
+});
+
+test("module pages link to the other two modules and to migration", async ({ page }) => {
+  const modules = ["/sap/re-fx/", "/sap/project-systems/", "/sap/fico/"];
+  for (const path of modules) {
+    await page.goto(path);
+    const related = page.getByRole("region", { name: "Related" });
+    for (const href of [...modules.filter((m) => m !== path), "/migration/"]) await expect(related.locator(`a[href="${href}"]`)).toBeVisible();
+    await expect(related.locator(`a[href="${path}"]`)).toHaveCount(0);
+  }
+});
+
+test("the services list folds on phones and is fully shown on wide screens", async ({ page, isMobile }) => {
+  await page.goto("/sap/re-fx/");
+  const list = page.getByRole("list", { name: "What we do" });
+  const text = list.getByText("Implementation and migration to SAP Cloud for Real Estate");
+  await expect(list.getByText("Business entities, buildings, properties")).toBeVisible();
+  await expect(text).toBeVisible({ visible: !isMobile });
+  if (!isMobile) return;
+  await list.getByRole("heading", { name: "C4RE" }).click();
+  await expect(text).toBeVisible();
+});
+
+test("the 2Klicks comparison folds on phones", async ({ page, isMobile }) => {
+  await page.goto("/2klicks/");
+  const cell = page.getByText("Activate or deactivate in bulk").last();
+  await expect(cell).toBeVisible({ visible: !isMobile });
+  if (!isMobile) return;
+  await page.getByRole("button", { name: "Mass activation / deactivation" }).click();
+  await expect(cell).toBeVisible();
+});
+
+test("a link to a section still lands on it when lists above have folded", async ({ page }) => {
+  await page.goto("/2klicks/#demo");
+  await expect(page.locator("#demo-h")).toBeInViewport();
+});
+
+test("every image on the service and case-study pages loads", async ({ page }) => {
+  for (const path of ["/", "/sap/re-fx/", "/sap/project-systems/", "/sap/fico/", "/sap/support/", "/migration/", "/2klicks/", "/case-studies/", "/case-studies/singapore-re-classic-to-re-fx/"]) {
+    await page.goto(path);
+    for (const img of await page.locator("main img:visible").all()) {
+      await img.scrollIntoViewIfNeeded();
+      await expect.poll(() => img.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0), { message: `${path} ${await img.getAttribute("src")}` }).toBe(true);
+    }
   }
 });

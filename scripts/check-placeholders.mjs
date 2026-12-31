@@ -15,8 +15,8 @@ const withManifest = process.argv.includes("--manifest");
 const SKIP = [join("components", "ui.tsx"), join("lib", "photos", "defaults.ts")];
 // Badges whose display depends on the published photo manifest, not on the code: --manifest counts them instead.
 // (The CSR page shows "EXAMPLE EVENT" only while no real event is published.)
-// The hero carousel and the migration page only draw the badge; the sample stats themselves are flagged in lib/hero-services.ts and lib/company.ts.
-const SKIP_LINES = [[join("components", "HeroCarousel.tsx"), "<Placeholder>SAMPLE</Placeholder>"], [join("app", "migration", "page.tsx"), "<Placeholder>SAMPLE</Placeholder>"], [join("app", "about", "csr", "page.tsx"), "<Placeholder>EXAMPLE EVENT</Placeholder>"]];
+// The hero carousel and the service figures (ServiceStats) only draw the badge; the sample stats themselves are flagged in lib/hero-services.ts and lib/company.ts.
+const SKIP_LINES = [[join("components", "HeroCarousel.tsx"), "<Placeholder>SAMPLE</Placeholder>"], [join("components", "practice.tsx"), "<Placeholder>SAMPLE</Placeholder>"], [join("app", "about", "csr", "page.tsx"), "<Placeholder>EXAMPLE EVENT</Placeholder>"]];
 
 function* files(dir) {
   for (const name of readdirSync(dir)) {

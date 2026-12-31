@@ -4,9 +4,9 @@ import Link from "next/link";
 import { startTransition, useActionState } from "react";
 import { saveRole, type RolesState } from "@/app/admin/actions";
 import { EMPLOYMENT_TYPES, LIMITS, LOCATIONS, type Role, type Team } from "@/lib/roles/schema";
-import { Note } from "./RolesAdmin";
+import { field as fieldStyle, Note, onNavyButton, primaryButton, saveBar } from "./styles";
 
-const field = "min-h-11 w-full border-2 border-rule bg-ground px-3 font-normal aria-[invalid=true]:border-accent-700 disabled:opacity-50";
+const field = `${fieldStyle} w-full`;
 const errCls = "m-0 text-sm font-bold text-accent-800";
 
 /** Add or edit one role. Saving takes effect at once; a hidden role is kept here but left off the Careers page. */
@@ -118,17 +118,17 @@ export function RoleForm({ role, teams, version, readOnly }: { role: Role | null
         <Err k="description" />
       </div>
 
-      <label className="flex min-h-11 items-center gap-3 border-2 border-hairline p-4">
+      <label className="flex min-h-11 items-center gap-3 rounded-control border border-ink/50 bg-field p-4">
         <input type="checkbox" name="published" defaultChecked={role ? role.published : true} disabled={readOnly} className="size-5" />
         <span><strong>Published</strong>: show this job opening on the Careers page. Untick to keep it here, hidden.</span>
       </label>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-accent bg-navy-900 text-on-navy">
+      <div className={saveBar}>
         <div className="container-content flex flex-wrap items-center justify-between gap-3 py-4">
           <p className="m-0 text-sm" role="status" aria-live="polite">{pending ? "Saving…" : state?.message ?? "Changes take effect as soon as you save."}</p>
           <div className="flex gap-3">
-            <Link href="/admin/?tab=jobs" className="inline-flex min-h-12 items-center border-2 border-on-navy px-5 font-extrabold text-on-navy no-underline">Cancel</Link>
-            <button type="submit" disabled={readOnly || pending} className="min-h-12 bg-accent px-5 font-extrabold text-ink disabled:opacity-40">{role ? "Save job opening" : "Add job opening"}</button>
+            <Link href="/admin/?tab=jobs" className={`${onNavyButton} hover:bg-navy-700 hover:text-on-navy`}>Cancel</Link>
+            <button type="submit" disabled={readOnly || pending} className={primaryButton}>{role ? "Save job opening" : "Add job opening"}</button>
           </div>
         </div>
       </div>

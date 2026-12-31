@@ -4,6 +4,7 @@ import { useActionState, useState } from "react";
 import { saveSettings, type SettingsState } from "@/app/admin/actions";
 import { DEPLOYMENT_SETTINGS, SETTING_GROUPS, SETTINGS, type SettingGroup, type SettingKey, type SettingSource } from "@/lib/settings/definitions";
 import type { SettingsView } from "@/lib/settings/view";
+import { chip, field, Note, primaryButton, saveBar, sectionTitle } from "./styles";
 
 const sourceText: Record<SettingSource, string> = {
   saved: "Saved here",
@@ -41,8 +42,8 @@ export function SettingsForm({ view, saved, readOnly }: { view: SettingsView; sa
       </div>
 
       {groups.map((g) => (
-        <fieldset key={g} className="m-0 border-0 border-t-2 border-ink p-0 pt-6">
-          <legend className="float-left m-0 w-full p-0 text-[clamp(1.5rem,2.6vw,2rem)] font-extrabold">{SETTING_GROUPS[g].title}</legend>
+        <fieldset key={g} className="m-0 border-0 border-t border-rule p-0 pt-6">
+          <legend className={`float-left m-0 w-full p-0 font-extrabold ${sectionTitle}`}>{SETTING_GROUPS[g].title}</legend>
           <p className="clear-both mb-0 mt-2 max-w-[72ch] pt-2 text-[15px] text-muted">{SETTING_GROUPS[g].intro}</p>
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             {SETTINGS.filter((d) => d.group === g).map((def) => {
@@ -52,13 +53,13 @@ export function SettingsForm({ view, saved, readOnly }: { view: SettingsView; sa
               const describedBy = `${id}-desc${error ? ` ${id}-error` : ""}`;
               const common = {
                 id, name: def.key, disabled: readOnly || clear[def.key], "aria-describedby": describedBy, "aria-invalid": error ? true : undefined,
-                className: "min-h-11 w-full border-2 border-rule bg-ground px-3 font-normal disabled:opacity-50",
+                className: `${field} w-full`,
               };
               return (
-                <div key={def.key} className="flex flex-col gap-2 border-2 border-hairline p-4">
+                <div key={def.key} className="card flex flex-col gap-2 p-4 md:p-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <label htmlFor={id} className="font-bold">{def.label}</label>
-                    <span className={`px-2 py-0.5 text-xs font-bold uppercase tracking-[0.04em] ${sourceTone[v.source]}`}>{sourceText[v.source]}</span>
+                    <span className={`${chip} ${sourceTone[v.source]}`}>{sourceText[v.source]}</span>
                   </div>
                   <code className="text-xs text-muted">{def.key}</code>
                   {def.kind === "select" ? (
@@ -91,14 +92,14 @@ export function SettingsForm({ view, saved, readOnly }: { view: SettingsView; sa
         </fieldset>
       ))}
 
-      <section aria-labelledby="deploy-h" className="border-t-2 border-ink pt-6">
-        <h2 id="deploy-h" className="m-0 text-[clamp(1.5rem,2.6vw,2rem)]">Set in Vercel only</h2>
+      <section aria-labelledby="deploy-h" className="border-t border-rule pt-6">
+        <h2 id="deploy-h" className={`m-0 ${sectionTitle}`}>Set in Vercel only</h2>
         <p className="mb-0 mt-2 max-w-[72ch] text-[15px] text-muted">These stay in Vercel (Project → Settings → Environment Variables), because the site needs them before it can read the settings above, or they are fixed when the site is built. Changing one needs a redeploy.</p>
         <dl className="m-0 mt-6 grid gap-4 lg:grid-cols-2">
           {DEPLOYMENT_SETTINGS.map((d) => {
             const v = view.deployment.find((x) => x.key === d.key);
             return (
-              <div key={d.key} className="flex flex-col gap-1 border-2 border-dashed border-rule p-4">
+              <div key={d.key} className="flex flex-col gap-1 rounded-card border border-dashed border-rule p-4">
                 <dt className="flex flex-wrap items-center justify-between gap-2 font-bold">{d.label}<span className="text-sm font-normal">{v?.set ? (v.value ? <code>{v.value}</code> : "Set") : "Not set"}</span></dt>
                 <dd className="m-0"><code className="text-xs text-muted">{d.key}</code><p className="m-0 mt-1 text-sm text-muted">{d.description}</p></dd>
               </div>
@@ -107,16 +108,12 @@ export function SettingsForm({ view, saved, readOnly }: { view: SettingsView; sa
         </dl>
       </section>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t-4 border-accent bg-navy-900 text-on-navy">
+      <div className={saveBar}>
         <div className="container-content flex flex-wrap items-center justify-between gap-3 py-4">
           <p className="m-0 text-sm" role="status" aria-live="polite">{pending ? "Saving…" : state?.message ?? "Changes take effect as soon as you save."}</p>
-          <button type="submit" disabled={readOnly || pending} className="min-h-12 bg-accent px-5 font-extrabold text-ink disabled:opacity-40">Save settings</button>
+          <button type="submit" disabled={readOnly || pending} className={primaryButton}>Save settings</button>
         </div>
       </div>
     </form>
   );
-}
-
-function Note({ children, tone = "info" }: { children: React.ReactNode; tone?: "info" | "error" }) {
-  return <p className={`m-0 border-l-4 px-4 py-3 ${tone === "error" ? "border-accent-700 bg-accent-100" : "border-navy-900 bg-surface"}`}>{children}</p>;
 }

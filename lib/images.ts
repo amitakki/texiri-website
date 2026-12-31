@@ -21,6 +21,7 @@ export const images = {
   // AI for SAP page (scripts/illustrations-ai-page.mjs). Records and questions in them are sample data.
   aiLeaseSync: { src: art("ai-use-lease-sync"), alt: "Illustration with sample data: AI compares a lease with its RE-FX contract and flags two different end dates." },
   aiSupport: { src: art("ai-use-support"), alt: "Illustration with sample data: a user asks how to renew a lease and the assistant answers from process docs and past tickets." },
+  aiMigrationCheck: { src: art("ai-use-migration-check"), alt: "Illustration with sample data: AI checks a mapped record before the load, passes the company code and cost centre, and flags a missing tax code." },
   aiGovernance: { src: art("ai-governance"), alt: "Illustration: inside your environment the AI proposes, a person approves, then it is posted to SAP, and every answer is logged." },
   // Illustrations inside the ECC 2027 article (scripts/illustrations-ecc-article.mjs). Numbers in them are sample data.
   eccHero: { src: art("ecc-article-hero"), alt: "Illustration: business partner records from SAP ECC 6.0 checked against rules agreed with data owners. A duplicate and a record with no city are flagged before clean data moves into S/4HANA, with 31 December 2027 marked on a calendar." },
@@ -45,3 +46,21 @@ export const images = {
  * sits straight on the orange of Careers and /careers/shambhavi-108/.
  */
 export const shambhaviLogo = { src: "/images/logos/shambhavi-108.webp", width: 1200, height: 567 } as const;
+
+/**
+ * Stock photos of the kind of place or equipment a service or case study is about: never the client's own site, and nothing
+ * with a readable brand. All CC0; sources in docs/visual-asset-brief.md.
+ */
+const photo = (name: string, alt: string): SiteImageData => ({ src: `/images/${name}.webp`, alt });
+export const photos = {
+  offices: photo("hero/re-fx", "Glass office towers against a blue sky"),
+  windFarm: photo("photos/wind-farm", "Three wind turbines in an open field under a blue sky"),
+  coins: photo("hero/fico-coins", "Coins spread across a table"),
+  serverRoom: photo("photos/server-room", "Rows of server racks in a data centre"),
+  mall: photo("photos/shopping-mall", "Inside a shopping mall, with lit shop windows"),
+  pylon: photo("photos/electricity-pylon", "An electricity pylon against a blue sky"),
+  telecomTower: photo("photos/telecom-tower", "A telecom tower with antennas above a valley"),
+  singapore: photo("photos/singapore-skyline", "The Singapore skyline across the bay"),
+  headphones: photo("photos/headphones", "Headphones on a desk"),
+  keyboard: photo("photos/laptop-keyboard", "Close-up of a laptop keyboard"),
+};

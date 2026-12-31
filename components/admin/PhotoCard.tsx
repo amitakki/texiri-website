@@ -4,14 +4,13 @@ import { getImageProps } from "next/image";
 import { useId, type ReactNode } from "react";
 import { isBelowMinimum, MIN_SIZE, type PhotoSection } from "@/lib/photos/limits";
 import type { Photo } from "@/lib/photos/schema";
+import { chip, smallField } from "./styles";
 
 /** A 640 px thumbnail from Next's image optimizer, so a page with dozens of camera photos stays light. */
 export function thumbnail(src: string) {
   if (src.endsWith(".svg")) return src;
   return getImageProps({ src, alt: "", width: 640, height: 480, quality: 70 }).props.src;
 }
-
-export const smallButton = "inline-flex min-h-10 items-center border-2 border-ink bg-ground px-3 text-sm font-bold hover:bg-ink/5 disabled:cursor-not-allowed disabled:opacity-40";
 
 type Props = {
   photo: Photo;
@@ -34,8 +33,8 @@ export function PhotoCard({ photo, label, section, badges, actions, muted, descr
   // Field ids are per card, so they stay unique however many cards a page has.
   const field = useId();
   return (
-    <li className={`flex flex-col gap-3 border-2 p-3 ${muted ? "border-dashed border-rule bg-surface" : "border-ink bg-ground"}`} aria-label={label}>
-      <div className="relative aspect-[4/3] overflow-hidden bg-surface">
+    <li className={`flex flex-col gap-3 p-3 ${muted ? "rounded-card border border-dashed border-rule bg-surface" : "card"}`} aria-label={label}>
+      <div className="relative aspect-[4/3] overflow-hidden rounded-control bg-surface">
         {/* eslint-disable-next-line @next/next/no-img-element -- admin thumbnails, already resized by the optimizer URL */}
         <img src={thumbnail(photo.src)} alt="" className="size-full object-cover" loading="lazy" />
         <div className="absolute left-2 top-2 flex flex-wrap gap-1.5">{badges}</div>
@@ -45,7 +44,7 @@ export function PhotoCard({ photo, label, section, badges, actions, muted, descr
       ) : (
         <>
           {small && (
-            <p className="m-0 border-l-4 border-accent bg-accent-100 px-2 py-1 text-sm">
+            <p className="m-0 rounded-control bg-accent-100 px-3 py-2 text-sm">
               Small photo ({photo.width}×{photo.height}): may look blurry on large screens. Recommended at least {min.width}×{min.height}.
             </p>
           )}
@@ -53,12 +52,12 @@ export function PhotoCard({ photo, label, section, badges, actions, muted, descr
           <label className="flex flex-col gap-1 text-sm font-bold" htmlFor={`${field}-caption`}>
             Caption
             <input id={`${field}-caption`} value={photo.caption} maxLength={140} onChange={(e) => onChange({ caption: e.target.value })}
-              className="min-h-10 border-2 border-rule px-2 font-normal" placeholder="e.g. Diwali at the Vijayapura office, 2026" />
+              className={smallField} placeholder="e.g. Diwali at the Vijayapura office, 2026" />
           </label>
           <label className="flex flex-col gap-1 text-sm font-bold" htmlFor={`${field}-alt`}>
             Description for screen readers (alt text)
             <textarea id={`${field}-alt`} value={photo.alt} maxLength={400} rows={2} onChange={(e) => onChange({ alt: e.target.value })}
-              className="border-2 border-rule px-2 py-1 font-normal" placeholder="What the photo shows, for people who can't see it" />
+              className={`${smallField} py-1.5`} placeholder="What the photo shows, for people who can't see it" />
           </label>
           </>}
           <label className="flex items-start gap-2 text-sm">
@@ -74,5 +73,5 @@ export function PhotoCard({ photo, label, section, badges, actions, muted, descr
 
 export function Badge({ children, tone = "ink" }: { children: ReactNode; tone?: "ink" | "accent" | "muted" }) {
   const tones = { ink: "bg-navy-900 text-on-navy", accent: "bg-accent text-ink", muted: "bg-ground text-ink border border-rule" };
-  return <span className={`px-2 py-0.5 text-xs font-bold uppercase tracking-[0.04em] ${tones[tone]}`}>{children}</span>;
+  return <span className={`${chip} ${tones[tone]}`}>{children}</span>;
 }

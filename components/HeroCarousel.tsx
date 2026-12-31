@@ -4,15 +4,17 @@ import Image from "next/image";
 import { Check, Pause, Play } from "lucide-react";
 import { Fragment, useEffect, useRef, useState } from "react";
 import { Button, Placeholder } from "@/components/ui";
+import { HeroPanel } from "@/components/HeroPanel";
 import type { HeroService } from "@/lib/hero-services";
 
 const ROTATE_MS = 8000;
 
 /**
- * The home hero: one edge-to-edge card per service, filled by its photo with its title as the headline. Every eight
- * seconds the next card fades in over the last one while its photo pans and zooms (hero-fade-* and
- * hero-pan-* in globals.css). Rotation waits while the mouse is on a card's text, buttons, stats or the
- * controls, or keyboard focus is in the hero; it stops for good with the pause button or once the visitor picks a card
+ * The home hero: one edge-to-edge navy card per service, with its title as the headline and, from lg up, an SAP-style panel
+ * beside it. Behind each card is a dimmed photo that slowly zooms from lg up (hero-photo) and stands still while paused.
+ * Every eight seconds the next card takes over: the photos cross-fade, and the old text goes before the new text
+ * appears (hero-fade-* and hero-content-* in globals.css). Rotation waits while the mouse is on a card's text, panel, stats
+ * or the controls, or keyboard focus is in the hero; it stops for good with the pause button or once the visitor picks a card
  * (dot or swipe), and never starts under reduced motion.
  */
 export function HeroCarousel({ services, label }: { services: HeroService[]; label: string }) {
@@ -26,6 +28,15 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+
+  // Only the first photo loads with the page; the others follow once it is done, well before their turn.
+  const [allPhotos, setAllPhotos] = useState(false);
+  useEffect(() => {
+    const load = () => setAllPhotos(true);
+    if (document.readyState === "complete") return load();
+    window.addEventListener("load", load);
+    return () => window.removeEventListener("load", load);
   }, []);
 
   const rotating = playing && !hovered && !focused;
@@ -52,7 +63,7 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
       role="region"
       aria-roledescription="carousel"
       aria-label={label}
-      className="relative"
+      className="relative bg-navy-900"
       onFocus={() => setFocused(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setFocused(false); }}
     >
@@ -68,17 +79,20 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
         {services.map((s, i) => {
           const active = i === index;
           return (
-            <div key={s.id} className={`relative col-start-1 row-start-1 overflow-hidden bg-navy-900 ${active ? "z-10" : "invisible"} ${active && prev !== null ? "hero-fade-in" : ""} ${i === prev ? "hero-fade-out" : ""}`}>
-              <Image src={s.image} alt="" fill priority={i === 0} sizes="100vw" className={`object-cover ${s.imagePosition ?? ""} ${active || i === prev ? (i % 2 ? "hero-pan-out" : "hero-pan-in") : ""}`} />
-              {/* Light shading only, so the photo shows across the whole card while white text keeps its contrast. */}
-              <div aria-hidden className="absolute inset-0 bg-navy-900/65 sm:bg-navy-900/70 lg:bg-navy-900/55 xl:bg-navy-900/35" />
-              <div aria-hidden className="absolute inset-0 hidden bg-linear-to-r from-navy-900/80 from-25% to-transparent to-85% lg:block" />
-              <div aria-hidden className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-navy-900/85 to-transparent" />
+            <div key={s.id} className={`relative col-start-1 row-start-1 ${active ? "z-10" : "invisible"}`}>
+              <div aria-hidden className={`absolute inset-0 overflow-hidden bg-navy-900 ${active && prev !== null ? "hero-fade-in" : ""} ${i === prev ? "hero-fade-out" : ""}`}>
+                {(i === 0 || allPhotos) && (
+                  <Image src={s.photo} alt="" fill priority={i === 0} sizes="100vw" className={`object-cover ${active || i === prev ? "hero-photo" : ""}`} style={{ objectPosition: s.photoFocus, animationPlayState: playing ? "running" : "paused" }} />
+                )}
+                <div className="hero-tint absolute inset-0" />
+                <div className={`hero-glow absolute inset-0 opacity-40 ${i % 2 ? "" : "sap-glow"}`} />
+              </div>
               <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${n}: ${s.title}`} inert={!active}
-                className="surface-dark container-content relative flex h-full flex-col justify-between gap-7 pb-16 pt-[clamp(1.75rem,3.5vw,3rem)] text-on-navy lg:min-h-[clamp(29rem,calc(100svh-8.5rem),50rem)]">
+                className={`surface-dark container-content relative flex h-full flex-col justify-between gap-8 pb-20 pt-[clamp(1.75rem,3.5vw,3.5rem)] text-on-navy lg:min-h-[clamp(29rem,calc(100svh-8.5rem),50rem)] ${active && prev !== null ? "hero-content-in" : ""} ${i === prev ? "hero-content-out" : ""}`}>
+                <div className="grid items-start gap-[clamp(2rem,5vw,5rem)] lg:grid-cols-[1.1fr_1fr]">
                 <div className="max-w-[46rem]" {...hoverPause}>
                   <h2 className="m-0 -ml-[0.04em] max-w-[20ch] text-display">{s.title}</h2>
-                  <p className="mb-0 mt-5 text-lead">{s.text}</p>
+                  <p className="mb-0 mt-5 text-lead text-on-navy">{s.text}</p>
                   <p className="mb-0 mt-3 text-[15px] font-bold leading-relaxed">
                     {s.pointers.map((p, k) => <Fragment key={p}><span className="whitespace-nowrap">{p}{k < s.pointers.length - 1 && <span className="text-accent"> |</span>}</span>{" "}</Fragment>)}
                   </p>
@@ -90,9 +104,12 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
                     <Button href={s.href} variant="outline-on-navy" data-track="cta_click">{s.link}</Button>
                   </div>
                 </div>
+                {/* Hidden on phones and tablets, where the hero is already a full screen of text. */}
+                <div className={`max-lg:hidden ${active ? "panel-live" : ""}`} {...hoverPause}><HeroPanel id={s.id} panel={s.panel} /></div>
+                </div>
                 <dl className="m-0 grid gap-x-6 gap-y-4 sm:grid-cols-3" {...hoverPause}>
                   {s.stats.map((st) => (
-                    <div key={st.label} className="grid grid-cols-[8.25rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-t-2 border-accent pt-4 sm:grid-cols-1 sm:content-start">
+                    <div key={st.label} className="grid grid-cols-[8.25rem_minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-t border-on-navy/25 pt-4 sm:grid-cols-1 sm:content-start">
                       <dt className="order-2 text-[15px] leading-snug">{st.label}</dt>
                       <dd className="m-0 flex flex-wrap items-center gap-x-3 gap-y-1 text-[clamp(1.75rem,2.5vw,2.25rem)] font-extrabold leading-none">
                         {st.value}
@@ -106,14 +123,14 @@ export function HeroCarousel({ services, label }: { services: HeroService[]; lab
           );
         })}
       </div>
-      {/* On the photo, along the bottom edge, in the space the cards leave with pb-16. */}
-      <div className="surface-dark absolute bottom-3 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1" {...hoverPause}>
+      {/* Along the bottom edge, in the space the cards leave with pb-20. */}
+      <div className="surface-dark absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-1" {...hoverPause}>
         {services.map((s, i) => (
-          <button key={s.id} type="button" onClick={() => pick(i)} aria-label={`Show ${s.title}`} aria-current={i === index ? "true" : undefined} className="group grid size-8 place-items-center">
-            <span aria-hidden className={`size-2.5 rounded-full transition-colors ${i === index ? "bg-accent" : "bg-on-navy/60 group-hover:bg-on-navy"}`} />
+          <button key={s.id} type="button" onClick={() => pick(i)} aria-label={`Show ${s.title}`} aria-current={i === index ? "true" : undefined} className="group grid h-9 min-w-9 place-items-center">
+            <span aria-hidden className={`h-2.5 rounded-full transition-all ${i === index ? "w-8 bg-accent" : "w-2.5 bg-on-navy/60 group-hover:bg-on-navy"}`} />
           </button>
         ))}
-        <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause rotation" : "Start rotation"} className="ml-1 grid size-8 place-items-center text-on-navy hover:text-accent">
+        <button type="button" onClick={() => setPlaying(!playing)} aria-label={playing ? "Pause rotation" : "Start rotation"} className="ml-2 grid size-9 place-items-center rounded-full border border-on-navy/50 text-on-navy hover:border-accent hover:text-accent">
           {playing ? <Pause aria-hidden className="size-4" /> : <Play aria-hidden className="size-4" />}
         </button>
       </div>

@@ -51,7 +51,7 @@ const targets = ["Business partners", "Materials", "GL, open items, balances", "
     return rr(1282, y, 352, 60, 10, C.ground) + tick(1314, y + 30, 16, C.green) + text(1342, y + 39, t, C.ink, 25, 700);
   }).join("");
 
-const out = svg(1672, 941, grad([[0, "#ffffff"], [1, C.accent1]], "d"), g(
+const out = svg(1672, 941, grad([[0, "#ffffff"], [1, "#ffffff"]], "d"), g(
   stage(30, 320, 1, "Extract"), stage(410, 400, 2, "Cleanse and transform"), stage(870, 330, 3, "Load"), stage(1264, 388, 4, "Go live"),
 
   column(30, 320, "Source systems", "Where the data is today"), sources,
@@ -138,5 +138,5 @@ parts.push(
 );
 y += 176 + 20;
 parts.push(rect(1, 1, 638, y - 2, "none", `stroke="${C.strong}" stroke-width="2"`));
-writeFileSync("public/images/sap/data-migration-architecture-mobile.svg", svg(640, y, grad([[0, "#ffffff"], [1, C.accent1]], "v"), g(...parts)));
+writeFileSync("public/images/sap/data-migration-architecture-mobile.svg", svg(640, y, grad([[0, "#ffffff"], [1, "#ffffff"]], "v"), g(...parts)));
 console.log("Wrote the desktop and phone diagrams. Phone viewBox height:", y);

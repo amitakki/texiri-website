@@ -1,8 +1,10 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
-import { Diagram, Kicker } from "@/components/ui";
+import { Children, isValidElement, type ReactNode } from "react";
+import { Contents } from "@/components/Contents";
+import { RelatedLinks } from "@/components/practice";
+import { Diagram, keepWhole, Kicker } from "@/components/ui";
 import type { SiteImageData } from "@/lib/images";
 import { formatDate, type Article } from "@/lib/insights";
+import { SHARE_IMAGE } from "@/lib/site";
 
 /** Building blocks shared by the dedicated Insights articles (app/insights/*). */
 
@@ -10,10 +12,11 @@ import { formatDate, type Article } from "@/lib/insights";
 export function ArticleHero({ article, lead, byline, image }: { article: Article; lead: string; byline: string; image: SiteImageData }) {
   return (
     <section aria-labelledby="hero-h" className="py-[clamp(2.5rem,6vw,5.5rem)]">
+      <div aria-hidden className="read-progress" />
       <div className="container-content grid items-center gap-[clamp(2.5rem,5vw,5rem)] lg:grid-cols-2">
         <div className="hero-enter">
           <Kicker>{article.category}</Kicker>
-          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[18ch] text-display">{article.title}</h1>
+          <h1 id="hero-h" className="m-0 -ml-[0.04em] max-w-[18ch] text-display">{keepWhole(article.title)}</h1>
           <p className="mt-6 max-w-[52ch] text-lead text-muted">{lead}</p>
           <p className="mb-0 mt-6 text-sm text-muted">
             By {byline} · <time dateTime={article.published}>{formatDate(article.published)}</time> · {article.readTime}
@@ -24,6 +27,12 @@ export function ArticleHero({ article, lead, byline, image }: { article: Article
     </section>
   );
 }
+
+/** Open Graph tags for `article`. Setting openGraph replaces the layout's, so the share image is listed here again. */
+export const articleOpenGraph = (article: Article) => ({
+  type: "article" as const, siteName: "Texiri Solutions", locale: "en_GB", url: article.href,
+  publishedTime: article.published, authors: ["Texiri Solutions"], images: [SHARE_IMAGE],
+});
 
 /** Article JSON-LD for `article`, with absolute URLs on `origin`. */
 export function articleJsonLd(article: Article, { description, image, origin }: { description: string; image: SiteImageData; origin: string }) {
@@ -43,15 +52,28 @@ export function Prose({ children }: { children: ReactNode }) {
   return <div className="flex max-w-[68ch] flex-col gap-5 text-[18px] leading-relaxed [&_a]:font-bold [&_a]:underline [&_p]:m-0">{children}</div>;
 }
 
+type PartProps = { id: string; n: string; title: string; body: ReactNode; image?: SiteImageData; children?: ReactNode };
+
+/** The numbered sections of an article, with an "On this page" list built from their titles. */
+export function ArticleParts({ children }: { children: ReactNode }) {
+  const parts = Children.toArray(children).filter((c) => isValidElement<PartProps>(c)).map((c) => c.props);
+  return (
+    <>
+      <div className="container-content pb-[clamp(3rem,6vw,5rem)]"><Contents layout="row" items={parts.map((p) => ({ id: `${p.id}-h`, title: p.title }))} /></div>
+      {children}
+    </>
+  );
+}
+
 /**
  * A numbered article section: the body text with its illustration (if any) beside it from `lg` (stacked below on smaller
  * screens), then any full-width content (`children`) such as a timeline, stat tiles or cards.
  */
-export function Part({ id, n, title, body, image, children }: { id: string; n: string; title: string; body: ReactNode; image?: SiteImageData; children?: ReactNode }) {
+export function Part({ id, n, title, body, image, children }: PartProps) {
   return (
     <section aria-labelledby={`${id}-h`} className="pb-[clamp(3rem,6vw,5rem)]">
       <div className="container-content">
-        <h2 id={`${id}-h`} className="mb-6 mt-0 border-t-2 border-ink pt-6 text-[clamp(1.625rem,3vw,2.25rem)] leading-tight">
+        <h2 id={`${id}-h`} className="mb-6 mt-0 scroll-mt-20 border-t border-rule pt-6 text-[clamp(1.625rem,3vw,2.25rem)] leading-tight">
           <span className="mr-3 text-accent-700">{n}</span>{title}
         </h2>
         {image ? (
@@ -83,7 +105,7 @@ export function ArticleSummary({ points }: { points: string[] }) {
         <h2 id="short-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">In short</h2>
         <ol className="m-0 mt-4 grid list-none gap-3 p-0 md:grid-cols-3">
           {points.map((s, i) => (
-            <li key={s} className="border-t-4 border-accent bg-surface p-[clamp(1.25rem,2.5vw,1.75rem)] text-[17px]">
+            <li key={s} className="card p-[clamp(1.25rem,2.5vw,1.75rem)] text-[17px]">
               <span className="mb-2 block text-sm font-extrabold text-accent-700">{String(i + 1).padStart(2, "0")}</span>{s}
             </li>
           ))}
@@ -101,11 +123,11 @@ export type TableRow = [ReactNode, ReactNode, ReactNode];
  */
 export function DataTable({ caption, head, rows }: { caption: string; head: [string, string, string]; rows: TableRow[] }) {
   return (
-    <div className="overflow-x-auto border-t-4 border-ink bg-surface p-[clamp(1rem,3vw,1.75rem)]">
+    <div className="overflow-x-auto card p-[clamp(1rem,3vw,1.75rem)]">
       <table role="table" className="w-full border-collapse text-[15px] leading-normal">
         <caption className="mb-4 text-left text-lg font-extrabold">{caption}</caption>
         <thead role="rowgroup" className="max-md:sr-only">
-          <tr role="row" className="border-b-2 border-ink">
+          <tr role="row" className="border-b border-rule">
             {head.map((h) => <th key={h} role="columnheader" scope="col" className="py-2.5 pr-4 text-left text-xs font-semibold uppercase tracking-[0.08em] text-muted">{h}</th>)}
           </tr>
         </thead>
@@ -128,7 +150,7 @@ export function SourcedStats({ stats }: { stats: { n: string; l: string; s: stri
   return (
     <dl className="mb-0 mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-3">
       {stats.map((s) => (
-        <div key={s.l} className="flex flex-col border-t-4 border-ink bg-surface p-5">
+        <div key={s.l} className="flex flex-col card p-5">
           <dt className="sr-only">{s.l}</dt>
           <dd className="m-0 flex flex-1 flex-col">
             <span className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{s.n}</span>
@@ -145,7 +167,7 @@ export function SourcedStats({ stats }: { stats: { n: string; l: string; s: stri
 export function ProofStats({ items }: { items: [string, string][] }) {
   return (
     <dl className="mb-0 mt-[clamp(2rem,4vw,3rem)] grid gap-3 sm:grid-cols-3">
-      {items.map(([n, l]) => <div key={n} className="border-t-4 border-accent bg-surface p-5"><dt className="sr-only">{l}</dt><dd className="m-0"><span className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{n}</span><span className="mt-2 block text-[15px] text-muted">{l}</span></dd></div>)}
+      {items.map(([n, l]) => <div key={n} className="card p-5"><dt className="sr-only">{l}</dt><dd className="m-0"><span data-count className="block text-[clamp(2rem,4vw,2.75rem)] font-extrabold leading-none">{n}</span><span className="mt-2 block text-[15px] text-muted">{l}</span></dd></div>)}
     </dl>
   );
 }
@@ -154,7 +176,7 @@ export function ArticleSources({ sources }: { sources: { t: string; by: string; 
   return (
     <section aria-labelledby="src-h" className="pb-[clamp(3rem,6vw,5rem)]">
       <div className="container-content">
-        <h2 id="src-h" className="m-0 border-t-2 border-ink pt-6 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Sources</h2>
+        <h2 id="src-h" className="m-0 border-t border-rule pt-6 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Sources</h2>
         <ol className="mb-0 mt-4 grid gap-x-10 gap-y-2 pl-5 text-[15px] text-muted lg:grid-cols-3">
           {sources.map((s) => <li key={s.href}><a href={s.href} rel="noopener" className="font-bold text-ink underline">{s.t}</a>. {s.by}.</li>)}
         </ol>
@@ -164,16 +186,4 @@ export function ArticleSources({ sources }: { sources: { t: string; by: string; 
 }
 
 /** Related links; pass only live pages (see isLive in lib/pages.ts). Renders nothing when the list is empty. */
-export function ArticleRelated({ items }: { items: { label: string; href: string }[] }) {
-  if (items.length === 0) return null;
-  return (
-    <section aria-labelledby="related-h" className="border-t-2 border-ink">
-      <div className="container-content py-[clamp(2.5rem,5vw,4rem)]">
-        <h2 id="related-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Related</h2>
-        <ul className="mt-6 grid list-none gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-3">
-          {items.map((r) => <li key={r.href} className="border-t border-hairline py-4"><Link href={r.href} className="font-extrabold">{r.label} →</Link></li>)}
-        </ul>
-      </div>
-    </section>
-  );
-}
+export const ArticleRelated = RelatedLinks;

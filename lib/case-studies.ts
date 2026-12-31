@@ -1,6 +1,7 @@
 // Case studies. Clients stay unnamed (content decision P4). Rewritten to the founder's specialist-repositioning brief
 // (Dec 2026): each one leads with its module and outcome, and follows the brief's case-study template.
 import type { testimonials } from "./company";
+import { photos, type SiteImageData } from "./images";
 import { offer } from "./offers";
 import { DEMO_HREF } from "./site";
 
@@ -12,6 +13,10 @@ export type CaseStudy = {
   slug: string;
   /** False keeps the page live at its URL but out of every list, related link and the sitemap (content decision D11). */
   listed: boolean;
+  /** A stock photo of the industry or place, never of the client. */
+  photo?: SiteImageData;
+  /** <title> for search results (max 51 characters; the site adds " | Texiri"). */
+  seoTitle: string;
   /** Card and link title: module and outcome first. */
   cardTitle: string;
   /** The case page's h1: the outcome, with its number. */
@@ -40,7 +45,9 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "retail-usa",
+    seoTitle: "IFRS 16 Lease Accounting in SAP RE-FX: US Retailer",
     listed: true,
+    photo: photos.mall,
     cardTitle: "IFRS 16 lease accounting in SAP RE-FX for a leading US retailer",
     headline: "A leading US retailer went live on SAP RE-FX with 10,000+ leases in 180 days.",
     modules: ["RE-FX", "FICO"],
@@ -73,7 +80,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "utility-australia",
+    seoTitle: "SAP PS & Finance to S/4HANA: Australian Utility",
     listed: true,
+    photo: photos.pylon,
     cardTitle: "Project Systems and Finance data migrated to S/4HANA for a top Australian utility",
     headline: "A top Australian utility moved its Project Systems, Plant Maintenance and Finance data to S/4HANA, with 20,000+ WBS elements migrated and zero data loss.",
     modules: ["PS", "FICO", "Migration"],
@@ -104,7 +113,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "telecom-refx-2klicks",
+    seoTitle: "RE-FX Mass Updates with 2Klicks: Telecom Case",
     listed: true,
+    photo: photos.telecomTower,
     cardTitle: "RE-FX contract updates cut from days to hours for a telecom operator",
     headline: "A telecom operator now updates RE-FX contract conditions, terms and renewals in hours instead of days.",
     modules: ["RE-FX", "2Klicks"],
@@ -136,7 +147,9 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "singapore-re-classic-to-re-fx",
+    seoTitle: "RE Classic to RE-FX Migration: Singapore Telecom",
     listed: true,
+    photo: photos.singapore,
     cardTitle: "RE Classic to RE-FX migration for a leading telecom operator in Singapore",
     headline: "A leading telecom operator in Singapore moved its real estate portfolio from RE Classic to RE-FX, with clean data from day one.",
     modules: ["RE-FX", "Migration"],
@@ -179,6 +192,7 @@ export const caseStudies: CaseStudy[] = [
   {
     // Kept live at its URL but unlisted and not indexed (content decision D11): EAM is outside the specialist focus.
     slug: "oil-gas-eam",
+    seoTitle: "SAP EAM, APM & SSAM Asset Management Case",
     listed: false,
     cardTitle: "Digital asset management with SAP EAM, APM and SSAM",
     headline: "Digital asset management with SAP EAM, APM and SSAM for an oil and gas operator.",

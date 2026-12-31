@@ -9,7 +9,7 @@ import { collectErrors } from "@/lib/forms";
 import { Honeypot } from "./Honeypot";
 import { Turnstile } from "./Turnstile";
 
-const input ="min-h-12 w-full border border-rule bg-surface px-3 text-base text-ink caret-accent-700 hover:border-ink/45 focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
+const input ="min-h-12 w-full rounded-control border border-ink/50 bg-field px-3 text-base text-ink caret-accent-700 hover:border-ink focus-visible:border-accent-700 aria-[invalid=true]:border-accent-700";
 const label = "mb-1.5 block text-sm font-semibold";
 const err = "mt-1 block min-h-[18px] text-[13px] font-semibold text-accent-800";
 
@@ -120,7 +120,7 @@ export function EnquiryForm({ defaultType, defaultMessage, headingId }: { defaul
       <Turnstile resetKey={state} className="sm:col-span-2" />
       {state && !state.ok && state.message && <p role="alert" className="m-0 font-semibold text-accent-800 sm:col-span-2">{state.message}</p>}
       <div className="sm:col-span-2">
-        <button type="submit" disabled={pending} className="inline-flex min-h-13 items-center gap-2.5 bg-accent px-5 font-extrabold text-ink hover:bg-accent-600 disabled:opacity-45">
+        <button type="submit" disabled={pending} className="inline-flex min-h-13 items-center rounded-control gap-2.5 bg-accent px-5 font-extrabold text-ink hover:bg-accent-600 disabled:opacity-45">
           {pending ? "Sending…" : "Send enquiry"}<ArrowRight aria-hidden className="size-4.5" />
         </button>
       </div>

@@ -198,10 +198,13 @@ test("settings: validated, saved without a deployment, secrets never sent back",
 
   // A public setting reaches the live pages without a new build: Cloudflare's always-pass test site key.
   const testSiteKey = "1x00000000000000000000AA";
+  const googleCode = "e2e-google-verification-0123456789";
   await page.getByLabel("Turnstile site key").fill(testSiteKey);
+  await page.getByLabel("Google Search Console code").fill(googleCode);
   await page.getByRole("button", { name: "Save settings" }).click();
   await expect(page.getByText("Saved. The new settings are in use now.")).toBeVisible();
   await expectOnPage(page, "/contact/", async () => (await page.content()).includes(testSiteKey));
+  await expect(page.locator('meta[name="google-site-verification"]')).toHaveAttribute("content", googleCode);
   await page.goto("/admin/?tab=settings");
 
   // Remove the saved values again, so later runs start clean.

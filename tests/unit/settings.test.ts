@@ -47,6 +47,21 @@ describe("saving the settings form", () => {
   });
 });
 
+describe("SEO and analytics settings", () => {
+  it("accepts a GA4 ID and verification codes", () => {
+    const form = { NEXT_PUBLIC_GA_ID: "G-AB12CD34EF", NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: "abcDEF123_-abcDEF123_-abcDEF123_-abcDEF1234", NEXT_PUBLIC_BING_SITE_VERIFICATION: "0123456789ABCDEF0123456789ABCDEF" };
+    expect(applySettingsForm({}, form, {})).toEqual({ next: form, errors: {} });
+  });
+
+  it("refuses a whole meta tag, an old Universal Analytics ID and script injection", () => {
+    const tag = '<meta name="google-site-verification" content="abc" />';
+    const { next, errors } = applySettingsForm({}, { NEXT_PUBLIC_GA_ID: "UA-12345-1", NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: tag, NEXT_PUBLIC_BING_SITE_VERIFICATION: tag }, {});
+    expect(next).toEqual({});
+    expect(Object.keys(errors)).toHaveLength(3);
+    expect(applySettingsForm({}, { NEXT_PUBLIC_GA_ID: "G-1234');alert(1)//" }, {}).errors.NEXT_PUBLIC_GA_ID).toBeDefined();
+  });
+});
+
 describe("warnings", () => {
   it("flags combinations that break the forms", () => {
     const w = settingsWarnings(resolveSettings({ TURNSTILE_SECRET_KEY: "0x4AAAAAAAsecret" }, {}));

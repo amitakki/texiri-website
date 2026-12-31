@@ -79,8 +79,8 @@ export const primaryNav: NavItem[] = [
 ];
 
 export const verticalCta: Record<Vertical, { label: string; short: string; href: string; className: string }> = {
-  sap: { label: "Talk to an SAP expert", short: "Talk to us", href: EXPERT_HREF, className: "bg-accent hover:bg-accent-600" },
-  ai: { label: "Talk to an AI expert", short: "Talk to us", href: "/contact/?type=ai", className: "bg-ai hover:bg-ai-600" },
+  sap: { label: "Talk to an SAP expert", short: "Talk to us", href: EXPERT_HREF, className: "rounded-control bg-accent hover:bg-accent-600" },
+  ai: { label: "Talk to an AI expert", short: "Talk to us", href: "/contact/?type=ai", className: "rounded-control bg-ai hover:bg-ai-600" },
   community: { label: "Join the community", short: "Join", href: "/ai-community/join/", className: "rounded-pill bg-com hover:bg-com-600" },
 };
 
@@ -93,6 +93,7 @@ export function verticalFor(pathname: string): Vertical {
 export const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": `${SITE_URL}/#organization`,
   name: "Texiri Solutions",
   legalName: contact.legalName,
   ...(contact.cin ? { identifier: contact.cin } : {}),
@@ -111,4 +112,23 @@ export const organizationJsonLd = {
     addressCountry: "IN",
   })),
   sameAs: [contact.linkedin, contact.instagram],
+};
+
+/**
+ * The link-preview image (app/opengraph-image.png). Pages inherit it, but a page that sets its own `openGraph`
+ * replaces the inherited one, image included, and must list it again.
+ */
+export const SHARE_IMAGE = { url: "/opengraph-image.png", width: 1200, height: 630, alt: "Texiri Solutions — SAP RE-FX, Project Systems and FICO specialists, SAP data migration and 2Klicks" };
+
+/** Stable identifiers so other structured data (WebSite, Service, WebPage) can point at the one Organization. */
+export const ORG_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const webSiteJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": WEBSITE_ID,
+  url: SITE_URL,
+  name: "Texiri Solutions",
+  inLanguage: "en-GB",
+  publisher: { "@id": ORG_ID },
 };

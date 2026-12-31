@@ -30,12 +30,12 @@ export default function NotFound() {
           <div className="hidden lg:block"><NotFoundIllustration /></div>
         </div>
       </section>
-      <section aria-labelledby="nf-links-h" className="border-t-2 border-ink">
+      <section aria-labelledby="nf-links-h" className="rule-section bg-surface">
         <div className="container-content py-[clamp(2.5rem,5vw,4rem)]">
           <h2 id="nf-links-h" className="m-0 text-kicker font-semibold uppercase tracking-[0.1em] text-accent-700">Popular pages</h2>
-          <ul className="mt-6 grid list-none gap-x-8 p-0 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-6 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-4">
             {links.filter((l) => isLive(l.href)).map((l) => (
-              <li key={l.href} className="border-t border-hairline py-4">
+              <li key={l.href} className="card p-5">
                 <Link href={l.href} className="flex min-h-11 items-center font-extrabold no-underline">{l.label} →</Link>
                 <p className="m-0 mt-1 text-[15px] text-muted">{l.d}</p>
               </li>

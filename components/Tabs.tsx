@@ -21,11 +21,11 @@ export function Tabs({ label, idBase, tabs }: { label: string; idBase: string; t
 
   return (
     <div>
-      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex flex-wrap border-b-2 border-ink">
+      <div role="tablist" aria-label={label} onKeyDown={onKeyDown} className="flex flex-wrap gap-1 border-b border-rule">
         {tabs.map((t, i) => (
           <button key={t.id} ref={(el) => { refs.current[i] = el; }} type="button" role="tab" id={`${idBase}-tab-${t.id}`} aria-controls={`${idBase}-panel-${t.id}`}
             aria-selected={i === selected} tabIndex={i === selected ? 0 : -1} onClick={() => setSelected(i)}
-            className={`-mb-0.5 min-h-12 border-b-4 px-5 text-lg font-extrabold ${i === selected ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"}`}>
+            className={`min-h-12 rounded-t-control border-b-[3px] px-5 text-lg font-extrabold ${i === selected ? "border-accent text-ink" : "border-transparent text-muted hover:bg-ink/5 hover:text-ink"}`}>
             {t.label}
           </button>
         ))}
