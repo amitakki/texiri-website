@@ -13,8 +13,8 @@ import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): the flagship practice page. Copy follows the brief section by section.
 export const metadata: Metadata = {
-  title: "SAP RE-FX & IFRS 16 Lease Accounting Specialists",
-  description: "SAP RE-FX and C4RE implementation, RE Classic to RE-FX migration, S/4HANA migration and support. IFRS 16 and ASC 842 lease accounting. Our own 2Klicks tool for RE-FX mass data.",
+  title: "SAP RE-FX & IFRS 16 Lease Accounting",
+  description: "SAP RE-FX and C4RE implementation, RE Classic to RE-FX and S/4HANA migration, support, and IFRS 16 / ASC 842 lease accounting, with our 2Klicks tool.",
   alternates: { canonical: "/sap/re-fx/" },
 };
 

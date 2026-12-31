@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Users } from "lucide-react";
@@ -22,8 +23,8 @@ const body = "m-0 max-w-[48ch] text-[17px] text-navy-900/80";
 const cta = "rounded-pill mt-auto inline-flex min-h-13 items-center rounded-control gap-2.5 bg-navy-900 px-6 py-2.5 font-extrabold text-on-navy group-hover:bg-navy-700";
 
 export const metadata: Metadata = {
-  title: "Careers: SAP RE-FX, PS, FICO and Data Migration Jobs",
-  description: "Become a RE-FX, PS, FICO or data migration specialist. Work on live client systems in Vijayapura or Navi Mumbai, grow through the Texiri Academy, and build the tools and AI agents we use on every project.",
+  title: "SAP Careers: RE-FX, PS, FICO Jobs",
+  description: "Become a RE-FX, PS, FICO or data migration specialist. Work on live client systems in Vijayapura or Navi Mumbai and grow through the Texiri Academy.",
   alternates: { canonical: "/careers/" },
 };
 
@@ -32,6 +33,7 @@ export default async function CareersPage() {
   const roles = publishedRoles(rolesDoc);
   return (
     <>
+      <PageJsonLd type="WebPage" name={metadata.title as string} description={metadata.description as string} path={"/careers/"} />
       <Hero
         tone="navy"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers", href: "/careers/" }]}

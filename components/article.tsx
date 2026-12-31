@@ -4,6 +4,7 @@ import { RelatedLinks } from "@/components/practice";
 import { Diagram, keepWhole, Kicker } from "@/components/ui";
 import type { SiteImageData } from "@/lib/images";
 import { formatDate, type Article } from "@/lib/insights";
+import { SHARE_IMAGE } from "@/lib/site";
 
 /** Building blocks shared by the dedicated Insights articles (app/insights/*). */
 
@@ -26,6 +27,12 @@ export function ArticleHero({ article, lead, byline, image }: { article: Article
     </section>
   );
 }
+
+/** Open Graph tags for `article`. Setting openGraph replaces the layout's, so the share image is listed here again. */
+export const articleOpenGraph = (article: Article) => ({
+  type: "article" as const, siteName: "Texiri Solutions", locale: "en_GB", url: article.href,
+  publishedTime: article.published, authors: ["Texiri Solutions"], images: [SHARE_IMAGE],
+});
 
 /** Article JSON-LD for `article`, with absolute URLs on `origin`. */
 export function articleJsonLd(article: Article, { description, image, origin }: { description: string; image: SiteImageData; origin: string }) {

@@ -7,6 +7,8 @@ import { CaseStudyCard } from "./sections";
 import type { HeroStat } from "@/lib/hero-services";
 import type { SiteImageData } from "@/lib/images";
 import { caseHref, caseTagLine, type CaseStudy } from "@/lib/case-studies";
+import { jsonLd as toJsonLd } from "@/lib/json-ld";
+import { ORG_ID } from "@/lib/site";
 
 /*
  * Building blocks shared by the practice pages (RE-FX, Project Systems, FICO, Support, Migration), written to the
@@ -163,8 +165,8 @@ export function CaseCards({ cases, id = "case-h", title = "Delivered" }: { cases
 export function ServiceJsonLd({ name, serviceType }: { name: string; serviceType: string }) {
   const data = {
     "@context": "https://schema.org", "@type": "Service", name, serviceType,
-    provider: { "@type": "Organization", name: "Texiri Solutions" },
+    provider: { "@id": ORG_ID },
     areaServed: ["US", "EU", "AE", "AU", "SG"],
   };
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(data) }} />;
 }

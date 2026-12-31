@@ -12,7 +12,7 @@ import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): Project Systems becomes its own practice, for capital-projects controllers and PMOs.
 export const metadata: Metadata = {
-  title: "SAP Project Systems (PS) Consultants & S/4HANA Migration",
+  title: "SAP Project Systems (PS) Consultants",
   description: "SAP PS implementation, migration and support for capital projects: WBS design, budgets, settlement to assets and S/4HANA migration of open projects.",
   alternates: { canonical: "/sap/project-systems/" },
 };

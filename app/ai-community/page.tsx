@@ -6,8 +6,8 @@ import { CommunityNetwork } from "@/components/CommunityNetwork";
 import { Breadcrumbs, isUnconfirmed } from "@/components/sections";
 
 export const metadata: Metadata = {
-  title: "TEXIRI AI Community: Learn AI Together",
-  description: "The TEXIRI AI Community is a learning community for anyone curious about AI: students, professionals, developers, educators and entrepreneurs. Learning paths, online sessions, workshops and project showcases. Started in Vijayapura.",
+  title: "TEXIRI AI Community",
+  description: "A learning community for anyone curious about AI: students, professionals, developers and entrepreneurs. Learning paths, online sessions and workshops.",
   alternates: { canonical: "/ai-community/" },
 };
 

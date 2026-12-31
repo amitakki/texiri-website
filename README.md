@@ -2,7 +2,7 @@
 
 The new www.texiri.com, replacing the WordPress site. It covers the SAP modules (RE-FX, Project Systems, FICO, Support), SAP data migration, 2Klicks, AI for SAP, the TEXIRI AI Community, Insights, careers (with job openings) and Shambhavi 108.
 
-**Status:** steps 1–6 of 10 are built, and the review fixes are in: the forms deliver submissions, the legal pages are reviewed by legal counsel, there are SEO and security headers, and tests and CI are set up. The hidden admin page (`/admin/`) manages photos, job openings and settings. Next come steps 7–10: CRM, CMS, consent banner and analytics, and launch. Before launch, work through [docs/launch-checklist.md](docs/launch-checklist.md). Open content questions are in [docs/content-decisions.md](docs/content-decisions.md).
+**Status:** steps 1–6 of 10 are built, and the review fixes are in: the forms deliver submissions, the legal pages are reviewed by legal counsel (the Cookie Policy and Privacy Policy need a second review, since they now cover analytics), there are SEO and security headers, and tests and CI are set up. The hidden admin page (`/admin/`) manages photos, job openings and settings. The consent banner and Google Analytics are built and stay off until a measurement ID is saved. Still to come: CRM, CMS and launch. Before launch, work through [docs/launch-checklist.md](docs/launch-checklist.md). Open content questions are in [docs/content-decisions.md](docs/content-decisions.md).
 
 ## Stack
 Next.js 15 (App Router, React Server Components, static pages) · TypeScript strict · Tailwind CSS v4 (tokens in `app/globals.css` `@theme`) · lucide-react · next/font (Archivo) · Zod · Cloudflare Turnstile · Resend (email) · Google Sheets (via Apps Script) · Vercel Blob (photos, job openings, admin settings) · Upstash (optional rate limit) · Vitest · Playwright + axe. Hosted on Vercel. Node 22 (the version CI uses).
@@ -79,6 +79,7 @@ lib/
   insights.ts             Insights article list (home cards and /insights/); `ready` publishes an article
   pages.ts                which pages are ready or hidden (isReady, isLive)
   images.ts               illustrations and diagrams with their alt text
+  seo.ts                  title and description limits, and the metadata of the job pages
   json-ld.ts              safe JSON-LD serialisation for <script> tags
   photos/                 photo manifest managed on /admin/: schema and limits, defaults, draft edits (ops), storage (Vercel Blob or .data/)
   admin/                  admin session (signed cookie), password check, login limit
@@ -105,7 +106,7 @@ Photos (the six Life at Texiri slots, the office building and Shambhavi 108, eac
 
 **Job openings tab** (`/admin/?tab=jobs`): post, edit, hide and delete the open roles on `/careers/`, and edit the teams. Each change is saved at once as a new version of one JSON document (Vercel Blob or `.data/roles.json`, shared by every environment, like the photos) and the Careers pages refresh within seconds (`revalidateTag("roles")`). Until the first save, the built-in roles in `lib/roles/defaults.ts` are shown. Each published role has a page at `/careers/roles/<slug>/` with JobPosting data and an application form (`app/actions/jobs.ts`); the CV is emailed as an attachment to `JOBS_NOTIFY_TO` and never stored.
 
-**Settings tab** (`/admin/?tab=settings`): the form email, Google Sheet, Turnstile, Upstash and CRM settings, each with its description. They are stored encrypted per environment next to the photos (`lib/settings/`), read at runtime (`getSettings()`), and take effect on save without a deployment. A saved value wins; otherwise the Vercel variable of the same name applies. Deployment-level variables (site URL and environment, unfinished pages, storage and admin login) stay in Vercel and are shown read-only. The saved settings are encrypted with a key derived from `BLOB_READ_WRITE_TOKEN`: if that token is rotated, re-enter them.
+**Settings tab** (`/admin/?tab=settings`): the form email, Google Sheet, Turnstile, Upstash, SEO and analytics, and CRM settings, each with its description. They are stored encrypted per environment next to the photos (`lib/settings/`), read at runtime (`getSettings()`), and take effect on save without a deployment. A saved value wins; otherwise the Vercel variable of the same name applies. Deployment-level variables (site URL and environment, unfinished pages, storage and admin login) stay in Vercel and are shown read-only. The saved settings are encrypted with a key derived from `BLOB_READ_WRITE_TOKEN`: if that token is rotated, re-enter them.
 
 **Admin sign-in.** One shared password, stored as `ADMIN_PASSWORD_HASH`. The session cookie lasts 8 hours (`middleware.ts` sends signed-out visitors to the login; every admin action checks again).
 - Turnstile on the sign-in uses only the keys set in Vercel, never the ones saved on the Settings tab, so a wrong saved key can't lock anyone out.
@@ -136,7 +137,7 @@ Job applications (`app/actions/jobs.ts`) follow the same steps, and the CV is at
 A submission counts as delivered if the email or the Sheet succeeds. If neither channel is configured, any environment other than local development rejects the submission, so a misconfigured deployment can't silently lose leads. Community members and Shambhavi applicants are never sent to the sales inbox or CRM.
 
 ## Environment variables
-See [.env.example](.env.example) and the table in [docs/launch-checklist.md](docs/launch-checklist.md#5-vercel-environment-variables). The variables from the Turnstile keys down to `CRM_PROVIDER` can also be set on `/admin/` → Settings, per environment and without a redeploy; a saved value wins over the Vercel variable. The rest must be set in Vercel.
+See [.env.example](.env.example) and the table in [docs/launch-checklist.md](docs/launch-checklist.md#5-vercel-environment-variables). The variables from `NEXT_PUBLIC_TURNSTILE_SITE_KEY` down to `CRM_PROVIDER` in the table below can also be set on `/admin/` → Settings, per environment and without a redeploy; a saved value wins over the Vercel variable. The rest must be set in Vercel.
 
 | Name | Purpose |
 | --- | --- |
@@ -153,7 +154,31 @@ See [.env.example](.env.example) and the table in [docs/launch-checklist.md](doc
 | `JOBS_NOTIFY_TO` | Inbox for job applications, CV attached (default careers@texiri.com); needs `RESEND_API_KEY` |
 | `SHEETS_WEBHOOK_URL`, `SHEETS_WEBHOOK_SECRET` | Google Sheet log |
 | `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Optional rate limiting |
+| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID. Production only, and loads only after the visitor accepts |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION`, `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Search Console and Bing ownership codes. [How to get these and the GA4 ID](#search-console-bing-and-google-analytics) |
 | `CRM_PROVIDER` | `hubspot` or `zoho` (step 7) |
+
+## Search Console, Bing and Google Analytics
+All three are free. Use a company Google account, not a personal one, so access isn't lost when someone leaves. The old WordPress site may already have Analytics or Search Console set up: ask whoever managed it, and reuse them to keep the history. Menu names may differ slightly from these.
+
+The values go on the live site's `/admin/` → **Settings → SEO and analytics**, and take effect on save. If the Blob store was connected after the last build, redeploy once first.
+
+**Google Search Console**, once www.texiri.com points at this site:
+1. In [Search Console](https://search.google.com/search-console), choose **Add property → URL prefix** and enter `https://www.texiri.com`.
+2. Under **HTML tag**, copy only the text inside `content="…"`.
+3. Save it on `/admin/` as the Google code, then press **Verify** in Search Console.
+4. Under **Sitemaps**, submit `https://www.texiri.com/sitemap.xml`.
+
+To verify before launch, while the old site is still live, choose **Domain** instead of **URL prefix**, enter `texiri.com`, and add the TXT record Google gives you to the domain's DNS. This covers `texiri.com` and `www`, and needs no code on `/admin/`. Submit the sitemap after launch.
+
+**Bing:** in [Bing Webmaster Tools](https://www.bing.com/webmasters), choose **Import from Google Search Console** once Google is verified; no code is needed. To do it by hand, add `https://www.texiri.com`, choose **HTML Meta Tag**, save the text inside `content="…"` on `/admin/` as the Bing code, then verify.
+
+**Google Analytics 4:**
+1. In [Google Analytics](https://analytics.google.com), create an account and a property for `texiri.com`, with the India time zone.
+2. Add a **Web** data stream for `www.texiri.com`. Skip the step that installs a tag: the site already does this.
+3. Under **Admin → Data retention**, choose 14 months or less: the Privacy Policy promises no longer than that.
+4. Copy the **Measurement ID** (`G-…`). To find it later: **Admin → Data streams →** the stream.
+5. Save it on `/admin/` **only after legal counsel has reviewed the updated Cookie Policy and Privacy Policy**. Saving it turns on the consent banner straight away. Nothing loads from Google until a visitor accepts, and nothing loads outside production.
 
 ## Design and content rules carried into code
 - Beige pages (`ground`), slightly darker `surface` sections, light ivory cards, white form fields, navy for emphasis. Default radii are cleared, so use the tokens: `rounded-card` (cards, panels, images), `rounded-control` (buttons, fields, small boxes), `rounded-chip` (tags) and `rounded-pill` (filters). `rounded-com`, `rounded-com-sm` and `rounded-tile` are for the community pages.

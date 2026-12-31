@@ -12,8 +12,8 @@ import { offer } from "@/lib/offers";
  */
 
 export const metadata: Metadata = {
-  title: "AI for SAP: RE-FX Lease Data and Support",
-  description: "AI agents for SAP RE-FX: keeping lease documents and RE-FX in sync, built by SAP specialists.",
+  title: "AI for SAP RE-FX Lease Data",
+  description: "AI agents for SAP RE-FX that keep signed lease documents and RE-FX contracts in sync and flag every mismatch, built by SAP specialists. Book a workshop.",
   alternates: { canonical: "/ai/" },
 };
 

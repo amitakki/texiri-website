@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleParts, ArticleRelated, ArticleSummary, DataTable, Figure, Part, type TableRow as Row } from "@/components/article";
+import { ArticleHero, articleJsonLd, articleOpenGraph, ArticleParts, ArticleRelated, ArticleSummary, DataTable, Figure, Part, type TableRow as Row } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -20,9 +20,10 @@ const article = articleFor(HREF);
 const LEAD = "Lease agreements run to hundreds of pages, and over the years what is in RE-FX drifts away from what was signed. Here is how AI can read your lease documents, compare them with RE-FX and show your team only the differences.";
 
 export const metadata: Metadata = {
-  title: article.title,
-  description: "How AI reads lease agreements, amendments and side letters, compares them with SAP RE-FX contracts and flags every mismatch with the clause it came from, ready for review and correction with 2Klicks.",
+  title: "Does RE-FX Match Your Signed Leases? AI Check",
+  description: "How AI reads lease agreements and side letters, compares them with SAP RE-FX contracts and flags every mismatch with its clause, ready for review.",
   alternates: { canonical: HREF },
+  openGraph: articleOpenGraph(article),
   // Stays out of search results until the article is signed off and marked ready (content decision D12).
   robots: { index: isReady(HREF), follow: true },
 };

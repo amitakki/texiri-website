@@ -10,7 +10,7 @@ import { photos } from "@/lib/images";
 import { Tabs } from "@/components/Tabs";
 
 export const metadata: Metadata = {
-  title: "2Klicks: SAP RE-FX, PS and FI/CO Mass Data",
+  title: "2Klicks: SAP Mass Data Tool, No ABAP",
   description: "2Klicks creates, updates and migrates SAP RE-FX, PS and FI/CO data from one Excel template. No ABAP, no specs, no transports. Runs inside SAP ECC and S/4HANA.",
   alternates: { canonical: "/2klicks/" },
 };

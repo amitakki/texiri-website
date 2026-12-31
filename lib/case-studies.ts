@@ -15,6 +15,8 @@ export type CaseStudy = {
   listed: boolean;
   /** A stock photo of the industry or place, never of the client. */
   photo?: SiteImageData;
+  /** <title> for search results (max 51 characters; the site adds " | Texiri"). */
+  seoTitle: string;
   /** Card and link title: module and outcome first. */
   cardTitle: string;
   /** The case page's h1: the outcome, with its number. */
@@ -43,6 +45,7 @@ export type CaseStudy = {
 export const caseStudies: CaseStudy[] = [
   {
     slug: "retail-usa",
+    seoTitle: "IFRS 16 Lease Accounting in SAP RE-FX: US Retailer",
     listed: true,
     photo: photos.mall,
     cardTitle: "IFRS 16 lease accounting in SAP RE-FX for a leading US retailer",
@@ -77,6 +80,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "utility-australia",
+    seoTitle: "SAP PS & Finance to S/4HANA: Australian Utility",
     listed: true,
     photo: photos.pylon,
     cardTitle: "Project Systems and Finance data migrated to S/4HANA for a top Australian utility",
@@ -109,6 +113,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "telecom-refx-2klicks",
+    seoTitle: "RE-FX Mass Updates with 2Klicks: Telecom Case",
     listed: true,
     photo: photos.telecomTower,
     cardTitle: "RE-FX contract updates cut from days to hours for a telecom operator",
@@ -142,6 +147,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "singapore-re-classic-to-re-fx",
+    seoTitle: "RE Classic to RE-FX Migration: Singapore Telecom",
     listed: true,
     photo: photos.singapore,
     cardTitle: "RE Classic to RE-FX migration for a leading telecom operator in Singapore",
@@ -186,6 +192,7 @@ export const caseStudies: CaseStudy[] = [
   {
     // Kept live at its URL but unlisted and not indexed (content decision D11): EAM is outside the specialist focus.
     slug: "oil-gas-eam",
+    seoTitle: "SAP EAM, APM & SSAM Asset Management Case",
     listed: false,
     cardTitle: "Digital asset management with SAP EAM, APM and SSAM",
     headline: "Digital asset management with SAP EAM, APM and SSAM for an oil and gas operator.",

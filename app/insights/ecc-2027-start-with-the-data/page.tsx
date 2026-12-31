@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Track } from "@/components/visuals";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
+import { ArticleHero, articleJsonLd, articleOpenGraph, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -15,9 +15,10 @@ const article = articleFor(HREF);
 const LEAD = "The end-of-2027 date is fixed, and the window to move is getting crowded. Whichever route you take to S/4HANA, the work that decides your timeline is the data, and most of it can start on ECC today.";
 
 export const metadata: Metadata = {
-  title: article.title,
-  description: "SAP ECC 6.0 mainstream maintenance ends on 31 December 2027. What the 2030 and 2033 options really offer, why data sets the pace of every S/4HANA migration, and five things to do on ECC now.",
+  title: "ECC Ends in 2027: Start with the Data",
+  description: "SAP ECC 6.0 mainstream maintenance ends on 31 December 2027. Why data sets the pace of every S/4HANA migration, and five things to do on ECC now.",
   alternates: { canonical: HREF },
+  openGraph: articleOpenGraph(article),
   // Stays out of search results until the article is signed off and marked ready in lib/pages.ts (content decision I1).
   robots: { index: isReady(HREF), follow: true },
 };

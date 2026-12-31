@@ -11,7 +11,7 @@ import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): FICO as the finance core that RE-FX and PS post into, not a generic FICO practice.
 export const metadata: Metadata = {
-  title: "SAP FICO Consultants: Finance, Asset Accounting & S/4HANA Migration",
+  title: "SAP FICO Consultants & Asset Accounting",
   description: "SAP FI/CO implementation, support and S/4HANA Finance migration, specialising in RE-FX lease and PS project integration with Finance and Asset Accounting.",
   alternates: { canonical: "/sap/fico/" },
 };

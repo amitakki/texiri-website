@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { SiteImage } from "@/components/ui";
@@ -10,8 +11,8 @@ import { EXPERT_HREF } from "@/lib/site";
 const HREF = "/insights/";
 
 export const metadata: Metadata = {
-  title: "Insights: SAP RE-FX, Project Systems, Finance and Migration",
-  description: "Notes on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP from the Texiri team: the 2027 ECC deadline and your data, and keeping RE-FX lease data clean after go-live.",
+  title: "SAP Insights: RE-FX, ECC 2027 & Data",
+  description: "Notes from the Texiri team on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP, including the 2027 ECC deadline.",
   alternates: { canonical: HREF },
   robots: { index: isReady(HREF), follow: true },
 };
@@ -22,6 +23,7 @@ export default function InsightsPage() {
 
   return (
     <>
+      <PageJsonLd type="CollectionPage" name={metadata.title as string} description={metadata.description as string} path={"/insights/"} />
       <Hero tone="navy" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Insights", href: HREF }]} kicker="Insights" title="Latest thinking" lead="Notes on SAP RE-FX and IFRS 16, Project Systems, Finance, data migration and AI for SAP from the Texiri team." />
       <section aria-label="All articles" className="container-content py-section">
         <ul className="m-0 grid list-none gap-6 p-0 md:grid-cols-2 lg:grid-cols-3">

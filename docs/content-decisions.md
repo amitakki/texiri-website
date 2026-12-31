@@ -122,10 +122,10 @@ This file lists every piece of website content that still needs a decision. Each
 
 | ID | Where it appears | What's needed | Old-site value | Owner | Decision | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| G1 | `/legal/privacy/` | Lawyer review of the draft Privacy Policy | No policy published | Legal counsel | Values filled in and badges removed. Reviewed by legal counsel; the "Draft" badge is removed (Nov 2026) | Done |
+| G1 | `/legal/privacy/` | Lawyer review of the draft Privacy Policy | No policy published | Legal counsel | Values filled in and badges removed. Reviewed by legal counsel; the "Draft" badge is removed (Nov 2026). Changed on 31 Dec 2026 to cover Google Analytics: needs review again before a measurement ID is saved | Open |
 | G2 | `/legal/privacy/` | Grievance officer's name and contact (required under India's DPDP Act) | None | Founder / legal | Santosh S Angadi, Chief Revenue Officer, at the main contact email (Nov 2026) | Done |
 | G3 | `/legal/privacy/` | Retention periods for enquiries, community members and Shambhavi applications | None | Founder / legal | Enquiries: 24 months after last contact (longer for clients). Community: deleted within 30 days of leaving. Shambhavi: 12 months after the selection decision. Privacy requests answered within 30 days (Nov 2026) | Done |
-| G4 | `/legal/cookies/` | Lawyer review of the draft Cookie Policy (update when analytics is added) | No policy published | Legal counsel | Reviewed by legal counsel; the "Draft" badge is removed (Nov 2026). Update the policy, and have it reviewed again, when analytics is added | Done |
+| G4 | `/legal/cookies/` | Lawyer review of the draft Cookie Policy (update when analytics is added) | No policy published | Legal counsel | Reviewed by legal counsel; the "Draft" badge is removed (Nov 2026). Updated on 31 Dec 2026 for Google Analytics: needs review again before a measurement ID is saved | Open |
 | G5 | `/legal/terms/` | Lawyer review of the draft Terms; confirm the courts of jurisdiction | None | Legal counsel | Courts at Vijayapura, Karnataka (registered office). Reviewed by legal counsel; the "Draft" badge is removed (Nov 2026) | Done |
 
 ## 9. Photos and screenshots

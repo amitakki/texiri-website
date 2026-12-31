@@ -9,6 +9,7 @@ import { descriptionText, parseDescription } from "@/lib/roles/description";
 import { publishedRoles, teamName } from "@/lib/roles/ops";
 import { EMPLOYMENT_TYPES, employmentLabel, formatDate, formatLocations, roleHref, type LocationId, type Role } from "@/lib/roles/schema";
 import { getRoles } from "@/lib/roles/store";
+import { roleMetadata } from "@/lib/seo";
 import { contact, offices, SITE_URL } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,9 +25,9 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { role } = await findRole((await params).slug);
+  const { doc, role } = await findRole((await params).slug);
   if (!role) return {};
-  return { title: `${role.title} Job, ${formatLocations(role.locations)}`, description: role.summary, alternates: { canonical: roleHref(role) } };
+  return { ...roleMetadata(publishedRoles(doc)).get(role.slug), alternates: { canonical: roleHref(role) } };
 }
 
 const officeFor: Partial<Record<LocationId, (typeof offices)[number] | undefined>> = {

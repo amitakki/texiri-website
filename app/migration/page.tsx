@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import Link from "next/link";
 import { ClipboardCheck, Database, DatabaseZap, Filter, PencilRuler, Repeat, Rocket, ShieldCheck, Upload } from "lucide-react";
 import { FoldCards } from "@/components/Fold";
@@ -13,8 +14,8 @@ import { offer } from "@/lib/offers";
 
 // Founder brief (Dec 2026): the Migration practice covers every SAP module, led by Syniti ADM / ADMM and SAP BODS.
 export const metadata: Metadata = {
-  title: "SAP Data Migration Specialists: Syniti ADM & SAP BODS",
-  description: "SAP data migration to S/4HANA across all modules, led by Syniti ADM / ADMM and SAP BODS specialists, with our own 2Klicks accelerator.",
+  title: "SAP Data Migration: Syniti ADM & BODS",
+  description: "SAP data migration to S/4HANA across all modules, led by Syniti ADM / ADMM and SAP BODS specialists, with our 2Klicks accelerator. Book an assessment.",
   alternates: { canonical: "/migration/" },
 };
 
@@ -69,6 +70,7 @@ const engage = [
 export default function MigrationPage() {
   return (
     <>
+      <PageJsonLd type="WebPage" name={metadata.title as string} description={metadata.description as string} path={"/migration/"} />
       <Hero
         tone="navy"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "SAP data migration", href: "/migration/" }]}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import Link from "next/link";
 import { ArrowRight, ClipboardCheck, DatabaseZap, Landmark, Building2, Network, Scale, type LucideIcon } from "lucide-react";
 import { Button, H2, Kicker, Section, SiteImage } from "@/components/ui";
@@ -18,8 +19,8 @@ import { DEMO_HREF, EXPERT_HREF } from "@/lib/site";
 // Founder brief (Dec 2026): within five seconds, a RE-FX, PS or FICO owner knows Texiri is the specialist for their
 // module and their migration.
 export const metadata: Metadata = {
-  title: { absolute: "SAP RE-FX, PS & FICO Specialists and SAP Data Migration | Texiri" },
-  description: "Texiri Solutions is the SAP specialist for RE-FX and lease accounting, Project Systems and Finance (FICO), with an SAP data migration practice built on Syniti ADM / ADMM, SAP BODS and our own 2Klicks tool.",
+  title: { absolute: "SAP RE-FX, PS & FICO Specialists | Texiri" },
+  description: "SAP RE-FX, Project Systems and FICO specialists, plus SAP data migration to S/4HANA with Syniti ADM, SAP BODS and our own 2Klicks tool.",
   alternates: { canonical: "/" },
 };
 
@@ -48,6 +49,7 @@ const insights = articles.filter((a) => isLive(a.href) && (INSIGHT_CATEGORIES as
 export default function HomePage() {
   return (
     <>
+      <PageJsonLd type="WebPage" name={"Texiri Solutions: SAP RE-FX, PS & FICO Specialists"} description={metadata.description as string} path={"/"} />
       {/* The carousel is the whole hero: each card's title is its headline. The page's own h1 stays for search engines and screen readers. */}
       <section aria-labelledby="hero-h" >
         <h1 id="hero-h" className="sr-only">The SAP RE-FX, PS and FICO specialists.</h1>

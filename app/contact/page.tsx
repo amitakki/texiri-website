@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import { getPhotos } from "@/lib/photos/store";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -12,8 +13,8 @@ import { CONTACT_HEADLINE } from "@/lib/offers";
 import { DEMO_HREF, contact, offices } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Contact: SAP RE-FX, PS, FICO and Data Migration",
-  description: "Contact Texiri Solutions about SAP RE-FX and lease accounting, Project Systems, Finance (FICO), data migration with Syniti or BODS, 2Klicks demos, AI for SAP, or support and consultants. A senior consultant reads every enquiry and replies personally.",
+  title: "Contact Texiri: SAP Experts",
+  description: "Contact Texiri Solutions about SAP RE-FX, Project Systems, FICO, data migration, 2Klicks demos, AI for SAP, support or consultants. A senior consultant replies.",
   alternates: { canonical: "/contact/" },
 };
 
@@ -27,6 +28,7 @@ const next = [
 export default async function ContactPage() {
   return (
     <>
+      <PageJsonLd type="ContactPage" name={metadata.title as string} description={metadata.description as string} path={"/contact/"} />
       <Hero
         tone="navy"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact", href: "/contact/" }]}

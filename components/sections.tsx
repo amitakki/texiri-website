@@ -163,7 +163,7 @@ export function FAQAccordion({ id, title, faqs, vertical = "sap" }: { id: string
           ))}
         </div>
       </div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(jsonLd) }} />
     </section>
   );
 }

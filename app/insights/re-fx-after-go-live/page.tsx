@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs, CTABand, FAQAccordion, NumberedGrid } from "@/components/sections";
-import { ArticleHero, articleJsonLd, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
+import { ArticleHero, articleJsonLd, articleOpenGraph, ArticleParts, ArticleRelated, ArticleSources, ArticleSummary, DataTable, Figure, Part, ProofStats, SourcedStats, type TableRow as Row } from "@/components/article";
 import { images } from "@/lib/images";
 import { articleFor } from "@/lib/insights";
 import { offer } from "@/lib/offers";
@@ -15,9 +15,10 @@ const article = articleFor(HREF);
 const LEAD = "Go-live is the cleanest your lease data will ever be. From then on, renewals, index changes, modifications and reorganisations change the contracts your IFRS 16 numbers are built on. Here is where SAP RE-FX data drifts, how it shows up at period-end, and a monthly routine that keeps it clean.";
 
 export const metadata: Metadata = {
-  title: article.title,
-  description: "Where SAP RE-FX lease data drifts after go-live, how it shows up in period-end valuation runs, and a monthly routine (owners, exception checks, bulk fixes at the source, reconciliation) that keeps IFRS 16 and ASC 842 lease accounting right.",
+  title: "RE-FX After Go-Live: Keep Lease Data Clean",
+  description: "Where SAP RE-FX lease data drifts after go-live, how it shows at period-end, and a monthly routine that keeps IFRS 16 and ASC 842 lease accounting right.",
   alternates: { canonical: HREF },
+  openGraph: articleOpenGraph(article),
   // Stays out of search results until the article is signed off and marked ready in lib/pages.ts (content decision I1).
   robots: { index: isReady(HREF), follow: true },
 };

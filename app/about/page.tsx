@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import Link from "next/link";
 import { PhotoSetFigure } from "@/components/PhotoSet";
 import { Button, Kicker, H2, SiteImage } from "@/components/ui";
@@ -15,8 +16,8 @@ import { listedCsrEvents } from "@/lib/photos/view";
 import { csrDisplayPhotos } from "@/lib/photos/schema";
 
 export const metadata: Metadata = {
-  title: "About Us: SAP RE-FX, PS and FICO Specialists",
-  description: "Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. Founded in 2021, with delivery centres in Vijayapura and Navi Mumbai and our own 2Klicks tool.",
+  title: "About Texiri: SAP RE-FX, PS & FICO",
+  description: "Texiri Solutions specialises in SAP RE-FX, Project Systems and Finance. Founded in 2021, with centres in Vijayapura and Navi Mumbai and our own 2Klicks tool.",
   alternates: { canonical: "/about/" },
 };
 
@@ -31,6 +32,7 @@ export default async function AboutPage() {
   const showCsr = await csrLive();
   return (
     <>
+      <PageJsonLd type="AboutPage" name={metadata.title as string} description={metadata.description as string} path={"/about/"} />
       <Hero
         tone="navy"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "About", href: "/about/" }]}

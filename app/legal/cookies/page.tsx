@@ -5,11 +5,11 @@ import { contact } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Cookie Policy",
-  description: "The cookies and similar technologies texiri.com uses. Today: only what's strictly needed for spam protection and saved form drafts. No analytics or advertising cookies.",
+  description: "The cookies texiri.com uses: spam protection and saved drafts, plus Google Analytics only if you accept. No advertising cookies.",
   alternates: { canonical: "/legal/cookies/" },
 };
 
-// Reviewed by legal counsel (content decision G4). Update, and have it reviewed again, when analytics and the consent banner arrive (README step 10).
+// Reviewed by legal counsel (content decision G4). Analytics and the consent banner were added in Dec 2026: this page needs legal review again (README step 10).
 const sections: LegalSection[] = [
   {
     id: "what", title: "What cookies are",
@@ -19,11 +19,12 @@ const sections: LegalSection[] = [
     id: "use", title: "What we use today",
     body: (
       <>
-        <p>texiri.com currently uses <strong>no analytics, advertising or social-media tracking cookies</strong>. We only use what is strictly necessary:</p>
+        <p>texiri.com uses <strong>no advertising or social-media tracking cookies</strong>. Without your consent we only use what is strictly necessary:</p>
         <LegalTable
           head={["Name", "Provided by", "Purpose", "Kept for"]}
           rows={[
             ["Cloudflare Turnstile (cookies and local storage set when a form loads)", "Cloudflare", "Tells people and bots apart so our forms aren't flooded with spam. Only loaded on pages with a form.", "Session, or as set by Cloudflare"],
+            ["texiri-analytics-consent (local storage)", "texiri.com", "Remembers whether you accepted or declined analytics, so we don't ask on every page.", "Until you clear it"],
             ["texiri-s108-draft (local storage)", "texiri.com", "Saves your Shambhavi 108 answers on your device so you can finish later. Never sent to us until you submit.", "Until you submit, clear it, or 30 days"],
           ]}
         />
@@ -32,8 +33,18 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "future", title: "Analytics in the future",
-    body: <p>We may add website analytics to understand which pages are useful. If we do, we will ask for your consent with a cookie banner before setting any analytics cookies, and list them here.</p>, // Update this section when analytics is added (content decision G4).
+    id: "analytics", title: "Analytics (only with your consent)",
+    body: (
+      <>
+        <p>We use Google Analytics 4 to understand which pages are useful. It is off until you choose <strong>Accept analytics</strong> in the banner. Until then nothing is loaded from Google and no analytics cookie is set. You can change your choice at any time with <strong>Cookie settings</strong> in the footer.</p>
+        <LegalTable
+          head={["Name", "Provided by", "Purpose", "Kept for"]}
+          rows={[
+            ["_ga, _ga_* (cookies)", "Google", "Tells visits and visitors apart, so we can count how many people use each page. IP addresses are anonymised.", "Up to 2 years"],
+          ]}
+        />
+      </>
+    ),
   },
   {
     id: "control", title: "How to control cookies",
@@ -50,7 +61,7 @@ export default function CookiesPage() {
     <LegalPage
       title="Cookie Policy"
       href="/legal/cookies/"
-      updated="10 October 2026"
+      updated="31 December 2026"
       intro={<p className="m-0">Which cookies and similar technologies texiri.com uses, and how to control them.</p>}
       sections={sections}
     />

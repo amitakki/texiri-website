@@ -5,7 +5,7 @@ import { CommunityJoinForm } from "@/components/CommunityJoinForm";
 
 export const metadata: Metadata = {
   title: "Join the TEXIRI AI Community",
-  description: "Join the TEXIRI AI Community: learning paths, online sessions, workshops and projects for students, professionals, developers, educators and entrepreneurs. No experience needed.",
+  description: "Join the TEXIRI AI Community: learning paths, online sessions, workshops and projects for students, professionals and developers. No experience needed.",
   alternates: { canonical: "/ai-community/join/" },
 };
 

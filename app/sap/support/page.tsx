@@ -10,7 +10,7 @@ import { offer } from "@/lib/offers";
 // Founder brief (Dec 2026): replaces SAP Managed Services and SAP BTP & Development. Support, consultants and
 // development for RE-FX, PS and FICO only.
 export const metadata: Metadata = {
-  title: "SAP RE-FX, PS & FICO Support and Consultants",
+  title: "SAP RE-FX, PS & FICO Support",
   description: "Application support, consultants and clean-core development for SAP RE-FX, Project Systems and FICO, from delivery centres in Vijayapura and Navi Mumbai.",
   alternates: { canonical: "/sap/support/" },
 };

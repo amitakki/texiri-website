@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Instagram, Linkedin, MapPin } from "lucide-react";
+import { CookieSettingsButton } from "./CookieSettingsButton";
 import { FooterColumns } from "./FooterColumns";
 import { isLive } from "@/lib/pages";
 import { CSR_HREF, csrLive } from "@/lib/photos/readiness";
+import { getAnalyticsId } from "@/lib/settings/store";
 import { contact, offices } from "@/lib/site";
 
 // Specialist repositioning (founder brief, Dec 2026). CSR drops out automatically while its page isn't ready (csrLive).
@@ -16,6 +18,7 @@ const cols: { title: string; links: [string, string][] }[] = [
 
 export async function SiteFooter() {
   const showCsr = await csrLive();
+  const analytics = Boolean(await getAnalyticsId());
   const visibleCols = cols.map((c) => ({ ...c, links: c.links.filter(([, href]) => (href === CSR_HREF ? showCsr : isLive(href))) as [string, string][] })).filter((c) => c.links.length > 0);
   return (
     <footer className="surface-dark bg-navy-900 text-on-navy">
@@ -52,6 +55,7 @@ export async function SiteFooter() {
             <Link href="/legal/privacy/" className="flex min-h-11 items-center text-on-navy">Privacy Policy</Link>
             <Link href="/legal/cookies/" className="flex min-h-11 items-center text-on-navy">Cookie Policy</Link>
             <Link href="/legal/terms/" className="flex min-h-11 items-center text-on-navy">Terms</Link>
+            {analytics && <CookieSettingsButton className="flex min-h-11 items-center text-on-navy" />}
             <a href={contact.linkedin} target="_blank" rel="noopener" data-track="outbound_linkedin"
               aria-label="Texiri Solutions on LinkedIn (opens in a new tab)" className="grid size-11 place-items-center rounded-control border border-on-navy/40 text-on-navy hover:border-accent hover:text-accent">
               <Linkedin aria-hidden className="size-4.5" />

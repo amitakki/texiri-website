@@ -3,6 +3,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { del, list, put } from "@vercel/blob";
 import { revalidateTag, unstable_cache } from "next/cache";
+import { isProd } from "@/lib/env";
 import { storageDriver } from "@/lib/photos/store";
 import { decryptJson, encryptJson } from "./crypto";
 import { resolveSettings, SETTING_KEYS, type ResolvedSettings, type SavedSettings, type SettingKey } from "./definitions";
@@ -65,6 +66,9 @@ export async function getSettings(): Promise<ResolvedSettings> {
 export async function getSetting(key: SettingKey): Promise<string | undefined> {
   return (await getSettings())[key];
 }
+
+/** The Google Analytics measurement ID, on the production site only: previews and local builds are never measured. */
+export const getAnalyticsId = async () => (isProd ? getSetting("NEXT_PUBLIC_GA_ID") : undefined);
 
 /** Stores the saved values (encrypted) and refreshes every page and action that reads settings. */
 export async function writeSavedSettings(values: SavedSettings): Promise<StoredSettings> {

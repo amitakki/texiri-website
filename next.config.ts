@@ -7,16 +7,23 @@ const isDev = process.env.NODE_ENV === "development";
 const vercelLive = process.env.VERCEL_ENV === "preview" ? " https://vercel.live wss://ws-us3.pusher.com" : "";
 const turnstile = "https://challenges.cloudflare.com";
 
+// Google Analytics 4 (components/Analytics.tsx). Always allowed on production, because the measurement ID can be saved on
+// /admin/ after the build, while these headers are fixed at build time. Nothing loads without an ID and consent.
+const ga = isProd;
+const gaScript = ga ? " https://www.googletagmanager.com" : "";
+const gaConnect = ga ? " https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com" : "";
+const gaImg = ga ? " https://*.google-analytics.com https://www.googletagmanager.com" : "";
+
 const blobHost = "https://*.public.blob.vercel-storage.com";
 
 // Static pages can't carry per-request nonces, so inline scripts (Next's hydration data, JSON-LD) need 'unsafe-inline'.
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${turnstile}${vercelLive}`,
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} ${turnstile}${gaScript}${vercelLive}`,
   "style-src 'self' 'unsafe-inline'",
-  `img-src 'self' data: blob:${vercelLive}`,
+  `img-src 'self' data: blob:${gaImg}${vercelLive}`,
   "font-src 'self' data:",
-  `connect-src 'self' ${turnstile}${isDev ? " ws:" : ""}${vercelLive}`,
+  `connect-src 'self' ${turnstile}${gaConnect}${isDev ? " ws:" : ""}${vercelLive}`,
   `frame-src ${turnstile}${vercelLive}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
@@ -28,6 +35,8 @@ const csp = [
 // The photo admin (/admin/) also shows Blob photos directly, uploads straight to Vercel Blob, and converts HEIC with
 // a WebAssembly worker (heic-to/csp). Only these pages get the wider policy.
 const adminCsp = csp
+  // Analytics never runs on the admin pages.
+  .replace(gaScript, "").replace(gaConnect, "").replace(gaImg, "")
   .replace("script-src 'self' 'unsafe-inline'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'")
   .replace("img-src 'self' data: blob:", `img-src 'self' data: blob: ${blobHost}`)
   .replace("connect-src 'self'", `connect-src 'self' https://vercel.com https://*.blob.vercel-storage.com`)
@@ -66,7 +75,7 @@ const config: NextConfig = {
   // 301 map. Every old URL goes straight to its final page (no chains). Fragments (#eam, #finance) never reach the
   // server, so /sap/re-fx/ forwards the old /sap/consulting/#… anchors itself (components/HashForward.tsx).
   async redirects() {
-    return [
+    const moved = [
       // Old WordPress site.
       ["/services/single-service/", "/sap/re-fx/"],
       ["/services/managed-services/", "/sap/support/"],
@@ -106,6 +115,17 @@ const config: NextConfig = {
     ].map(([source, destination]) => ({ source, destination, permanent: true }))
       // Demo requests live in the form on the 2Klicks page.
       .concat({ source: "/2klicks/demo/", destination: "/2klicks/#demo", permanent: false });
+    if (!isProd) return moved;
+    // Production: the bare domain forwards to the canonical www host (also set up in the Vercel domain settings), in
+    // one step. Moved pages go straight to their new address, files keep their name, and pages keep the final slash.
+    const www = "https://www.texiri.com";
+    const has = [{ type: "host" as const, value: "texiri.com" }];
+    return [
+      ...moved.map((r) => ({ ...r, has, destination: `${www}${r.destination}` })),
+      { source: "/:path*/:file([^/]+\\.[^/]+)", has, destination: `${www}/:path*/:file`, permanent: true },
+      { source: "/:path*", has, destination: `${www}/:path*/`, permanent: true },
+      ...moved,
+    ];
   },
 };
 

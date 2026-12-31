@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import { notFound } from "next/navigation";
+import { clip, DESCRIPTION_MAX } from "@/lib/seo";
 import { Check } from "lucide-react";
 import { H2, Section, SiteImage } from "@/components/ui";
 import { CTABand, Hero, TestimonialCard } from "@/components/sections";
@@ -22,7 +24,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = caseBySlug((await params).slug);
   if (!c) return {};
   // Unlisted cases stay reachable at their URL but are kept out of search results (content decision D11).
-  return { title: `Case Study: ${c.cardTitle}`, description: c.summary, alternates: { canonical: caseHref(c) }, ...(c.listed ? {} : { robots: { index: false, follow: true } }) };
+  return { title: c.seoTitle, description: clip(c.summary, DESCRIPTION_MAX), alternates: { canonical: caseHref(c) }, ...(c.listed ? {} : { robots: { index: false, follow: true } }) };
 }
 
 /**
@@ -36,6 +38,7 @@ export default async function CaseStudyPage({ params }: Props) {
 
   return (
     <>
+      <PageJsonLd name={c.seoTitle} description={c.summary} path={caseHref(c)} />
       <Hero
         tone="navy"
         long

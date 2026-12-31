@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/PageJsonLd";
 import { Button } from "@/components/ui";
 import { CTABand, Hero } from "@/components/sections";
 import { CaseFilter } from "@/components/CaseFilter";
@@ -7,8 +8,8 @@ import { offer } from "@/lib/offers";
 import { EXPERT_HREF } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Case Studies: SAP RE-FX, PS, FICO and Data Migration",
-  description: "SAP case studies: IFRS 16 lease accounting in RE-FX for a US retailer, Project Systems and Finance migrated to S/4HANA for an Australian utility, RE Classic to RE-FX in Singapore, and RE-FX mass updates with 2Klicks.",
+  title: "SAP RE-FX, PS & FICO Case Studies",
+  description: "SAP case studies: IFRS 16 lease accounting for a US retailer, PS and Finance migrated to S/4HANA for an Australian utility, RE Classic to RE-FX in Singapore.",
   alternates: { canonical: "/case-studies/" },
 };
 
@@ -17,6 +18,7 @@ const cards = listedCaseStudies.map((c) => ({ slug: c.slug, href: caseHref(c), t
 export default function CaseStudiesPage() {
   return (
     <>
+      <PageJsonLd type="CollectionPage" name={metadata.title as string} description={metadata.description as string} path={"/case-studies/"} />
       <Hero
         tone="navy"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies/" }]}

@@ -27,6 +27,7 @@ export const SETTING_KEYS = [
   "SHEETS_WEBHOOK_URL", "SHEETS_WEBHOOK_SECRET",
   "NEXT_PUBLIC_TURNSTILE_SITE_KEY", "TURNSTILE_SECRET_KEY",
   "UPSTASH_REDIS_REST_URL", "UPSTASH_REDIS_REST_TOKEN",
+  "NEXT_PUBLIC_GA_ID", "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION", "NEXT_PUBLIC_BING_SITE_VERIFICATION",
   "CRM_PROVIDER",
 ] as const;
 export type SettingKey = (typeof SETTING_KEYS)[number];
@@ -36,6 +37,7 @@ export const SETTING_GROUPS = {
   sheet: { title: "Google Sheet log", intro: "Each submission is also added as a row to a Google Sheet, through the Apps Script in docs/google-sheet-webhook.gs. A submission counts as received if the email or the Sheet works; if neither is set up, forms show an error so no enquiry is silently lost." },
   spam: { title: "Spam protection (Cloudflare Turnstile)", intro: "Turnstile checks that forms are used by people, usually without a puzzle. (The admin sign-in uses only the keys set in Vercel.) Set both keys or neither: with only the secret key set, every form is rejected." },
   rate: { title: "Rate limiting (Upstash)", intro: "Optional. Limits each form, and the admin sign-in, to 5 attempts per 10 minutes from the same internet address. Leave both empty to switch it off; Turnstile still applies." },
+  seo: { title: "SEO and analytics", intro: "Connects the site to Google Analytics, Google Search Console and Bing Webmaster Tools. None of these values is secret: they appear in the page source." },
   crm: { title: "CRM", intro: "Reserved for the CRM connection (website plan, step 7)." },
 } as const;
 export type SettingGroup = keyof typeof SETTING_GROUPS;
@@ -113,6 +115,22 @@ export const SETTINGS: SettingDef[] = [
     key: "UPSTASH_REDIS_REST_TOKEN", group: "rate", kind: "secret", label: "Upstash REST token",
     description: "The UPSTASH_REDIS_REST_TOKEN shown next to the URL (not the read-only token).",
     validate: optional(z.string().trim().min(20, "Paste the full token from Upstash")),
+  },
+  {
+    key: "NEXT_PUBLIC_GA_ID", group: "seo", kind: "text", label: "Google Analytics 4 measurement ID",
+    description: "From Google Analytics → Admin → Data streams → your web stream. It starts with G-. Saving it shows visitors a consent banner; nothing loads from Google until they accept. Works on the live site only, never on previews. Have the Cookie Policy and Privacy Policy reviewed before switching this on.",
+    placeholder: "G-XXXXXXXXXX",
+    validate: optional(z.string().trim().regex(/^G-[A-Z0-9]{4,20}$/, "A measurement ID looks like G-XXXXXXXXXX, in capitals")),
+  },
+  {
+    key: "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION", group: "seo", kind: "text", label: "Google Search Console code",
+    description: "Proves to Google that you own the site. In Search Console → Settings → Ownership verification → HTML tag, copy only the text inside content=\"…\", not the whole tag. Save it here, then press Verify in Search Console. Keep it saved afterwards, or the site loses its verification.",
+    validate: optional(z.string().trim().regex(/^[\w-]{20,100}$/, "Paste only the text inside content=\"…\", not the whole tag")),
+  },
+  {
+    key: "NEXT_PUBLIC_BING_SITE_VERIFICATION", group: "seo", kind: "text", label: "Bing Webmaster Tools code",
+    description: "Proves to Bing that you own the site. In Bing Webmaster Tools choose the HTML meta tag option and copy only the text inside content=\"…\". Save it here, then press Verify in Bing. Keep it saved afterwards.",
+    validate: optional(z.string().trim().regex(/^[A-Za-z0-9]{16,64}$/, "Paste only the text inside content=\"…\", not the whole tag")),
   },
   {
     key: "CRM_PROVIDER", group: "crm", kind: "select", label: "CRM provider",
